@@ -62,6 +62,18 @@ struct GuidedDrawingView: View {
                     demonstrationProgress: demonstrationProgress
                 )
                 .frame(height: 390)
+                .overlay(alignment: .topTrailing) {
+                    JapaneseAudioButton(text: lesson.kanji) {
+                        JapaneseAudioIndicator(text: lesson.kanji)
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(ExpeditionTheme.vermilion)
+                            .frame(width: 44, height: 44)
+                            .background(ExpeditionTheme.raisedPaper.opacity(0.96))
+                            .overlay { Circle().stroke(ExpeditionTheme.border) }
+                            .clipShape(Circle())
+                    }
+                    .padding(12)
+                }
                 .padding(.horizontal, 20)
 
                 HStack(spacing: 10) {

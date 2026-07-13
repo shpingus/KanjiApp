@@ -2,6 +2,8 @@
 DerivedData/
 *.xcuserstate
 xcuserdata/
+__pycache__/
+*.pyc
 
 # Local Codex tooling
 .agents/

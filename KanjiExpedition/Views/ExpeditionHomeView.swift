@@ -17,13 +17,13 @@ struct ExpeditionHomeView: View {
         masteries.filter { $0.totalAttempts > 0 }
     }
 
-    private var readableKanji: String {
+    private var readableKanji: [String] {
         let knownIDs = Set(completedMasteries.map(\.kanjiID))
         let glyphs = KanjiCatalog.stationDistrict
             .filter { knownIDs.contains($0.id) }
             .prefix(4)
             .map(\.kanji)
-        return glyphs.isEmpty ? "The first sign is waiting." : glyphs.joined(separator: "  ·  ")
+        return Array(glyphs)
     }
 
     var body: some View {
@@ -89,14 +89,20 @@ struct ExpeditionHomeView: View {
                     Text(selection.lesson.missionTitle)
                         .font(.system(.title2, design: .serif, weight: .bold))
                         .foregroundStyle(ExpeditionTheme.ink)
-                    Text(selection.lesson.missionPrompt)
+                    JapaneseInlineAudioText(text: selection.lesson.missionPrompt)
                         .font(.subheadline)
                         .foregroundStyle(ExpeditionTheme.inkSecondary)
                 }
                 Spacer()
-                Text(selection.lesson.kanji)
-                    .font(.system(size: 54, weight: .medium, design: .serif))
+                JapaneseAudioButton(text: selection.lesson.kanji) {
+                    VStack(spacing: 2) {
+                        Text(selection.lesson.kanji)
+                            .font(.system(size: 54, weight: .medium, design: .serif))
+                        JapaneseAudioIndicator(text: selection.lesson.kanji)
+                            .font(.caption2.weight(.bold))
+                    }
                     .foregroundStyle(ExpeditionTheme.vermilion)
+                }
             }
             HStack(spacing: 8) {
                 StatPill(symbol: "clock", text: "\(max(4, selection.lesson.strokes.count + 2)) min")
@@ -207,5 +213,6 @@ private struct DailyRouteMap: View {
 #Preview {
     ExpeditionHomeView(player: PlayerProgress(), masteries: [])
         .environment(AppModel())
+        .environment(AudioCoach())
         .background(PaperBackground())
 }

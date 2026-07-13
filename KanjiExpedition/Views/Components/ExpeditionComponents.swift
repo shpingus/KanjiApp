@@ -82,7 +82,7 @@ struct MasterySeal: View {
 
 struct ComprehensionReveal: View {
     let progress: Double
-    let readableKanji: String
+    let readableKanji: [String]
     let readableCount: Int
 
     var body: some View {
@@ -92,9 +92,25 @@ struct ComprehensionReveal: View {
                     .font(.caption2.weight(.bold))
                     .tracking(1.3)
                     .foregroundStyle(ExpeditionTheme.inkTertiary)
-                Text(readableKanji)
+                if readableKanji.isEmpty {
+                    Text("The first sign is waiting.")
+                        .font(.system(.title3, design: .serif, weight: .semibold))
+                        .foregroundStyle(ExpeditionTheme.ink)
+                } else {
+                    HStack(spacing: 12) {
+                        ForEach(readableKanji, id: \.self) { kanji in
+                            JapaneseAudioButton(text: kanji) {
+                                HStack(spacing: 4) {
+                                    Text(kanji)
+                                    JapaneseAudioIndicator(text: kanji)
+                                        .font(.caption2)
+                                }
+                            }
+                        }
+                    }
                     .font(.system(.title3, design: .serif, weight: .semibold))
                     .foregroundStyle(ExpeditionTheme.ink)
+                }
                 Text(readableCount == 1 ? "One sign is now readable without help." : "\(readableCount) signs are now readable without help.")
                     .font(.footnote)
                     .foregroundStyle(ExpeditionTheme.inkSecondary)
@@ -132,12 +148,12 @@ struct RouteNode: View {
             Text(title)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(ExpeditionTheme.ink)
-            Text(subtitle)
+            JapaneseInlineAudioText(text: subtitle)
                 .font(.caption2)
                 .foregroundStyle(ExpeditionTheme.inkTertiary)
         }
         .frame(width: 92)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 
     private var fillColor: Color {
@@ -178,8 +194,14 @@ struct StampView: View {
                 .stroke(ExpeditionTheme.vermilion.opacity(0.55), lineWidth: 1)
                 .padding(8)
             VStack(spacing: 0) {
-                Text(kanji)
-                    .font(.system(size: size * 0.44, weight: .bold, design: .serif))
+                JapaneseAudioButton(text: kanji) {
+                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Text(kanji)
+                        JapaneseAudioIndicator(text: kanji)
+                            .font(.system(size: max(8, size * 0.09), weight: .bold))
+                    }
+                }
+                .font(.system(size: size * 0.44, weight: .bold, design: .serif))
                 Text(caption.uppercased())
                     .font(.system(size: 8, weight: .bold))
                     .tracking(1.1)
@@ -188,7 +210,7 @@ struct StampView: View {
         }
         .frame(width: size, height: size)
         .rotationEffect(.degrees(-5))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 }
 

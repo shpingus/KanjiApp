@@ -1,15 +1,16 @@
 import SwiftUI
 
 struct AudioLessonView: View {
+    @Environment(AudioCoach.self) private var audioCoach
+
     let lesson: KanjiLesson
     let onComplete: (Bool) -> Void
 
-    @State private var audioCoach = AudioCoach()
     @State private var selectedChoice: String?
-    @State private var isPlaying = false
     @State private var attempts = 0
 
     private var isCorrect: Bool { selectedChoice == lesson.audioReading }
+    private var isPlaying: Bool { audioCoach.isPlaying(lesson.audioWord) }
 
     var body: some View {
         ScrollView {
@@ -65,6 +66,7 @@ struct AudioLessonView: View {
 
     private func answerButton(_ choice: String) -> some View {
         Button {
+            audioCoach.play(choice)
             guard !isCorrect else { return }
             withAnimation(.smooth(duration: 0.24)) {
                 selectedChoice = choice
@@ -75,6 +77,9 @@ struct AudioLessonView: View {
                 Text(choice)
                     .font(.title3.weight(.semibold))
                 Spacer()
+                JapaneseAudioIndicator(text: choice)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(ExpeditionTheme.indigo)
                 if selectedChoice == choice {
                     Image(systemName: choice == lesson.audioReading ? "checkmark.circle.fill" : "xmark.circle.fill")
                         .foregroundStyle(choice == lesson.audioReading ? ExpeditionTheme.matcha : ExpeditionTheme.vermilion)
@@ -90,13 +95,14 @@ struct AudioLessonView: View {
             .clipShape(.rect(cornerRadius: 14))
         }
         .buttonStyle(.plain)
+        .accessibilityHint("Plays this Japanese reading and selects it as the answer")
     }
 
     private func feedback(_ choice: String) -> some View {
         VStack(spacing: 7) {
-            Text(choice == lesson.audioReading ? "That is \(lesson.audioReading)." : lesson.audioHint)
+            JapaneseInlineAudioText(text: choice == lesson.audioReading ? "That is \(lesson.audioReading)." : lesson.audioHint)
                 .font(.headline)
-            Text(lesson.compoundNote)
+            JapaneseInlineAudioText(text: lesson.compoundNote)
                 .font(.subheadline)
                 .foregroundStyle(ExpeditionTheme.inkSecondary)
         }
@@ -105,11 +111,6 @@ struct AudioLessonView: View {
     }
 
     private func playAudio() {
-        audioCoach.speak(lesson.audioWord)
-        withAnimation(.smooth(duration: 0.2)) { isPlaying = true }
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(1.4))
-            withAnimation(.smooth(duration: 0.2)) { isPlaying = false }
-        }
+        audioCoach.play(lesson.audioWord)
     }
 }

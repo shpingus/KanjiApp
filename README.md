@@ -5,7 +5,7 @@ Kanji Expedition is an iOS 17+ SwiftUI learning game built around practical goal
 ## The playable loop
 
 1. **Briefing** — reveal meaning, readings, and why this kanji matters.
-2. **Listen** — hear native Japanese speech and identify the matching reading.
+2. **Listen** — hear clear Japanese pronunciation and identify the matching reading.
 3. **Write** — draw every stroke in order with live shape and direction scoring. The guide can complete a stroke, so support never becomes a dead end.
 4. **Use** — solve a practical context challenge.
 5. **Automatic stamp** — the final answer immediately records XP, mastery growth, route progress, a review date, and a passport stamp. The learner returns to the district automatically, with an accessible “Continue now” escape hatch.
@@ -18,7 +18,7 @@ The reward model favors independent recall over guided completion. Difficulty ca
 - **Passport:** the kanji collection and per-character mastery state.
 - **Route:** a single onboarding choice—JLPT, manga, or exploring Japan—plus one compact setting to change it later.
 - **Persistence:** SwiftData models for player progress, kanji mastery, and practice attempts.
-- **Audio:** on-device Japanese speech through `AVSpeechSynthesizer`.
+- **Audio:** 146 bundled mono AAC clips generated with the Japanese Kyoko voice and played from local files through `AVAudioPlayer`. Every visible Japanese glyph, reading, sentence, answer, and inline teaching token is tappable; playback needs no network connection or runtime speech synthesis.
 - **Drawing:** normalized stroke templates, resampling, distance scoring, and direction penalties. First encounters trace with guidance; returning kanji shift to recall writing and reveal help only when needed.
 - **Offline reference library:** 2,136 Jōyō kanji records derived from KANJIDIC2 plus a 2.8 MB, indexed KanjiVG-derived stroke database covering 22,366 ordered strokes. The original SVG corpus remains in the repository for reproducible builds but is excluded from the app bundle.
 - **Accessibility:** VoiceOver labels, 44-point controls, Reduce Motion handling, and a non-gesture guided-writing path.
@@ -48,10 +48,11 @@ The app ships generated data, not live API calls. The build scripts keep upstrea
 python3 Tools/build_kanji_reference.py <path-to-kanjidic2.xml>
 python3 Tools/package_kanjivg.py <path-to-kanjivg-main.zip>
 python3 Tools/build_stroke_library.py
+python3 Tools/build_audio_library.py
 ```
 
-`build_stroke_library.py` validates the KanjiVG path structure, preserves its ordered stroke centre lines, and produces the binary the iOS app reads lazily. See [`KanjiExpedition/Resources/ReferenceData/ATTRIBUTIONS.md`](KanjiExpedition/Resources/ReferenceData/ATTRIBUTIONS.md) for the required mobile-app source and licence acknowledgements.
+`build_stroke_library.py` validates the KanjiVG path structure, preserves its ordered stroke centre lines, and produces the binary the iOS app reads lazily. `build_audio_library.py` audits every Japanese-bearing catalog field, creates deterministic local AAC files, and writes a manifest with the spoken form, source field, size, and SHA-256 for every clip. Run it with `--verify-only` to validate the checked-in audio without regenerating it. See [`KanjiExpedition/Resources/ReferenceData/ATTRIBUTIONS.md`](KanjiExpedition/Resources/ReferenceData/ATTRIBUTIONS.md) for the required mobile-app source and licence acknowledgements.
 
 ## Next content increment
 
-Keep the interaction system stable and expand authored encounters first: grow the validated sixteen-kanji catalog to a curated 25-kanji Station District pack, add recorded native audio through Kanji Alive-compatible attribution, then build compound-word encounters and a district boss that tests transfer without guides. Adaptive session composition, offline reference data, and performance-based review spacing are already active.
+Keep the interaction system stable and expand authored encounters first: grow the validated sixteen-kanji catalog to a curated 25-kanji Station District pack, then build compound-word encounters and a district boss that tests transfer without guides. Human-recorded audio can later replace selected generated clips without changing the file-backed player or UI controls. Adaptive session composition, offline reference data, and performance-based review spacing are already active.

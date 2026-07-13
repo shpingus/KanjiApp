@@ -18,9 +18,16 @@ struct MeaningChallengeView: View {
                     .font(.system(.largeTitle, design: .serif, weight: .bold))
 
                 VStack(spacing: 10) {
-                    Text(lesson.context)
+                    JapaneseAudioButton(text: lesson.context) {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(lesson.context)
+                            JapaneseAudioIndicator(text: lesson.context)
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(ExpeditionTheme.vermilion)
+                        }
                         .font(.system(size: 46, weight: .semibold, design: .serif))
                         .foregroundStyle(ExpeditionTheme.ink)
+                    }
                     Text(lesson.contextTranslation)
                         .font(.subheadline)
                         .foregroundStyle(ExpeditionTheme.inkTertiary)
@@ -30,7 +37,7 @@ struct MeaningChallengeView: View {
                 .inkCard()
                 .padding(.horizontal, 20)
 
-                Text(lesson.meaningQuestion)
+                JapaneseInlineAudioText(text: lesson.meaningQuestion)
                     .font(.headline)
                     .multilineTextAlignment(.center)
 
@@ -64,9 +71,9 @@ struct MeaningChallengeView: View {
 
                 if let selectedChoice {
                     VStack(spacing: 5) {
-                        Text(selectedChoice == lesson.meaning ? "You read through the sign." : lesson.correctionExplanation)
+                        JapaneseInlineAudioText(text: selectedChoice == lesson.meaning ? "You read through the sign." : lesson.correctionExplanation)
                             .font(.headline)
-                        Text(lesson.successExplanation)
+                        JapaneseInlineAudioText(text: lesson.successExplanation)
                             .font(.subheadline)
                             .foregroundStyle(ExpeditionTheme.inkSecondary)
                     }

@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct KanjiExpeditionApp: App {
     @State private var appModel = AppModel()
+    @State private var audioCoach = AudioCoach()
 
     init() {
         PreloadedKanjiLibrary.preload()
@@ -13,6 +14,7 @@ struct KanjiExpeditionApp: App {
         WindowGroup {
             RootView()
                 .environment(appModel)
+                .environment(audioCoach)
         }
         .modelContainer(for: [PlayerProgress.self, KanjiMastery.self, PracticeAttempt.self])
     }
