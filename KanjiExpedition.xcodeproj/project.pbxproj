@@ -1,0 +1,608 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07967E4B706AEC49A4FB0879 /* AudioCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C78DA96FA61A682E3A9475 /* AudioCoach.swift */; };
+		0B2520E0B1B8793FE80DA864 /* StrokeEvaluatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49BECE9390D95FBD09C310BB /* StrokeEvaluatorTests.swift */; };
+		3D0292226DBC4D73FB3133C2 /* PlayerRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369DD593B20F0AF72DCB2727 /* PlayerRouteTests.swift */; };
+		4E19C9108D5D51679770E1FF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 04D8DEB7FD8A5B645507EA67 /* Localizable.xcstrings */; };
+		53FD12576D0B8D7808E6F9AA /* KanjiExpeditionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992EBDFE9AAB11B0F83C4D84 /* KanjiExpeditionApp.swift */; };
+		5AB05418A9C3CC9200CECA5A /* ExpeditionHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED368A978180522F82665BE /* ExpeditionHomeView.swift */; };
+		5AC4B90230AEBCB1E5E38D56 /* KanjiCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFAF3EF03F8B0072CF85FEB /* KanjiCatalogTests.swift */; };
+		5E4EE8E48666DB2B0BDF18AC /* ExpeditionTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A923081394DD60A2E91C7E4F /* ExpeditionTheme.swift */; };
+		6FD4D9A4BE6B114391458F00 /* GuidedDrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78F4190152EB996A264A52FE /* GuidedDrawingView.swift */; };
+		7EF6BD0327CD027BBBB75761 /* StrokeEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C14B5A78A0481FA050D8DFD /* StrokeEvaluator.swift */; };
+		827D9434E0935BFF82A79D00 /* MeaningChallengeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1AFF6AC7C1D5B54FB1C658 /* MeaningChallengeView.swift */; };
+		9AAA9DC3013822E641965BB4 /* kanji_reference.json in Resources */ = {isa = PBXBuildFile; fileRef = 5999AB8241122E9263FBD6F3 /* kanji_reference.json */; };
+		AB8A223535A895D23D6B37CF /* WritingPracticeModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60993E832AAA9407217538D6 /* WritingPracticeModeTests.swift */; };
+		AED2FED5411A0C051F3D4394 /* OfflineKanjiLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0012CD218B53EBF5DFEB634 /* OfflineKanjiLibraryTests.swift */; };
+		B2FEFE5001EAE2D3800FB00B /* PassportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497B7E5DE85367F9836AC82A /* PassportView.swift */; };
+		B56A109FE49234DBDCF52545 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFBC414FC18B25E23AF9F48 /* AppModel.swift */; };
+		BAFF6C0BB99E507A037AE2AA /* kanji_strokes.bin in Resources */ = {isa = PBXBuildFile; fileRef = 4C3E2C5924314519D2A571AB /* kanji_strokes.bin */; };
+		C37460CE97947F5A623D8320 /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17B39C1D11332821C58BD69B /* PersistenceModels.swift */; };
+		C752734DA461B2342B83C4CD /* ATTRIBUTIONS.md in Resources */ = {isa = PBXBuildFile; fileRef = 871681AFBC8106D55442C348 /* ATTRIBUTIONS.md */; };
+		C86149FE5E60C0AC90F40999 /* ExpeditionComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D75C748FA0D11A8E8D4D1E /* ExpeditionComponents.swift */; };
+		CC7794AED7273ECB1829E714 /* LearningModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EEA4EEA0DA5E3A3C48A13F6 /* LearningModels.swift */; };
+		CF318D490CA27862D30332C6 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15A62308D6D3EE7B6669311 /* OnboardingFlowView.swift */; };
+		D0F92B0A9AE8C7046A9FD4B3 /* OfflineKanjiLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453605BDFD5E8686662FAFB8 /* OfflineKanjiLibrary.swift */; };
+		D281706B528DFC3D42CF9772 /* ProgressionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F78A4C62DE473EC069BD78B /* ProgressionEngineTests.swift */; };
+		D541D9C69FE80F04A84402FE /* AudioLessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9AECF69783B61AE2EEDE6D7 /* AudioLessonView.swift */; };
+		E2AF180E61FAF5E0629EC3D7 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A1D465765030936DCD92D7 /* RootView.swift */; };
+		E8A2E3C01AFEB948A59BF669 /* LessonSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007B44E86A90F3D0CCAB1C08 /* LessonSelector.swift */; };
+		EB2082FA336F66824740424A /* LessonFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662FF791E392ACF67A14EDAF /* LessonFlowView.swift */; };
+		EB4AE05A67DB939B64A5933E /* LessonSelectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE44FBAD6F42C62639C954BD /* LessonSelectorTests.swift */; };
+		F4BB1CFDC11558FDDBFCDF07 /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F2B17A7CFEF91E925D06CF /* GoalsView.swift */; };
+		F5C272C3A21F371DC399A3D8 /* ProgressionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCE5C298244D2FA43C853A6 /* ProgressionEngine.swift */; };
+		F5E000533D1B2805BDDAFA21 /* KanjiCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A341E90340358FE66ACB87F7 /* KanjiCatalog.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E3BCD8022F351BCBE1D36893 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A653B5673EEEDADC6AFF774C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 949AD3E9EE97F6C51F40AB52;
+			remoteInfo = KanjiExpedition;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		007B44E86A90F3D0CCAB1C08 /* LessonSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonSelector.swift; sourceTree = "<group>"; };
+		04D8DEB7FD8A5B645507EA67 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		17B39C1D11332821C58BD69B /* PersistenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceModels.swift; sourceTree = "<group>"; };
+		1EEA4EEA0DA5E3A3C48A13F6 /* LearningModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningModels.swift; sourceTree = "<group>"; };
+		1F78A4C62DE473EC069BD78B /* ProgressionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressionEngineTests.swift; sourceTree = "<group>"; };
+		369DD593B20F0AF72DCB2727 /* PlayerRouteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerRouteTests.swift; sourceTree = "<group>"; };
+		3DCE5C298244D2FA43C853A6 /* ProgressionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressionEngine.swift; sourceTree = "<group>"; };
+		453605BDFD5E8686662FAFB8 /* OfflineKanjiLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineKanjiLibrary.swift; sourceTree = "<group>"; };
+		497B7E5DE85367F9836AC82A /* PassportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportView.swift; sourceTree = "<group>"; };
+		49BECE9390D95FBD09C310BB /* StrokeEvaluatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeEvaluatorTests.swift; sourceTree = "<group>"; };
+		4C3E2C5924314519D2A571AB /* kanji_strokes.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = kanji_strokes.bin; sourceTree = "<group>"; };
+		5999AB8241122E9263FBD6F3 /* kanji_reference.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = kanji_reference.json; sourceTree = "<group>"; };
+		5C14B5A78A0481FA050D8DFD /* StrokeEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeEvaluator.swift; sourceTree = "<group>"; };
+		5E3D51E909951EB10C423472 /* KanjiExpedition.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KanjiExpedition.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		60993E832AAA9407217538D6 /* WritingPracticeModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritingPracticeModeTests.swift; sourceTree = "<group>"; };
+		62A1D465765030936DCD92D7 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		662FF791E392ACF67A14EDAF /* LessonFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonFlowView.swift; sourceTree = "<group>"; };
+		6FFAF3EF03F8B0072CF85FEB /* KanjiCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KanjiCatalogTests.swift; sourceTree = "<group>"; };
+		78F4190152EB996A264A52FE /* GuidedDrawingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedDrawingView.swift; sourceTree = "<group>"; };
+		84A2CBADFF3947047C0FD7FA /* KanjiExpeditionTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KanjiExpeditionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		871681AFBC8106D55442C348 /* ATTRIBUTIONS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ATTRIBUTIONS.md; sourceTree = "<group>"; };
+		97D75C748FA0D11A8E8D4D1E /* ExpeditionComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpeditionComponents.swift; sourceTree = "<group>"; };
+		992EBDFE9AAB11B0F83C4D84 /* KanjiExpeditionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KanjiExpeditionApp.swift; sourceTree = "<group>"; };
+		A341E90340358FE66ACB87F7 /* KanjiCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KanjiCatalog.swift; sourceTree = "<group>"; };
+		A923081394DD60A2E91C7E4F /* ExpeditionTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpeditionTheme.swift; sourceTree = "<group>"; };
+		AE44FBAD6F42C62639C954BD /* LessonSelectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonSelectorTests.swift; sourceTree = "<group>"; };
+		B9AECF69783B61AE2EEDE6D7 /* AudioLessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLessonView.swift; sourceTree = "<group>"; };
+		BAFBC414FC18B25E23AF9F48 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		C15A62308D6D3EE7B6669311 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		CA1AFF6AC7C1D5B54FB1C658 /* MeaningChallengeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeaningChallengeView.swift; sourceTree = "<group>"; };
+		D7C78DA96FA61A682E3A9475 /* AudioCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCoach.swift; sourceTree = "<group>"; };
+		EED368A978180522F82665BE /* ExpeditionHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpeditionHomeView.swift; sourceTree = "<group>"; };
+		F0012CD218B53EBF5DFEB634 /* OfflineKanjiLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineKanjiLibraryTests.swift; sourceTree = "<group>"; };
+		F5F2B17A7CFEF91E925D06CF /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2A4711FCABC9C3BFBB1E12F9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EED368A978180522F82665BE /* ExpeditionHomeView.swift */,
+				F5F2B17A7CFEF91E925D06CF /* GoalsView.swift */,
+				C15A62308D6D3EE7B6669311 /* OnboardingFlowView.swift */,
+				497B7E5DE85367F9836AC82A /* PassportView.swift */,
+				62A1D465765030936DCD92D7 /* RootView.swift */,
+				671AFD2A5A361702E2EA5436 /* Components */,
+				6C3F2404C630F83F6A744281 /* Lesson */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		3C22AABCE9A967EB5BAE71C7 /* KanjiExpeditionTests */ = {
+			isa = PBXGroup;
+			children = (
+				6FFAF3EF03F8B0072CF85FEB /* KanjiCatalogTests.swift */,
+				AE44FBAD6F42C62639C954BD /* LessonSelectorTests.swift */,
+				F0012CD218B53EBF5DFEB634 /* OfflineKanjiLibraryTests.swift */,
+				369DD593B20F0AF72DCB2727 /* PlayerRouteTests.swift */,
+				1F78A4C62DE473EC069BD78B /* ProgressionEngineTests.swift */,
+				49BECE9390D95FBD09C310BB /* StrokeEvaluatorTests.swift */,
+				60993E832AAA9407217538D6 /* WritingPracticeModeTests.swift */,
+			);
+			path = KanjiExpeditionTests;
+			sourceTree = "<group>";
+		};
+		565D17894B5045445435788B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				04D8DEB7FD8A5B645507EA67 /* Localizable.xcstrings */,
+			);
+			name = Resources;
+			path = KanjiExpedition/Resources;
+			sourceTree = "<group>";
+		};
+		671AFD2A5A361702E2EA5436 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				97D75C748FA0D11A8E8D4D1E /* ExpeditionComponents.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		6C3F2404C630F83F6A744281 /* Lesson */ = {
+			isa = PBXGroup;
+			children = (
+				B9AECF69783B61AE2EEDE6D7 /* AudioLessonView.swift */,
+				78F4190152EB996A264A52FE /* GuidedDrawingView.swift */,
+				662FF791E392ACF67A14EDAF /* LessonFlowView.swift */,
+				CA1AFF6AC7C1D5B54FB1C658 /* MeaningChallengeView.swift */,
+			);
+			path = Lesson;
+			sourceTree = "<group>";
+		};
+		97C66EB1C808EC7E628009EE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E3D51E909951EB10C423472 /* KanjiExpedition.app */,
+				84A2CBADFF3947047C0FD7FA /* KanjiExpeditionTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A3A01CA03EF1BD585D4D7B1B = {
+			isa = PBXGroup;
+			children = (
+				F7222E06C512BC28BCD2E8EB /* KanjiExpedition */,
+				3C22AABCE9A967EB5BAE71C7 /* KanjiExpeditionTests */,
+				EE6B0479C24DA4E8BB643769 /* ReferenceData */,
+				565D17894B5045445435788B /* Resources */,
+				97C66EB1C808EC7E628009EE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B0DBEB2272034CDFB0A97E8F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BAFBC414FC18B25E23AF9F48 /* AppModel.swift */,
+				992EBDFE9AAB11B0F83C4D84 /* KanjiExpeditionApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B164DF6736CB9965B40D260F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D7C78DA96FA61A682E3A9475 /* AudioCoach.swift */,
+				007B44E86A90F3D0CCAB1C08 /* LessonSelector.swift */,
+				453605BDFD5E8686662FAFB8 /* OfflineKanjiLibrary.swift */,
+				3DCE5C298244D2FA43C853A6 /* ProgressionEngine.swift */,
+				5C14B5A78A0481FA050D8DFD /* StrokeEvaluator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CBCE4D205E33DE562C95C745 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A341E90340358FE66ACB87F7 /* KanjiCatalog.swift */,
+				1EEA4EEA0DA5E3A3C48A13F6 /* LearningModels.swift */,
+				17B39C1D11332821C58BD69B /* PersistenceModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D809781AA73A3E93B4B7F7CD /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				A923081394DD60A2E91C7E4F /* ExpeditionTheme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		EE6B0479C24DA4E8BB643769 /* ReferenceData */ = {
+			isa = PBXGroup;
+			children = (
+				871681AFBC8106D55442C348 /* ATTRIBUTIONS.md */,
+				5999AB8241122E9263FBD6F3 /* kanji_reference.json */,
+				4C3E2C5924314519D2A571AB /* kanji_strokes.bin */,
+			);
+			name = ReferenceData;
+			path = KanjiExpedition/Resources/ReferenceData;
+			sourceTree = "<group>";
+		};
+		F7222E06C512BC28BCD2E8EB /* KanjiExpedition */ = {
+			isa = PBXGroup;
+			children = (
+				B0DBEB2272034CDFB0A97E8F /* App */,
+				D809781AA73A3E93B4B7F7CD /* Design */,
+				CBCE4D205E33DE562C95C745 /* Models */,
+				B164DF6736CB9965B40D260F /* Services */,
+				2A4711FCABC9C3BFBB1E12F9 /* Views */,
+			);
+			path = KanjiExpedition;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		02C8643EBE92D05B275BC13C /* KanjiExpeditionTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E03AFA5A0A7E4F279E3C0CEB /* Build configuration list for PBXNativeTarget "KanjiExpeditionTests" */;
+			buildPhases = (
+				080590778B2960F834ABB885 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				21AC4B89D824AD2A68D99354 /* PBXTargetDependency */,
+			);
+			name = KanjiExpeditionTests;
+			packageProductDependencies = (
+			);
+			productName = KanjiExpeditionTests;
+			productReference = 84A2CBADFF3947047C0FD7FA /* KanjiExpeditionTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		949AD3E9EE97F6C51F40AB52 /* KanjiExpedition */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C53776D3F3DE0F649A12F73B /* Build configuration list for PBXNativeTarget "KanjiExpedition" */;
+			buildPhases = (
+				4D7FF6B10C7F1C2F7AE7A3EB /* Sources */,
+				D02CE0B5CCB6FAB64A89715C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KanjiExpedition;
+			packageProductDependencies = (
+			);
+			productName = KanjiExpedition;
+			productReference = 5E3D51E909951EB10C423472 /* KanjiExpedition.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A653B5673EEEDADC6AFF774C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					02C8643EBE92D05B275BC13C = {
+						ProvisioningStyle = Automatic;
+					};
+					949AD3E9EE97F6C51F40AB52 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C90E813F95157A73149E5C08 /* Build configuration list for PBXProject "KanjiExpedition" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A3A01CA03EF1BD585D4D7B1B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 97C66EB1C808EC7E628009EE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				949AD3E9EE97F6C51F40AB52 /* KanjiExpedition */,
+				02C8643EBE92D05B275BC13C /* KanjiExpeditionTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D02CE0B5CCB6FAB64A89715C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C752734DA461B2342B83C4CD /* ATTRIBUTIONS.md in Resources */,
+				4E19C9108D5D51679770E1FF /* Localizable.xcstrings in Resources */,
+				9AAA9DC3013822E641965BB4 /* kanji_reference.json in Resources */,
+				BAFF6C0BB99E507A037AE2AA /* kanji_strokes.bin in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		080590778B2960F834ABB885 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5AC4B90230AEBCB1E5E38D56 /* KanjiCatalogTests.swift in Sources */,
+				EB4AE05A67DB939B64A5933E /* LessonSelectorTests.swift in Sources */,
+				AED2FED5411A0C051F3D4394 /* OfflineKanjiLibraryTests.swift in Sources */,
+				3D0292226DBC4D73FB3133C2 /* PlayerRouteTests.swift in Sources */,
+				D281706B528DFC3D42CF9772 /* ProgressionEngineTests.swift in Sources */,
+				0B2520E0B1B8793FE80DA864 /* StrokeEvaluatorTests.swift in Sources */,
+				AB8A223535A895D23D6B37CF /* WritingPracticeModeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D7FF6B10C7F1C2F7AE7A3EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B56A109FE49234DBDCF52545 /* AppModel.swift in Sources */,
+				07967E4B706AEC49A4FB0879 /* AudioCoach.swift in Sources */,
+				D541D9C69FE80F04A84402FE /* AudioLessonView.swift in Sources */,
+				C86149FE5E60C0AC90F40999 /* ExpeditionComponents.swift in Sources */,
+				5AB05418A9C3CC9200CECA5A /* ExpeditionHomeView.swift in Sources */,
+				5E4EE8E48666DB2B0BDF18AC /* ExpeditionTheme.swift in Sources */,
+				F4BB1CFDC11558FDDBFCDF07 /* GoalsView.swift in Sources */,
+				6FD4D9A4BE6B114391458F00 /* GuidedDrawingView.swift in Sources */,
+				F5E000533D1B2805BDDAFA21 /* KanjiCatalog.swift in Sources */,
+				53FD12576D0B8D7808E6F9AA /* KanjiExpeditionApp.swift in Sources */,
+				CC7794AED7273ECB1829E714 /* LearningModels.swift in Sources */,
+				EB2082FA336F66824740424A /* LessonFlowView.swift in Sources */,
+				E8A2E3C01AFEB948A59BF669 /* LessonSelector.swift in Sources */,
+				827D9434E0935BFF82A79D00 /* MeaningChallengeView.swift in Sources */,
+				D0F92B0A9AE8C7046A9FD4B3 /* OfflineKanjiLibrary.swift in Sources */,
+				CF318D490CA27862D30332C6 /* OnboardingFlowView.swift in Sources */,
+				B2FEFE5001EAE2D3800FB00B /* PassportView.swift in Sources */,
+				C37460CE97947F5A623D8320 /* PersistenceModels.swift in Sources */,
+				F5C272C3A21F371DC399A3D8 /* ProgressionEngine.swift in Sources */,
+				E2AF180E61FAF5E0629EC3D7 /* RootView.swift in Sources */,
+				7EF6BD0327CD027BBBB75761 /* StrokeEvaluator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		21AC4B89D824AD2A68D99354 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 949AD3E9EE97F6C51F40AB52 /* KanjiExpedition */;
+			targetProxy = E3BCD8022F351BCBE1D36893 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		254CE0AD416AFE62076A2617 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5AAAB19922829B6C7DA2FE31 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Kanji Expedition";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpedition;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B20E3F937F96DF8F0E6625ED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Kanji Expedition";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpedition;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CA3B639BC1B2F3627249123B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpeditionTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KanjiExpedition.app/KanjiExpedition";
+			};
+			name = Release;
+		};
+		EEB93784FC21FE0039919D1A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F65DB06811D0EF720BA4C947 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpeditionTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KanjiExpedition.app/KanjiExpedition";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C53776D3F3DE0F649A12F73B /* Build configuration list for PBXNativeTarget "KanjiExpedition" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5AAAB19922829B6C7DA2FE31 /* Debug */,
+				B20E3F937F96DF8F0E6625ED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C90E813F95157A73149E5C08 /* Build configuration list for PBXProject "KanjiExpedition" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEB93784FC21FE0039919D1A /* Debug */,
+				254CE0AD416AFE62076A2617 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E03AFA5A0A7E4F279E3C0CEB /* Build configuration list for PBXNativeTarget "KanjiExpeditionTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F65DB06811D0EF720BA4C947 /* Debug */,
+				CA3B639BC1B2F3627249123B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A653B5673EEEDADC6AFF774C /* Project object */;
+}
