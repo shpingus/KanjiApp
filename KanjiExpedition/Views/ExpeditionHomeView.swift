@@ -17,117 +17,156 @@ struct ExpeditionHomeView: View {
         masteries.filter { $0.totalAttempts > 0 }
     }
 
-    private var readableKanji: [String] {
-        let knownIDs = Set(completedMasteries.map(\.kanjiID))
-        let glyphs = KanjiCatalog.stationDistrict
-            .filter { knownIDs.contains($0.id) }
-            .prefix(4)
-            .map(\.kanji)
-        return Array(glyphs)
-    }
-
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                header
+        GeometryReader { proxy in
+            let isTight = proxy.size.height < 680
+            let isNarrow = proxy.size.width < 400
+
+            VStack(alignment: .leading, spacing: isTight ? 12 : 16) {
+                header(isTight: isTight)
                 levelRail
-                startPanel
-                DailyRouteMap(masteries: masteries, currentLessonID: selection.lesson.id)
-                ComprehensionReveal(
-                    progress: player.districtProgress,
-                    readableKanji: readableKanji,
+                startPanel(isTight: isTight, isNarrow: isNarrow)
+                CompactRoutePreview(
+                    masteries: masteries,
+                    currentLessonID: selection.lesson.id,
                     readableCount: completedMasteries.count
                 )
+                Spacer(minLength: 0)
             }
             .padding(.horizontal, 20)
-            .padding(.top, 18)
-            .padding(.bottom, 20)
+            .padding(.top, isTight ? 10 : 18)
+            .padding(.bottom, isTight ? 8 : 14)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .scrollIndicators(.hidden)
     }
 
-    private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 5) {
-                SectionEyebrow(text: "Station District · Day \(max(1, player.completedLessons + 1))")
-                Text("Good afternoon")
-                    .font(.system(.largeTitle, design: .serif, weight: .bold))
-                    .foregroundStyle(ExpeditionTheme.ink)
-                Text("Your next route is ready.")
-                    .foregroundStyle(ExpeditionTheme.inkSecondary)
+    private func header(isTight: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                SectionEyebrow(text: "Station District")
+                Spacer()
+                Text("DAY \(max(1, player.completedLessons + 1))")
+                    .font(.caption2.monospacedDigit().weight(.bold))
+                    .tracking(0.9)
+                    .foregroundStyle(ExpeditionTheme.textTertiary)
             }
-            Spacer()
-            VStack(alignment: .trailing, spacing: 7) {
-                StatPill(symbol: "flame.fill", text: "\(player.streak) days")
-                StatPill(symbol: "seal.fill", text: "Level \(player.level)")
+
+            Text("Good afternoon")
+                .font(.system(size: isTight ? 32 : 36, weight: .bold, design: .serif))
+                .foregroundStyle(ExpeditionTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    Text("Your next route is ready.")
+                        .font(.subheadline)
+                        .foregroundStyle(ExpeditionTheme.textSecondary)
+                    Spacer(minLength: 4)
+                    journeyStats
+                }
+
+                VStack(alignment: .leading, spacing: 7) {
+                    Text("Your next route is ready.")
+                        .font(.subheadline)
+                        .foregroundStyle(ExpeditionTheme.textSecondary)
+                    journeyStats
+                }
             }
+        }
+    }
+
+    private var journeyStats: some View {
+        HStack(spacing: 6) {
+            StatPill(symbol: "flame.fill", text: "\(player.streak)d")
+            StatPill(symbol: "seal.fill", text: "Lv. \(player.level)")
         }
     }
 
     private var levelRail: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 7) {
             HStack {
                 Text("FIELD LEVEL \(player.level)")
-                    .font(.caption.weight(.bold))
-                    .tracking(1.2)
+                    .font(.caption2.weight(.bold))
+                    .tracking(1.1)
                 Spacer()
                 Text("\(player.xpWithinLevel) / 250 XP")
-                    .font(.caption.monospacedDigit())
+                    .font(.caption2.monospacedDigit().weight(.semibold))
             }
-            .foregroundStyle(ExpeditionTheme.inkTertiary)
+            .foregroundStyle(ExpeditionTheme.textTertiary)
             ThinProgressBar(progress: player.levelProgress)
         }
     }
 
-    private var startPanel: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .top) {
+    private func startPanel(isTight: Bool, isNarrow: Bool) -> some View {
+        VStack(alignment: .leading, spacing: isTight ? 12 : 16) {
+            HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 6) {
                     Label(selection.reason.title, systemImage: selection.reason.symbol)
                         .font(.caption.weight(.bold))
                         .foregroundStyle(ExpeditionTheme.vermilion)
+
                     Text(selection.lesson.missionTitle)
-                        .font(.system(.title2, design: .serif, weight: .bold))
-                        .foregroundStyle(ExpeditionTheme.ink)
+                        .font(.system(.title3, design: .serif, weight: .bold))
+                        .foregroundStyle(ExpeditionTheme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+
                     JapaneseInlineAudioText(text: selection.lesson.missionPrompt)
                         .font(.subheadline)
-                        .foregroundStyle(ExpeditionTheme.inkSecondary)
+                        .foregroundStyle(ExpeditionTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer()
+
+                Spacer(minLength: 0)
+
                 JapaneseAudioButton(text: selection.lesson.kanji) {
-                    VStack(spacing: 2) {
+                    VStack(spacing: 1) {
                         Text(selection.lesson.kanji)
-                            .font(.system(size: 54, weight: .medium, design: .serif))
+                            .font(.system(size: isTight ? 48 : 54, weight: .medium, design: .serif))
                         JapaneseAudioIndicator(text: selection.lesson.kanji)
                             .font(.caption2.weight(.bold))
                     }
                     .foregroundStyle(ExpeditionTheme.vermilion)
+                    .frame(width: isTight ? 66 : 76, height: isTight ? 78 : 88)
+                    .background(ExpeditionTheme.insetPaper.opacity(0.62))
+                    .overlay { RoundedRectangle(cornerRadius: 16).stroke(ExpeditionTheme.border) }
+                    .clipShape(.rect(cornerRadius: 16))
                 }
             }
+
             HStack(spacing: 8) {
                 StatPill(symbol: "clock", text: "\(max(4, selection.lesson.strokes.count + 2)) min")
-                StatPill(symbol: "speaker.wave.2.fill", text: "Audio")
                 StatPill(symbol: "pencil.and.scribble", text: "\(selection.lesson.strokes.count) strokes")
+                Spacer(minLength: 0)
+                if !isNarrow {
+                    Text("Tap the sign to hear it")
+                        .font(.caption2)
+                        .foregroundStyle(ExpeditionTheme.textTertiary)
+                }
             }
+
             Button("Begin expedition", systemImage: "arrow.right") {
                 appModel.begin(selection.lesson)
             }
             .buttonStyle(VermilionButtonStyle())
         }
-        .inkCard()
+        .inkCard(padding: isTight ? 16 : 20)
     }
 }
 
-private struct DailyRouteMap: View {
+private enum CompactRouteState: Equatable {
+    case complete
+    case current
+    case locked
+}
+
+private struct CompactRoutePreview: View {
+
     let masteries: [KanjiMastery]
     let currentLessonID: String
+    let readableCount: Int
 
     private var studiedIDs: Set<String> {
         Set(masteries.filter { $0.totalAttempts > 0 }.map(\.kanjiID))
-    }
-
-    private var completedCount: Int {
-        KanjiCatalog.stationDistrict.filter { studiedIDs.contains($0.id) }.count
     }
 
     private var routeLessons: [KanjiLesson] {
@@ -138,75 +177,102 @@ private struct DailyRouteMap: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    SectionEyebrow(text: "Daily route")
-                    Text("From symbols to meaning")
-                        .font(.system(.title3, design: .serif, weight: .bold))
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 3) {
+                    SectionEyebrow(text: "Route ahead")
+                    Text(readableCount == 0 ? "The first sign is waiting." : "\(readableCount) signs now read clearly.")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ExpeditionTheme.textPrimary)
                 }
                 Spacer()
-                Text("\(completedCount) of \(KanjiCatalog.stationDistrict.count)")
+                Text("\(studiedIDs.count) / \(KanjiCatalog.stationDistrict.count)")
                     .font(.caption.monospacedDigit().weight(.semibold))
-                    .foregroundStyle(ExpeditionTheme.inkTertiary)
+                    .foregroundStyle(ExpeditionTheme.textTertiary)
             }
 
-            GeometryReader { proxy in
-                ZStack(alignment: .topLeading) {
-                    routeLine(in: proxy.size)
-                    routeNode(at: 0)
-                        .position(x: proxy.size.width * 0.13, y: 112)
-                    routeNode(at: 1)
-                        .position(x: proxy.size.width * 0.39, y: 62)
-                    routeNode(at: 2)
-                        .position(x: proxy.size.width * 0.66, y: 120)
-                    routeNode(at: 3)
-                        .position(x: proxy.size.width * 0.89, y: 68)
+            ZStack {
+                Capsule()
+                    .fill(ExpeditionTheme.indigoSoft.opacity(0.86))
+                    .frame(height: 2)
+                    .padding(.horizontal, 29)
+
+                HStack(spacing: 3) {
+                    ForEach(Array(routeLessons.enumerated()), id: \.element.id) { index, lesson in
+                        MiniRouteStop(lesson: lesson, state: state(for: lesson.id), number: index + 1)
+                            .frame(maxWidth: .infinity)
+                    }
                 }
             }
-            .frame(height: 205)
         }
-        .inkCard()
+        .inkCard(padding: 16)
     }
 
-    private func routeNode(at index: Int) -> RouteNode {
-        let lesson = routeLessons[index]
-        let shortMeaning = lesson.meaning.components(separatedBy: " · ").first ?? lesson.meaning
-        let shortReading = lesson.primaryReading.components(separatedBy: " · ").first ?? lesson.primaryReading
-        return RouteNode(
-            number: index + 1,
-            title: shortMeaning.capitalized,
-            subtitle: "\(lesson.kanji) · \(shortReading)",
-            state: state(for: lesson.id)
-        )
-    }
-
-    private func state(for lessonID: String) -> RouteNode.State {
+    private func state(for lessonID: String) -> CompactRouteState {
         if studiedIDs.contains(lessonID) { return .complete }
         if currentLessonID == lessonID { return .current }
         return .locked
     }
+}
 
-    private func routeLine(in size: CGSize) -> some View {
-        Path { path in
-            path.move(to: CGPoint(x: size.width * 0.13, y: 112))
-            path.addCurve(
-                to: CGPoint(x: size.width * 0.39, y: 62),
-                control1: CGPoint(x: size.width * 0.20, y: 110),
-                control2: CGPoint(x: size.width * 0.30, y: 58)
-            )
-            path.addCurve(
-                to: CGPoint(x: size.width * 0.66, y: 120),
-                control1: CGPoint(x: size.width * 0.48, y: 58),
-                control2: CGPoint(x: size.width * 0.56, y: 120)
-            )
-            path.addCurve(
-                to: CGPoint(x: size.width * 0.89, y: 68),
-                control1: CGPoint(x: size.width * 0.74, y: 120),
-                control2: CGPoint(x: size.width * 0.82, y: 72)
-            )
+private struct MiniRouteStop: View {
+    private enum StateName: String {
+        case complete = "Complete"
+        case current = "Current"
+        case locked = "Locked"
+    }
+
+    let lesson: KanjiLesson
+    let state: CompactRouteState
+    let number: Int
+
+    private var isComplete: Bool { state == .complete }
+    private var isCurrent: Bool { state == .current }
+
+    var body: some View {
+        VStack(spacing: 5) {
+            ZStack {
+                Circle()
+                    .fill(fill)
+                    .frame(width: isCurrent ? 42 : 34, height: isCurrent ? 42 : 34)
+                    .overlay { Circle().stroke(stroke, lineWidth: isCurrent ? 2 : 1) }
+                Image(systemName: symbol)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(symbolColor)
+            }
+            Text(lesson.kanji)
+                .font(.system(.headline, design: .serif, weight: .bold))
+                .foregroundStyle(labelColor)
+            Text("\(number)")
+                .font(.caption2.monospacedDigit().weight(.bold))
+                .foregroundStyle(ExpeditionTheme.textTertiary)
         }
-        .stroke(ExpeditionTheme.indigoSoft, style: .init(lineWidth: 3, lineCap: .round, dash: [7, 8]))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(lesson.meaning), \(isComplete ? StateName.complete.rawValue : isCurrent ? StateName.current.rawValue : StateName.locked.rawValue)")
+    }
+
+    private var fill: Color {
+        if isComplete { return ExpeditionTheme.indigo }
+        if isCurrent { return ExpeditionTheme.raisedPaper }
+        return ExpeditionTheme.insetPaper
+    }
+
+    private var stroke: Color {
+        isCurrent ? ExpeditionTheme.vermilion : ExpeditionTheme.border
+    }
+
+    private var symbol: String {
+        if isComplete { return "checkmark" }
+        if isCurrent { return "figure.walk" }
+        return "lock.fill"
+    }
+
+    private var symbolColor: Color {
+        isComplete ? ExpeditionTheme.onIndigo : isCurrent ? ExpeditionTheme.vermilion : ExpeditionTheme.textTertiary
+    }
+
+    private var labelColor: Color {
+        isCurrent ? ExpeditionTheme.vermilion : isComplete ? ExpeditionTheme.indigo : ExpeditionTheme.textTertiary
     }
 }
 

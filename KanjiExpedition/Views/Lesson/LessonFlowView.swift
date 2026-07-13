@@ -60,6 +60,7 @@ struct LessonFlowView: View {
                         insertion: .move(edge: .trailing).combined(with: .opacity),
                         removal: .move(edge: .leading).combined(with: .opacity)
                     ))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .confirmationDialog("Leave this expedition?", isPresented: $showExitConfirmation) {
@@ -182,9 +183,10 @@ private struct QuestHeader: View {
                 VStack(spacing: 2) {
                     Text(title)
                         .font(.subheadline.weight(.bold))
+                        .foregroundStyle(ExpeditionTheme.textPrimary)
                     Text(stepLabel)
                         .font(.caption2)
-                        .foregroundStyle(ExpeditionTheme.inkTertiary)
+                        .foregroundStyle(ExpeditionTheme.textTertiary)
                 }
                 .frame(maxWidth: .infinity)
                 StatPill(symbol: "lightbulb.fill", text: "3 clues")
@@ -204,43 +206,51 @@ private struct LessonBriefingView: View {
     let onContinue: () -> Void
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 26) {
-                Spacer(minLength: 16)
+        GeometryReader { proxy in
+            let isTight = proxy.size.height < 590
+            let glyphSize = min(
+                proxy.size.width - 104,
+                max(isTight ? 148 : 164, min(isTight ? 184 : 210, proxy.size.height * 0.34))
+            )
+
+            VStack(spacing: isTight ? 12 : 17) {
+                Spacer(minLength: isTight ? 6 : 16)
                 SectionEyebrow(text: "New field sign")
+
                 JapaneseAudioButton(text: lesson.kanji) {
                     Text(lesson.kanji)
-                        .font(.system(size: 150, weight: .medium, design: .serif))
-                        .foregroundStyle(ExpeditionTheme.ink)
-                        .frame(width: 230, height: 230)
+                        .font(.system(size: glyphSize * 0.64, weight: .medium, design: .serif))
+                        .foregroundStyle(ExpeditionTheme.textPrimary)
+                        .frame(width: glyphSize, height: glyphSize)
                         .background(ExpeditionTheme.insetPaper.opacity(0.55))
-                        .overlay { RoundedRectangle(cornerRadius: 28).stroke(ExpeditionTheme.border) }
+                        .overlay { RoundedRectangle(cornerRadius: 24).stroke(ExpeditionTheme.border) }
                         .overlay(alignment: .topTrailing) {
                             JapaneseAudioIndicator(text: lesson.kanji)
-                                .font(.body.weight(.semibold))
+                                .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(ExpeditionTheme.vermilion)
-                                .frame(width: 42, height: 42)
-                                .background(ExpeditionTheme.raisedPaper.opacity(0.96))
+                                .frame(width: 38, height: 38)
+                                .background(ExpeditionTheme.raisedPaper)
                                 .overlay { Circle().stroke(ExpeditionTheme.border) }
                                 .clipShape(Circle())
-                                .padding(12)
+                                .padding(9)
                         }
                         .compositingGroup()
-                        .clipShape(.rect(cornerRadius: 28))
+                        .clipShape(.rect(cornerRadius: 24))
                 }
 
-                VStack(spacing: 8) {
+                VStack(spacing: 6) {
                     Text(lesson.meaning)
-                        .font(.system(.title, design: .serif, weight: .bold))
+                        .font(.system(.title2, design: .serif, weight: .bold))
+                        .foregroundStyle(ExpeditionTheme.textPrimary)
                     JapaneseInlineAudioText(text: lesson.primaryReading)
                         .font(.title3.weight(.medium))
                         .foregroundStyle(ExpeditionTheme.vermilion)
                     JapaneseInlineAudioText(text: lesson.missionPrompt)
+                        .font(.subheadline)
                         .multilineTextAlignment(.center)
-                        .foregroundStyle(ExpeditionTheme.inkSecondary)
-                        .padding(.top, 4)
+                        .foregroundStyle(ExpeditionTheme.textSecondary)
                 }
-                .padding(.horizontal, 26)
+                .padding(.horizontal, 18)
 
                 HStack(spacing: 8) {
                     StatPill(symbol: "speaker.wave.2.fill", text: "Hear")
@@ -250,11 +260,12 @@ private struct LessonBriefingView: View {
 
                 Button("Start with sound", systemImage: "speaker.wave.2.fill", action: onContinue)
                     .buttonStyle(VermilionButtonStyle())
-                    .padding(.horizontal, 20)
-                Spacer(minLength: 24)
+                Spacer(minLength: 0)
             }
+            .padding(.horizontal, 20)
+            .padding(.bottom, isTight ? 10 : 16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .scrollIndicators(.hidden)
     }
 }
 
@@ -268,39 +279,44 @@ private struct CompletionView: View {
     @State private var hasContinued = false
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 26) {
-                Spacer(minLength: 24)
-                StampView(kanji: lesson.kanji, caption: "Readable")
+        GeometryReader { proxy in
+            let isTight = proxy.size.height < 590
+
+            VStack(spacing: isTight ? 12 : 18) {
+                Spacer(minLength: isTight ? 8 : 18)
+                StampView(kanji: lesson.kanji, caption: "Readable", size: isTight ? 96 : 112)
                     .transition(.scale(scale: 1.35).combined(with: .opacity))
                 SectionEyebrow(text: "Expedition stamped")
                 Text("The sign is yours now.")
-                    .font(.system(.largeTitle, design: .serif, weight: .bold))
+                    .font(.system(.title, design: .serif, weight: .bold))
+                    .foregroundStyle(ExpeditionTheme.textPrimary)
                     .multilineTextAlignment(.center)
                 JapaneseInlineAudioText(text: "Stamped automatically. \(lesson.kanji) returns in a different context in \(reward.reviewIntervalDays) \(reward.reviewIntervalDays == 1 ? "day" : "days").")
+                    .font(.subheadline)
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(ExpeditionTheme.inkSecondary)
-                    .padding(.horizontal, 28)
+                    .foregroundStyle(ExpeditionTheme.textSecondary)
+                    .padding(.horizontal, 12)
 
-                HStack(spacing: 12) {
-                    rewardStat(value: "+\(reward.xp)", label: "XP")
-                    rewardStat(value: "+1", label: "Readable sign")
-                    rewardStat(value: "\(reward.reviewIntervalDays)d", label: "Next review")
+                HStack(spacing: 8) {
+                    rewardStat(value: "+\(reward.xp)", label: "XP", compact: isTight)
+                    rewardStat(value: "+1", label: "Readable", compact: isTight)
+                    rewardStat(value: "\(reward.reviewIntervalDays)d", label: "Review", compact: isTight)
                 }
-                .padding(.horizontal, 20)
+
+                Spacer(minLength: 0)
 
                 Button("Continue now", systemImage: "arrow.right", action: continueToDistrict)
                     .buttonStyle(VermilionButtonStyle())
-                    .padding(.horizontal, 20)
                 if !reduceMotion && !voiceOverEnabled {
                     Text("Returning to the district…")
-                        .font(.caption)
-                        .foregroundStyle(ExpeditionTheme.inkTertiary)
+                        .font(.caption2)
+                        .foregroundStyle(ExpeditionTheme.textTertiary)
                 }
-                Spacer(minLength: 24)
             }
+            .padding(.horizontal, 20)
+            .padding(.bottom, isTight ? 10 : 16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .scrollIndicators(.hidden)
         .sensoryFeedback(.success, trigger: reward.xp)
         .task(id: reward.xp) {
             guard !reduceMotion, !voiceOverEnabled else { return }
@@ -316,17 +332,17 @@ private struct CompletionView: View {
         action()
     }
 
-    private func rewardStat(value: String, label: String) -> some View {
+    private func rewardStat(value: String, label: String, compact: Bool) -> some View {
         VStack(spacing: 3) {
             Text(value)
                 .font(.title3.monospacedDigit().weight(.bold))
                 .foregroundStyle(ExpeditionTheme.vermilion)
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(ExpeditionTheme.inkTertiary)
+                .foregroundStyle(ExpeditionTheme.textTertiary)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
+        .padding(.vertical, compact ? 10 : 14)
         .background(ExpeditionTheme.raisedPaper)
         .overlay { RoundedRectangle(cornerRadius: 14).stroke(ExpeditionTheme.border) }
         .clipShape(.rect(cornerRadius: 14))

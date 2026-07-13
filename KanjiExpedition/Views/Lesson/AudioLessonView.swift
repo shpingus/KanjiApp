@@ -11,60 +11,66 @@ struct AudioLessonView: View {
 
     private var isCorrect: Bool { selectedChoice == lesson.audioReading }
     private var isPlaying: Bool { audioCoach.isPlaying(lesson.audioWord) }
+    private var canContinue: Bool { isCorrect || attempts >= 2 }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                Spacer(minLength: 18)
+        GeometryReader { proxy in
+            let isTight = proxy.size.height < 590
+            let hasFeedback = selectedChoice != nil
+            let soundTileHeight: CGFloat = hasFeedback ? (isTight ? 112 : 128) : (isTight ? 126 : 150)
+            let soundTileWidth = min(proxy.size.width - 112, isTight ? 176 : 202)
+
+            VStack(spacing: hasFeedback ? (isTight ? 8 : 10) : (isTight ? 10 : 14)) {
+                Spacer(minLength: hasFeedback ? 0 : (isTight ? 6 : 14))
                 SectionEyebrow(text: "Sound before symbols")
                 Text("What did you hear?")
-                    .font(.system(.largeTitle, design: .serif, weight: .bold))
+                    .font(.system(.title, design: .serif, weight: .bold))
+                    .foregroundStyle(ExpeditionTheme.textPrimary)
 
                 Button(action: playAudio) {
-                    VStack(spacing: 12) {
+                    VStack(spacing: 9) {
                         Image(systemName: "speaker.wave.2.fill")
-                            .font(.system(size: 36, weight: .semibold))
+                            .font(.system(size: isTight ? 30 : 34, weight: .semibold))
                         WaveformView(isActive: isPlaying)
                         Text("Tap to hear Japanese")
                             .font(.caption.weight(.semibold))
                     }
                     .foregroundStyle(ExpeditionTheme.indigo)
-                    .frame(width: 210, height: 180)
+                    .frame(width: soundTileWidth, height: soundTileHeight)
                     .background(ExpeditionTheme.raisedPaper)
-                    .overlay { RoundedRectangle(cornerRadius: 28).stroke(ExpeditionTheme.indigo.opacity(0.18), lineWidth: 1) }
-                    .clipShape(.rect(cornerRadius: 28))
+                    .overlay { RoundedRectangle(cornerRadius: 24).stroke(ExpeditionTheme.indigo.opacity(0.18), lineWidth: 1) }
+                    .clipShape(.rect(cornerRadius: 24))
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Plays the word at a natural Japanese speaking rate")
 
-                VStack(spacing: 10) {
+                VStack(spacing: 8) {
                     ForEach(lesson.audioChoices, id: \.self) { choice in
-                        answerButton(choice)
+                        answerButton(choice, compact: isTight)
                     }
                 }
-                .padding(.horizontal, 20)
 
-                if let selectedChoice {
-                    feedback(selectedChoice)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
+                feedbackSlot
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: isTight ? 40 : 48)
+                    .layoutPriority(1)
 
-                if isCorrect || attempts >= 2 {
-                    Button(isCorrect ? "Continue to writing" : "Review and continue", systemImage: "arrow.right") {
-                        onComplete(isCorrect)
-                    }
-                    .buttonStyle(VermilionButtonStyle())
-                    .padding(.horizontal, 20)
+                Button(canContinue ? (isCorrect ? "Continue to writing" : "Review and continue") : "Choose a reading to continue", systemImage: "arrow.right") {
+                    onComplete(isCorrect)
                 }
-                Spacer(minLength: 24)
+                .buttonStyle(VermilionButtonStyle())
+                .disabled(!canContinue)
+                Spacer(minLength: 0)
             }
+            .padding(.horizontal, 20)
+            .padding(.bottom, isTight ? 10 : 16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .scrollIndicators(.hidden)
         .sensoryFeedback(isCorrect ? .success : .error, trigger: selectedChoice)
         .onDisappear { audioCoach.stop() }
     }
 
-    private func answerButton(_ choice: String) -> some View {
+    private func answerButton(_ choice: String, compact: Bool) -> some View {
         Button {
             audioCoach.play(choice)
             guard !isCorrect else { return }
@@ -85,8 +91,10 @@ struct AudioLessonView: View {
                         .foregroundStyle(choice == lesson.audioReading ? ExpeditionTheme.matcha : ExpeditionTheme.vermilion)
                 }
             }
-            .foregroundStyle(ExpeditionTheme.ink)
-            .padding(17)
+            .foregroundStyle(ExpeditionTheme.textPrimary)
+            .padding(.horizontal, 15)
+            .padding(.vertical, compact ? 10 : 13)
+            .frame(minHeight: 48)
             .background(ExpeditionTheme.raisedPaper)
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
@@ -98,16 +106,24 @@ struct AudioLessonView: View {
         .accessibilityHint("Plays this Japanese reading and selects it as the answer")
     }
 
-    private func feedback(_ choice: String) -> some View {
-        VStack(spacing: 7) {
-            JapaneseInlineAudioText(text: choice == lesson.audioReading ? "That is \(lesson.audioReading)." : lesson.audioHint)
-                .font(.headline)
-            JapaneseInlineAudioText(text: lesson.compoundNote)
-                .font(.subheadline)
-                .foregroundStyle(ExpeditionTheme.inkSecondary)
+    @ViewBuilder
+    private var feedbackSlot: some View {
+        if let selectedChoice {
+            VStack(spacing: 3) {
+                JapaneseInlineAudioText(text: selectedChoice == lesson.audioReading ? "That is \(lesson.audioReading)." : lesson.audioHint)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(ExpeditionTheme.textPrimary)
+                JapaneseInlineAudioText(text: lesson.compoundNote)
+                    .font(.caption)
+                    .foregroundStyle(ExpeditionTheme.textSecondary)
+            }
+            .multilineTextAlignment(.center)
+        } else {
+            Text("Listen, then choose the reading that matches.")
+                .font(.caption)
+                .foregroundStyle(ExpeditionTheme.textTertiary)
+                .multilineTextAlignment(.center)
         }
-        .multilineTextAlignment(.center)
-        .padding(.horizontal, 24)
     }
 
     private func playAudio() {

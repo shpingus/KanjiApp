@@ -147,10 +147,10 @@ struct RouteNode: View {
             }
             Text(title)
                 .font(.caption.weight(.bold))
-                .foregroundStyle(ExpeditionTheme.ink)
+                .foregroundStyle(ExpeditionTheme.textPrimary)
             JapaneseInlineAudioText(text: subtitle)
                 .font(.caption2)
-                .foregroundStyle(ExpeditionTheme.inkTertiary)
+                .foregroundStyle(ExpeditionTheme.textTertiary)
         }
         .frame(width: 92)
         .accessibilityElement(children: .contain)
@@ -169,7 +169,7 @@ struct RouteNode: View {
     }
 
     private var symbolColor: Color {
-        state == .complete ? .white : state == .current ? ExpeditionTheme.vermilion : ExpeditionTheme.inkMuted
+        state == .complete ? ExpeditionTheme.onIndigo : state == .current ? ExpeditionTheme.vermilion : ExpeditionTheme.textTertiary
     }
 
     private var symbol: String {
@@ -250,11 +250,12 @@ struct ExpeditionTabBar: View {
                         Image(systemName: section.symbol)
                             .font(.body.weight(.semibold))
                         Text(section.title)
-                            .font(.caption2.weight(.semibold))
+                            .font(.caption.weight(.semibold))
                     }
                     .foregroundStyle(selection == section ? ExpeditionTheme.vermilion : ExpeditionTheme.inkTertiary)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 8)
+                    .frame(minHeight: 52)
                     .background {
                         if selection == section {
                             Capsule()

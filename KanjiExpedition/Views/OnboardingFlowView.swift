@@ -10,57 +10,38 @@ struct OnboardingFlowView: View {
     var body: some View {
         ZStack {
             PaperBackground()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+            GeometryReader { proxy in
+                let isTight = proxy.size.height < 700
+
+                VStack(alignment: .leading, spacing: isTight ? 14 : 20) {
+                    Spacer(minLength: isTight ? 8 : 24)
                     onboardingHeader
-                    routeExplanation
                     goalChoices
                     selectionConfirmation
+                    Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 28)
-                .padding(.bottom, 32)
+                .padding(.vertical, isTight ? 16 : 28)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
-            .scrollIndicators(.hidden)
         }
         .sensoryFeedback(.selection, trigger: selectedGoal)
     }
 
     private var onboardingHeader: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             SectionEyebrow(text: "Open your field journal")
             Text("Why are you learning kanji?")
-                .font(.system(.largeTitle, design: .serif, weight: .bold))
-                .foregroundStyle(ExpeditionTheme.ink)
-            Text("Pick the destination that matters most today. It only decides what arrives first; you can change it later.")
-                .font(.body)
-                .foregroundStyle(ExpeditionTheme.inkSecondary)
+                .font(.system(.title, design: .serif, weight: .bold))
+                .foregroundStyle(ExpeditionTheme.textPrimary)
+            Text("Choose the destination that matters now. Reviews still arrive first, and you can change the route later.")
+                .font(.subheadline)
+                .foregroundStyle(ExpeditionTheme.textSecondary)
         }
-    }
-
-    private var routeExplanation: some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: "map.fill")
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(ExpeditionTheme.vermilion)
-                .frame(width: 42, height: 42)
-                .background(ExpeditionTheme.vermilion.opacity(0.08))
-                .clipShape(.rect(cornerRadius: 12))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("One route. No setup maze.")
-                    .font(.headline)
-                Text("Reviews always come first. New signs then follow your reason for learning.")
-                    .font(.subheadline)
-                    .foregroundStyle(ExpeditionTheme.inkSecondary)
-            }
-        }
-        .inkCard()
-        .accessibilityElement(children: .combine)
     }
 
     private var goalChoices: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 10) {
             ForEach(LearningGoal.allCases) { goal in
                 GoalChoiceButton(
                     goal: goal,
@@ -79,13 +60,13 @@ struct OnboardingFlowView: View {
     @ViewBuilder
     private var selectionConfirmation: some View {
         if let selectedGoal {
-            HStack(spacing: 10) {
+            HStack(spacing: 9) {
                 Image(systemName: "checkmark.seal.fill")
                     .foregroundStyle(ExpeditionTheme.matcha)
                     .accessibilityHidden(true)
                 Text("Your \(selectedGoal.routeLabel.lowercased()) is set.")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ExpeditionTheme.ink)
+                    .foregroundStyle(ExpeditionTheme.textPrimary)
                 Spacer()
                 ProgressView()
                     .tint(ExpeditionTheme.vermilion)
@@ -118,36 +99,42 @@ private struct GoalChoiceButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(alignment: .top, spacing: 14) {
+            HStack(alignment: .center, spacing: 12) {
                 Image(systemName: goal.symbol)
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(isSelected ? .white : ExpeditionTheme.indigo)
-                    .frame(width: 44, height: 44)
-                    .background(isSelected ? ExpeditionTheme.vermilion : ExpeditionTheme.indigo.opacity(0.08))
+                    .foregroundStyle(isSelected ? ExpeditionTheme.onVermilion : ExpeditionTheme.indigo)
+                    .frame(width: 40, height: 40)
+                    .background(isSelected ? ExpeditionTheme.vermilion.opacity(0.92) : ExpeditionTheme.indigo.opacity(0.08))
                     .clipShape(.rect(cornerRadius: 12))
+                    .opacity(isDimmed ? 0.56 : 1)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
+
+                VStack(alignment: .leading, spacing: 3) {
                     Text(goal.title)
                         .font(.headline)
+                        .foregroundStyle(isSelected ? ExpeditionTheme.onVermilion : ExpeditionTheme.textPrimary)
                     Text(goal.subtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(isSelected ? ExpeditionTheme.raisedPaper.opacity(0.88) : ExpeditionTheme.inkSecondary)
+                        .font(.caption)
+                        .foregroundStyle(isSelected ? ExpeditionTheme.onVermilion : ExpeditionTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+
                 Spacer(minLength: 0)
+
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "arrow.right.circle")
                     .font(.title3)
-                    .foregroundStyle(isSelected ? .white : ExpeditionTheme.inkTertiary)
+                    .foregroundStyle(isSelected ? ExpeditionTheme.onVermilion : ExpeditionTheme.textTertiary)
+                    .opacity(isDimmed ? 0.56 : 1)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(isSelected ? .white : ExpeditionTheme.ink)
-            .padding(16)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
             .background(isSelected ? ExpeditionTheme.vermilion : ExpeditionTheme.raisedPaper)
             .overlay {
-                RoundedRectangle(cornerRadius: 20)
+                RoundedRectangle(cornerRadius: 18)
                     .stroke(isSelected ? ExpeditionTheme.vermilion : ExpeditionTheme.border, lineWidth: 1)
             }
-            .clipShape(.rect(cornerRadius: 20))
-            .opacity(isDimmed ? 0.48 : 1)
+            .clipShape(.rect(cornerRadius: 18))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(goal.title)
