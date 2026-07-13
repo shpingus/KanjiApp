@@ -147,10 +147,10 @@ struct RouteNode: View {
             }
             Text(title)
                 .font(.caption.weight(.bold))
-                .foregroundStyle(ExpeditionTheme.ink)
+                .foregroundStyle(ExpeditionTheme.textPrimary)
             JapaneseInlineAudioText(text: subtitle)
                 .font(.caption2)
-                .foregroundStyle(ExpeditionTheme.inkTertiary)
+                .foregroundStyle(ExpeditionTheme.textTertiary)
         }
         .frame(width: 92)
         .accessibilityElement(children: .contain)
@@ -169,7 +169,7 @@ struct RouteNode: View {
     }
 
     private var symbolColor: Color {
-        state == .complete ? .white : state == .current ? ExpeditionTheme.vermilion : ExpeditionTheme.inkMuted
+        state == .complete ? ExpeditionTheme.onIndigo : state == .current ? ExpeditionTheme.vermilion : ExpeditionTheme.textTertiary
     }
 
     private var symbol: String {
@@ -183,7 +183,6 @@ struct RouteNode: View {
 
 struct StampView: View {
     let kanji: String
-    let caption: String
     var size: CGFloat = 116
 
     var body: some View {
@@ -193,19 +192,14 @@ struct StampView: View {
             Circle()
                 .stroke(ExpeditionTheme.vermilion.opacity(0.55), lineWidth: 1)
                 .padding(8)
-            VStack(spacing: 0) {
-                JapaneseAudioButton(text: kanji) {
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(kanji)
-                        JapaneseAudioIndicator(text: kanji)
-                            .font(.system(size: max(8, size * 0.09), weight: .bold))
-                    }
+            JapaneseAudioButton(text: kanji) {
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    Text(kanji)
+                    JapaneseAudioIndicator(text: kanji)
+                        .font(.system(size: max(8, size * 0.09), weight: .bold))
                 }
-                .font(.system(size: size * 0.44, weight: .bold, design: .serif))
-                Text(caption.uppercased())
-                    .font(.system(size: 8, weight: .bold))
-                    .tracking(1.1)
             }
+            .font(.system(size: size * 0.44, weight: .bold, design: .serif))
             .foregroundStyle(ExpeditionTheme.vermilion)
         }
         .frame(width: size, height: size)
@@ -250,11 +244,12 @@ struct ExpeditionTabBar: View {
                         Image(systemName: section.symbol)
                             .font(.body.weight(.semibold))
                         Text(section.title)
-                            .font(.caption2.weight(.semibold))
+                            .font(.caption.weight(.semibold))
                     }
                     .foregroundStyle(selection == section ? ExpeditionTheme.vermilion : ExpeditionTheme.inkTertiary)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 8)
+                    .frame(minHeight: 52)
                     .background {
                         if selection == section {
                             Capsule()

@@ -20,18 +20,21 @@ struct GoalsView: View {
     private var goal: LearningGoal { player.learningGoal ?? .travel }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
+        GeometryReader { proxy in
+            let isTight = proxy.size.height < 680
+
+            VStack(alignment: .leading, spacing: isTight ? 12 : 16) {
                 header
                 currentRoute
                 selectionRules
-                sourcesCard
+                Spacer(minLength: 0)
+                sourcesButton
             }
             .padding(.horizontal, 20)
-            .padding(.top, 18)
-            .padding(.bottom, 24)
+            .padding(.top, isTight ? 10 : 18)
+            .padding(.bottom, isTight ? 8 : 14)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .scrollIndicators(.hidden)
         .sheet(item: $presentedSheet) { sheet in
             switch sheet {
             case .changeRoute:
@@ -43,32 +46,37 @@ struct GoalsView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 4) {
             SectionEyebrow(text: "Route settings")
             Text("Keep the route simple")
-                .font(.system(.largeTitle, design: .serif, weight: .bold))
+                .font(.system(.title, design: .serif, weight: .bold))
+                .foregroundStyle(ExpeditionTheme.textPrimary)
             Text("One focus shapes new material. Your due reviews never get pushed aside.")
-                .foregroundStyle(ExpeditionTheme.inkSecondary)
+                .font(.subheadline)
+                .foregroundStyle(ExpeditionTheme.textSecondary)
         }
     }
 
     private var currentRoute: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .top, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
                 Image(systemName: goal.symbol)
                     .font(.title2.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 50, height: 50)
+                    .foregroundStyle(ExpeditionTheme.onVermilion)
+                    .frame(width: 46, height: 46)
                     .background(ExpeditionTheme.vermilion)
                     .clipShape(.rect(cornerRadius: 14))
                     .accessibilityHidden(true)
+
                 VStack(alignment: .leading, spacing: 4) {
                     SectionEyebrow(text: "Your route")
                     Text(goal.title)
-                        .font(.system(.title2, design: .serif, weight: .bold))
+                        .font(.system(.title3, design: .serif, weight: .bold))
+                        .foregroundStyle(ExpeditionTheme.textPrimary)
                     Text(goal.subtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(ExpeditionTheme.inkSecondary)
+                        .font(.caption)
+                        .foregroundStyle(ExpeditionTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
             }
@@ -76,41 +84,26 @@ struct GoalsView: View {
             Button("Change route", systemImage: "arrow.triangle.2.circlepath") {
                 presentedSheet = .changeRoute
             }
-            .buttonStyle(.bordered)
-            .tint(ExpeditionTheme.indigo)
+            .buttonStyle(FieldToolButtonStyle())
         }
-        .inkCard()
+        .inkCard(padding: 16)
     }
 
     private var selectionRules: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 10) {
             SectionEyebrow(text: "What arrives next")
             RouteRuleRow(number: 1, title: "Due review", detail: "What you are about to forget comes first.")
-            RouteRuleRow(number: 2, title: goal.title, detail: "New kanji are chosen for your selected route.")
-            RouteRuleRow(number: 3, title: "Weak skill", detail: "When the district is complete, the least stable skill gets practice.")
+            RouteRuleRow(number: 2, title: goal.title, detail: "New kanji follow your selected route.")
+            RouteRuleRow(number: 3, title: "Weak skill", detail: "The least stable skill gets practice.")
         }
-        .inkCard()
+        .inkCard(padding: 16)
     }
 
-    private var sourcesCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                Image(systemName: "books.vertical.fill")
-                    .foregroundStyle(ExpeditionTheme.indigo)
-                    .accessibilityHidden(true)
-                Text("Japanese data sources")
-                    .font(.headline)
-            }
-            Text("Kanji references, stroke-order data, and Japanese pronunciation files are bundled for offline learning. View the source and licence details.")
-                .font(.subheadline)
-                .foregroundStyle(ExpeditionTheme.inkSecondary)
-            Button("View sources and licences", systemImage: "doc.text") {
-                presentedSheet = .sources
-            }
-            .buttonStyle(.bordered)
-            .tint(ExpeditionTheme.indigo)
+    private var sourcesButton: some View {
+        Button("Offline sources & licences", systemImage: "books.vertical.fill") {
+            presentedSheet = .sources
         }
-        .inkCard()
+        .buttonStyle(FieldToolButtonStyle())
     }
 }
 
@@ -129,10 +122,12 @@ private struct RouteRuleRow: View {
                 .clipShape(Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.semibold))
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(ExpeditionTheme.textPrimary)
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(ExpeditionTheme.inkSecondary)
+                    .foregroundStyle(ExpeditionTheme.textSecondary)
             }
         }
         .accessibilityElement(children: .combine)
@@ -146,51 +141,53 @@ private struct GoalPickerSheet: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Choose what should influence new material. Reviews stay first either way.")
-                        .font(.subheadline)
-                        .foregroundStyle(ExpeditionTheme.inkSecondary)
-                        .padding(.bottom, 4)
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Choose what should influence new material. Reviews stay first either way.")
+                    .font(.subheadline)
+                    .foregroundStyle(ExpeditionTheme.textSecondary)
+                    .padding(.bottom, 4)
 
-                    ForEach(LearningGoal.allCases) { goal in
-                        Button {
-                            select(goal)
-                        } label: {
-                            HStack(spacing: 14) {
-                                Image(systemName: goal.symbol)
-                                    .font(.title3.weight(.semibold))
-                                    .foregroundStyle(player.learningGoal == goal ? .white : ExpeditionTheme.indigo)
-                                    .frame(width: 42, height: 42)
-                                    .background(player.learningGoal == goal ? ExpeditionTheme.vermilion : ExpeditionTheme.indigo.opacity(0.08))
-                                    .clipShape(.rect(cornerRadius: 12))
-                                    .accessibilityHidden(true)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(goal.title).font(.headline)
-                                    Text(goal.subtitle)
-                                        .font(.caption)
-                                        .foregroundStyle(ExpeditionTheme.inkSecondary)
-                                }
-                                Spacer(minLength: 0)
-                                if player.learningGoal == goal {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(ExpeditionTheme.vermilion)
-                                        .accessibilityHidden(true)
-                                }
+                ForEach(LearningGoal.allCases) { goal in
+                    Button {
+                        select(goal)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: goal.symbol)
+                                .font(.title3.weight(.semibold))
+                                .foregroundStyle(player.learningGoal == goal ? ExpeditionTheme.onVermilion : ExpeditionTheme.indigo)
+                                .frame(width: 40, height: 40)
+                                .background(player.learningGoal == goal ? ExpeditionTheme.vermilion : ExpeditionTheme.indigo.opacity(0.08))
+                                .clipShape(.rect(cornerRadius: 12))
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(goal.title)
+                                    .font(.headline)
+                                    .foregroundStyle(ExpeditionTheme.textPrimary)
+                                Text(goal.subtitle)
+                                    .font(.caption)
+                                    .foregroundStyle(ExpeditionTheme.textSecondary)
                             }
-                            .padding(14)
-                            .background(ExpeditionTheme.raisedPaper)
-                            .overlay { RoundedRectangle(cornerRadius: 16).stroke(ExpeditionTheme.border) }
-                            .clipShape(.rect(cornerRadius: 16))
+                            Spacer(minLength: 0)
+                            if player.learningGoal == goal {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(ExpeditionTheme.vermilion)
+                                    .accessibilityHidden(true)
+                            }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(goal.title)
-                        .accessibilityHint(goal.subtitle)
-                        .accessibilityAddTraits(player.learningGoal == goal ? .isSelected : [])
+                        .padding(12)
+                        .background(ExpeditionTheme.raisedPaper)
+                        .overlay { RoundedRectangle(cornerRadius: 16).stroke(ExpeditionTheme.border) }
+                        .clipShape(.rect(cornerRadius: 16))
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(goal.title)
+                    .accessibilityHint(goal.subtitle)
+                    .accessibilityAddTraits(player.learningGoal == goal ? .isSelected : [])
                 }
-                .padding(20)
+
+                Spacer(minLength: 0)
             }
+            .padding(20)
             .background(PaperBackground())
             .navigationTitle("Change route")
             .navigationBarTitleDisplayMode(.inline)
@@ -200,7 +197,7 @@ private struct GoalPickerSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium])
     }
 
     private func select(_ goal: LearningGoal) {
@@ -215,38 +212,35 @@ private struct SourcesLicensesSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    Text("Kanji Expedition preloads \(OfflineKanjiLibrary.joyoKanjiCount.formatted()) Jōyō kanji records and \(OfflineKanjiLibrary.totalStrokeCount.formatted()) ordered drawing guides, so lessons work without a network connection.")
-                } header: {
-                    Text("Offline library")
-                }
+            VStack(alignment: .leading, spacing: 12) {
+                SectionEyebrow(text: "Offline library")
+                Text("The journal ships \(OfflineKanjiLibrary.joyoKanjiCount.formatted()) Jōyō records and \(OfflineKanjiLibrary.totalStrokeCount.formatted()) stroke guides, so each route works without a network connection.")
+                    .font(.subheadline)
+                    .foregroundStyle(ExpeditionTheme.textSecondary)
 
-                Section {
-                    SourceRow(
-                        title: "KANJIDIC2 + JMdict",
-                        detail: "Bundled kanji metadata, readings, and meanings. EDRDG, CC BY-SA 4.0. JMdict is reserved for the curated vocabulary layer.",
-                        sourceURL: URL(string: "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project")!,
-                        licenceURL: URL(string: "https://www.edrdg.org/edrdg/licence.html")!
-                    )
-                    SourceRow(
-                        title: "KanjiVG",
-                        detail: "Bundled packed drawing guides derived from ordered stroke paths. Ulrich Apel and contributors, CC BY-SA 3.0.",
-                        sourceURL: URL(string: "https://github.com/KanjiVG/kanjivg")!,
-                        licenceURL: URL(string: "https://creativecommons.org/licenses/by-sa/3.0/")!
-                    )
-                    SourceRow(
-                        title: "Kanji Alive",
-                        detail: "Planned source for future curated examples and human-recorded audio; not bundled in this build. CC BY 4.0.",
-                        sourceURL: URL(string: "https://kanjialive.com/")!,
-                        licenceURL: URL(string: "https://creativecommons.org/licenses/by/4.0/")!
-                    )
-                } header: {
-                    Text("Sources")
-                } footer: {
-                    Text("Source data is credited and versioned in the app repository. JLPT coverage is an estimate because the current exam publishes no official kanji list.")
-                }
+                SourceRow(
+                    title: "KANJIDIC2 + JMdict",
+                    detail: "Kanji metadata and readings. EDRDG, CC BY-SA 4.0.",
+                    sourceURL: URL(string: "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project")!,
+                    licenceURL: URL(string: "https://www.edrdg.org/edrdg/licence.html")!
+                )
+                SourceRow(
+                    title: "KanjiVG",
+                    detail: "Ordered drawing guides. Ulrich Apel and contributors, CC BY-SA 3.0.",
+                    sourceURL: URL(string: "https://github.com/KanjiVG/kanjivg")!,
+                    licenceURL: URL(string: "https://creativecommons.org/licenses/by-sa/3.0/")!
+                )
+                SourceRow(
+                    title: "Kanji Alive",
+                    detail: "Future curated examples and human-recorded audio, CC BY 4.0.",
+                    sourceURL: URL(string: "https://kanjialive.com/")!,
+                    licenceURL: URL(string: "https://creativecommons.org/licenses/by/4.0/")!
+                )
+
+                Spacer(minLength: 0)
             }
+            .padding(20)
+            .background(PaperBackground())
             .navigationTitle("Sources & licences")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -255,6 +249,7 @@ private struct SourcesLicensesSheet: View {
                 }
             }
         }
+        .presentationDetents([.large])
     }
 }
 
@@ -266,10 +261,12 @@ private struct SourceRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.headline)
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(ExpeditionTheme.textPrimary)
             Text(detail)
                 .font(.subheadline)
-                .foregroundStyle(ExpeditionTheme.inkSecondary)
+                .foregroundStyle(ExpeditionTheme.textSecondary)
             HStack(spacing: 14) {
                 Link("Source", destination: sourceURL)
                 Link("Licence", destination: licenceURL)

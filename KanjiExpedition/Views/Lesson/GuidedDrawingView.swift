@@ -49,23 +49,34 @@ struct GuidedDrawingView: View {
             guard !Task.isCancelled else { return }
             templates = libraryTemplates ?? lesson.strokes
         }
+        .sensoryFeedback(.success, trigger: completedStrokes.count)
+        .sensoryFeedback(.error, trigger: failedAttempts)
         .onDisappear { demonstrationTask?.cancel() }
     }
 
-    @ViewBuilder
     private func practice(templates: [StrokeTemplate]) -> some View {
         let isComplete = currentIndex == templates.count
-        ScrollView {
-            VStack(spacing: 20) {
-                Spacer(minLength: 6)
+
+        return GeometryReader { proxy in
+            let isTight = proxy.size.height < 590
+            let canvasLimit: CGFloat = isComplete ? (isTight ? 226 : 252) : (isTight ? 244 : 278)
+            let canvasSide = min(
+                proxy.size.width - 40,
+                max(220, min(canvasLimit, proxy.size.height * (isComplete ? 0.42 : 0.46)))
+            )
+
+            VStack(spacing: isTight ? 8 : 12) {
+                Spacer(minLength: isTight ? 4 : 8)
                 SectionEyebrow(text: practiceMode == .guided ? "Guided ink" : "Recall ink")
                 Text(isComplete ? "The shape is complete" : "Stroke \(currentIndex + 1) of \(templates.count)")
-                    .font(.system(.largeTitle, design: .serif, weight: .bold))
+                    .font(.system(.title, design: .serif, weight: .bold))
+                    .foregroundStyle(ExpeditionTheme.textPrimary)
                     .multilineTextAlignment(.center)
                 Text(instruction(for: templates, isComplete: isComplete))
-                    .foregroundStyle(ExpeditionTheme.inkSecondary)
+                    .font(.caption)
+                    .foregroundStyle(ExpeditionTheme.textSecondary)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, 14)
 
                 DrawingCanvas(
                     templates: templates,
@@ -78,90 +89,43 @@ struct GuidedDrawingView: View {
                     onEnded: { evaluateCurrentStroke($0, templates: templates) },
                     demonstrationProgress: demonstrationProgress
                 )
-                .frame(height: 390)
+                .frame(width: canvasSide, height: canvasSide)
                 .overlay(alignment: .topTrailing) {
                     JapaneseAudioButton(text: lesson.kanji) {
                         JapaneseAudioIndicator(text: lesson.kanji)
-                            .font(.body.weight(.semibold))
+                            .font(.subheadline.weight(.semibold))
                             .foregroundStyle(ExpeditionTheme.vermilion)
-                            .frame(width: 44, height: 44)
-                            .background(ExpeditionTheme.raisedPaper.opacity(0.96))
+                            .frame(width: 38, height: 38)
+                            .background(ExpeditionTheme.raisedPaper)
                             .overlay { Circle().stroke(ExpeditionTheme.border) }
                             .clipShape(Circle())
                     }
-                    .padding(12)
+                    .padding(8)
                 }
-                .padding(.horizontal, 20)
 
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     Button("Undo", systemImage: "arrow.uturn.backward") { undo() }
                         .disabled(completedStrokes.isEmpty)
                     Button("Reset", systemImage: "trash") { reset() }
                 }
-                .buttonStyle(.bordered)
-                .tint(ExpeditionTheme.indigo)
-
-                if !isComplete {
-                    if practiceMode == .recall && !isGuideVisible {
-                        Button("Reveal the next stroke guide", systemImage: "eye") {
-                            withAnimation(.smooth(duration: 0.2)) {
-                                isGuideRevealed = true
-                            }
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ExpeditionTheme.indigo)
-                        .buttonStyle(.plain)
-                    }
-
-                    if isGuideVisible {
-                        Button("Watch this stroke", systemImage: "play.circle.fill", action: demonstrateCurrentStroke)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ExpeditionTheme.indigo)
-                            .buttonStyle(.plain)
-                            .accessibilityHint("Shows the correct direction for the current stroke")
-                    }
-
-                    Button(practiceMode == .guided ? "Complete this stroke with the guide" : "Need help? Finish with the guide", systemImage: "sparkles") {
-                        acceptGuidedStroke(templates: templates)
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ExpeditionTheme.vermilion)
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Accessible alternative to drawing the current stroke")
-                }
-
-                if failedAttempts > 0 && !isComplete {
-                    Text(failedAttempts == 1 ? "The guide is now visible. Start near the numbered point and follow the direction." : "The guide is brighter now. Accuracy grows through correction.")
-                        .font(.footnote)
-                        .foregroundStyle(ExpeditionTheme.vermilion)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                }
+                .buttonStyle(FieldToolButtonStyle())
 
                 if isComplete {
-                    HStack {
-                        Text("Stroke accuracy")
-                        Spacer()
-                        Text(averageScore, format: .percent.precision(.fractionLength(0)))
-                            .monospacedDigit()
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ExpeditionTheme.inkSecondary)
-                    .padding(.horizontal, 24)
-                    ThinProgressBar(progress: averageScore, tint: ExpeditionTheme.matcha)
-                        .padding(.horizontal, 24)
-                    Button("Continue to the platform", systemImage: "arrow.right") {
-                        onComplete(averageScore, usedGuide)
-                    }
-                    .buttonStyle(VermilionButtonStyle())
-                    .padding(.horizontal, 20)
+                    completionDock
+                } else {
+                    helpDock(templates: templates)
+                    Text(statusMessage)
+                        .font(.caption2)
+                        .foregroundStyle(failedAttempts > 0 ? ExpeditionTheme.vermilion : ExpeditionTheme.textTertiary)
+                        .multilineTextAlignment(.center)
                 }
-                Spacer(minLength: 22)
+
+                Spacer(minLength: 0)
             }
+            .padding(.horizontal, 20)
+            .padding(.bottom, isTight ? 10 : 16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .scrollIndicators(.hidden)
-        .sensoryFeedback(.success, trigger: completedStrokes.count)
-        .sensoryFeedback(.error, trigger: failedAttempts)
     }
 
     private var strokeLibraryLoadingView: some View {
@@ -173,12 +137,63 @@ struct GuidedDrawingView: View {
                 .controlSize(.large)
             Text("Setting out the stroke guide…")
                 .font(.system(.title3, design: .serif, weight: .bold))
+                .foregroundStyle(ExpeditionTheme.textPrimary)
             Text("The writing board will be ready in a moment.")
-                .foregroundStyle(ExpeditionTheme.inkSecondary)
+                .foregroundStyle(ExpeditionTheme.textSecondary)
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, 24)
+    }
+
+    private func helpDock(templates: [StrokeTemplate]) -> some View {
+        HStack(spacing: 8) {
+            if practiceMode == .recall && !isGuideVisible {
+                Button("Show guide", systemImage: "eye") {
+                    withAnimation(.smooth(duration: 0.2)) {
+                        isGuideRevealed = true
+                    }
+                }
+                .buttonStyle(FieldToolButtonStyle())
+            } else {
+                Button("Watch stroke", systemImage: "play.circle.fill", action: demonstrateCurrentStroke)
+                    .buttonStyle(FieldToolButtonStyle())
+                    .accessibilityHint("Shows the correct direction for the current stroke")
+            }
+
+            Button("Complete stroke", systemImage: "sparkles") {
+                acceptGuidedStroke(templates: templates)
+            }
+            .buttonStyle(FieldToolButtonStyle(accent: ExpeditionTheme.vermilion))
+            .accessibilityHint("Accessible alternative to drawing the current stroke")
+        }
+    }
+
+    private var completionDock: some View {
+        VStack(spacing: 8) {
+            HStack {
+                Text("Stroke accuracy")
+                Spacer()
+                Text(averageScore, format: .percent.precision(.fractionLength(0)))
+                    .monospacedDigit()
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(ExpeditionTheme.textSecondary)
+            ThinProgressBar(progress: averageScore, tint: ExpeditionTheme.matcha)
+            Button("Continue to the platform", systemImage: "arrow.right") {
+                onComplete(averageScore, usedGuide)
+            }
+            .buttonStyle(VermilionButtonStyle())
+        }
+    }
+
+    private var statusMessage: String {
+        guard failedAttempts > 0 else {
+            return isGuideVisible ? "Trace the highlighted stroke from its numbered start." : "Draw from memory. The guide is there when you need it."
+        }
+        return failedAttempts == 1
+            ? "Guide visible: start at the numbered point."
+            : "Guide brighter: follow its direction at your pace."
     }
 
     private func instruction(for templates: [StrokeTemplate], isComplete: Bool) -> String {
