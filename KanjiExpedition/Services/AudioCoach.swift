@@ -1,25 +1,194 @@
 import AVFoundation
+import Foundation
 import Observation
+
+nonisolated struct JapaneseAudioManifest: Decodable, Sendable {
+    struct Voice: Decodable, Sendable {
+        let name: String
+        let speechRate: Int
+    }
+
+    struct Audit: Decodable, Sendable {
+        let japaneseCatalogStringCount: Int
+        let entryCount: Int
+        let totalAudioBytes: Int
+    }
+
+    struct Entry: Decodable, Sendable {
+        let file: String
+        let spokenText: String
+        let byteCount: Int
+        let sha256: String
+    }
+
+    let schemaVersion: Int
+    let locale: String
+    let voice: Voice
+    let audit: Audit
+    let entries: [String: Entry]
+}
+
+nonisolated enum JapaneseAudioLibraryError: LocalizedError, Equatable {
+    case unsupportedSchema(Int)
+    case countMismatch(expected: Int, actual: Int)
+
+    var errorDescription: String? {
+        switch self {
+        case .unsupportedSchema(let version):
+            "Unsupported Japanese audio manifest schema \(version)."
+        case .countMismatch(let expected, let actual):
+            "Expected \(expected) Japanese audio entries, found \(actual)."
+        }
+    }
+}
+
+nonisolated enum JapaneseAudioLibrary {
+    static func load(from url: URL) throws -> JapaneseAudioManifest {
+        let manifest = try JSONDecoder().decode(JapaneseAudioManifest.self, from: Data(contentsOf: url))
+        guard manifest.schemaVersion == 1 else {
+            throw JapaneseAudioLibraryError.unsupportedSchema(manifest.schemaVersion)
+        }
+        guard manifest.audit.entryCount == manifest.entries.count else {
+            throw JapaneseAudioLibraryError.countMismatch(
+                expected: manifest.audit.entryCount,
+                actual: manifest.entries.count
+            )
+        }
+        return manifest
+    }
+
+    static func bundledManifestURL(in bundle: Bundle = .main) -> URL? {
+        bundle.url(forResource: "japanese_audio_manifest", withExtension: "json", subdirectory: "Audio")
+            ?? bundle.url(forResource: "japanese_audio_manifest", withExtension: "json")
+    }
+
+    static func bundledAudioURL(fileName: String, in bundle: Bundle = .main) -> URL? {
+        let fileURL = URL(fileURLWithPath: fileName)
+        let name = fileURL.deletingPathExtension().lastPathComponent
+        let fileExtension = fileURL.pathExtension
+        return bundle.url(forResource: name, withExtension: fileExtension, subdirectory: "Audio")
+            ?? bundle.url(forResource: name, withExtension: fileExtension)
+    }
+}
 
 @MainActor
 @Observable
 final class AudioCoach {
-    private let synthesizer = AVSpeechSynthesizer()
-    private(set) var lastSpokenText = ""
+    @ObservationIgnored private let bundle: Bundle
+    @ObservationIgnored private let entries: [String: JapaneseAudioManifest.Entry]
+    @ObservationIgnored private var player: AVAudioPlayer?
+    @ObservationIgnored private var retiringPlayers: [AVAudioPlayer] = []
+    @ObservationIgnored private var completionTask: Task<Void, Never>?
+    @ObservationIgnored private var deactivationTask: Task<Void, Never>?
 
-    func speak(_ text: String, slowly: Bool = false) {
-        synthesizer.stopSpeaking(at: .immediate)
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "ja-JP")
-        utterance.rate = slowly ? 0.34 : 0.46
-        utterance.pitchMultiplier = 1.02
-        utterance.preUtteranceDelay = 0.08
-        lastSpokenText = text
-        synthesizer.speak(utterance)
+    private(set) var activeText: String?
+    private(set) var isPlayingAudio = false
+    private(set) var lastPlayedText = ""
+    private(set) var lastPlaybackError: String?
+
+    init(bundle: Bundle = .main) {
+        self.bundle = bundle
+        if let manifestURL = JapaneseAudioLibrary.bundledManifestURL(in: bundle),
+           let manifest = try? JapaneseAudioLibrary.load(from: manifestURL) {
+            entries = manifest.entries
+        } else {
+            entries = [:]
+        }
+    }
+
+    func play(_ text: String) {
+        deactivationTask?.cancel()
+        deactivationTask = nil
+        stop(deactivateSession: false)
+        guard let entry = entries[text] else {
+            lastPlaybackError = "No local Japanese audio file is mapped for \(text)."
+            finishPlayback()
+            return
+        }
+        guard let url = JapaneseAudioLibrary.bundledAudioURL(fileName: entry.file, in: bundle) else {
+            lastPlaybackError = "The local Japanese audio file \(entry.file) is missing."
+            finishPlayback()
+            return
+        }
+
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+            try session.setActive(true)
+
+            let player = try AVAudioPlayer(contentsOf: url)
+            player.volume = 1
+            player.prepareToPlay()
+            guard player.play() else {
+                lastPlaybackError = "The local Japanese audio file could not start playing."
+                finishPlayback()
+                return
+            }
+
+            self.player = player
+            activeText = text
+            lastPlayedText = text
+            lastPlaybackError = nil
+            isPlayingAudio = true
+
+            completionTask = Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(player.duration + 0.08))
+                guard !Task.isCancelled else { return }
+                self?.finishPlayback()
+            }
+        } catch {
+            lastPlaybackError = error.localizedDescription
+            finishPlayback()
+        }
+    }
+
+    func isPlaying(_ text: String) -> Bool {
+        isPlayingAudio && activeText == text
     }
 
     func stop() {
-        synthesizer.stopSpeaking(at: .immediate)
+        stop(deactivateSession: true)
+    }
+
+    private func stop(deactivateSession: Bool) {
+        let playerToRetire = player
+        completionTask?.cancel()
+        completionTask = nil
+        player = nil
+        if let playerToRetire {
+            retire(playerToRetire)
+        }
+        activeText = nil
+        isPlayingAudio = false
+        if deactivateSession {
+            scheduleSessionDeactivation()
+        }
+    }
+
+    private func finishPlayback() {
+        completionTask = nil
+        player = nil
+        activeText = nil
+        isPlayingAudio = false
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    private func retire(_ player: AVAudioPlayer) {
+        player.stop()
+        retiringPlayers.append(player)
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(300))
+            self?.retiringPlayers.removeAll { $0 === player }
+        }
+    }
+
+    private func scheduleSessionDeactivation() {
+        deactivationTask?.cancel()
+        deactivationTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            self?.deactivationTask = nil
+        }
     }
 }
-

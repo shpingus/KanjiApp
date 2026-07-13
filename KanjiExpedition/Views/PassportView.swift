@@ -74,9 +74,15 @@ private struct PassportCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
-                Text(entry.kanji)
+                JapaneseAudioButton(text: entry.kanji) {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(entry.kanji)
+                        JapaneseAudioIndicator(text: entry.kanji)
+                            .font(.caption2)
+                    }
                     .font(.system(size: 54, weight: .medium, design: .serif))
                     .foregroundStyle(entry.isUnlocked ? ExpeditionTheme.ink : ExpeditionTheme.inkMuted.opacity(0.45))
+                }
                 Spacer()
                 MasterySeal(values: [mastery, mastery * 0.9, mastery * 0.78, mastery * 0.65], size: 44)
                     .opacity(entry.isUnlocked ? 1 : 0.25)
@@ -84,18 +90,26 @@ private struct PassportCard: View {
             Text(entry.meaning)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(entry.isUnlocked ? ExpeditionTheme.ink : ExpeditionTheme.inkMuted)
-            Text(entry.isUnlocked ? entry.reading : "Complete the route to reveal")
-                .font(.caption)
-                .foregroundStyle(ExpeditionTheme.inkTertiary)
-                .lineLimit(2)
+            if entry.isUnlocked {
+                JapaneseInlineAudioText(text: entry.reading)
+                    .font(.caption)
+                    .foregroundStyle(ExpeditionTheme.inkTertiary)
+                    .lineLimit(2)
+            } else {
+                Text("Complete the route to reveal")
+                    .font(.caption)
+                    .foregroundStyle(ExpeditionTheme.inkTertiary)
+                    .lineLimit(2)
+            }
             ThinProgressBar(progress: entry.isUnlocked ? mastery : 0, tint: ExpeditionTheme.vermilion)
         }
         .inkCard()
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 }
 
 #Preview {
     PassportView(player: PlayerProgress(), masteries: [])
+        .environment(AudioCoach())
         .background(PaperBackground())
 }

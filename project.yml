@@ -27,6 +27,8 @@ targets:
         buildPhase: resources
       - path: KanjiExpedition/Resources/ReferenceData/kanji_strokes.bin
         buildPhase: resources
+      - path: KanjiExpedition/Resources/Audio
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ruppin.KanjiExpedition

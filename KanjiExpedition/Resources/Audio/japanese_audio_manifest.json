@@ -1,0 +1,3137 @@
+{
+  "schemaVersion": 1,
+  "locale": "ja-JP",
+  "sourceCatalogSHA256": "f00704de2088f7ec32f017002c2bedd3944af081183ea6301fc614ca2e38acbc",
+  "generator": {
+    "script": "Tools/build_audio_library.py",
+    "command": "python3 Tools/build_audio_library.py",
+    "synthesizer": "macOS say",
+    "converter": "macOS afconvert"
+  },
+  "voice": {
+    "name": "Kyoko",
+    "speechRate": 175
+  },
+  "encoding": {
+    "container": "m4a",
+    "codec": "AAC-LC",
+    "bitRate": 48000,
+    "channels": 1,
+    "sampleRate": 22050
+  },
+  "audit": {
+    "japaneseCatalogStringCount": 202,
+    "entryCount": 146,
+    "totalAudioBytes": 1261293
+  },
+  "entries": {
+    "い": {
+      "file": "ja_701fdaa1a27c968ccf7b.m4a",
+      "spokenText": "い",
+      "byteCount": 5218,
+      "sha256": "56c7bfc5c231a3879f48df801a211fc71dc467000c4140fb88fdcd982ae7d3bc",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "いき": {
+      "file": "ja_6f80114b80a82bec46ca.m4a",
+      "spokenText": "いき",
+      "byteCount": 6489,
+      "sha256": "9b9baa6629bc92ee01bd71394318819fabbb26e447eb5f593fa7be1029df5572",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "いく": {
+      "file": "ja_edf4be9bb7d17c4db41b.m4a",
+      "spokenText": "いく",
+      "byteCount": 6335,
+      "sha256": "d80942310e23ef787931825466da934502f985eea4666474ccd0c1c5c6506267",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "いり": {
+      "file": "ja_4419be054b6e17d36c77.m4a",
+      "spokenText": "いり",
+      "byteCount": 5885,
+      "sha256": "c43b5917e75848c0b1e291a7a5065007360cff89b4dbf58fd30c9373e32fc6a5",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "いりぐち": {
+      "file": "ja_5e14ba8181dcebb35f01.m4a",
+      "spokenText": "いりぐち",
+      "byteCount": 8420,
+      "sha256": "e0b350e4e5daf21a3211de8ad0bf9a3d53e03d8d574f581a3f7063a34291c7c1",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "い・く": {
+      "file": "ja_40dc648a615d473d1dae.m4a",
+      "spokenText": "いく",
+      "byteCount": 6335,
+      "sha256": "e1585c1b0ff69434de96fe1dce75511df9f429420418c381700cc80b9c2e7bc2",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "い・く · こう": {
+      "file": "ja_72919b1f66c7bfee3e5a.m4a",
+      "spokenText": "いく、こう",
+      "byteCount": 9235,
+      "sha256": "200b775928a38a4b1fa0e596563992e3bacd1e9eaa04d48932cacf6f33f2f39f",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "え": {
+      "file": "ja_3ac70111c06f9ee79a19.m4a",
+      "spokenText": "え",
+      "byteCount": 4956,
+      "sha256": "fa184ad7b450e2aaeb81b9d8321b934cc5b68bafe9b3b4695f853b66e7fee609",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "えき": {
+      "file": "ja_934466af887b893d3032.m4a",
+      "spokenText": "えき",
+      "byteCount": 6389,
+      "sha256": "0d94b22f1fe672ba2e6267b2c40fd7745ccb39bf1a49adb1c7eff87a211f3ccd",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "えん": {
+      "file": "ja_3209814478e5d41f33a7.m4a",
+      "spokenText": "えん",
+      "byteCount": 5594,
+      "sha256": "877f7facb677d0b50439adc974ccc7aac915550a01480ae9e0162f5fc7507ccb",
+      "sources": [
+        {
+          "lessonID": "yen-en",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "かわ": {
+      "file": "ja_3ff4b8b6c558d276e57f.m4a",
+      "spokenText": "かわ",
+      "byteCount": 7003,
+      "sha256": "b0480c367a8b5a1df0ac4afb82f642c912423b92b453aa96c51d5b77fdba5445",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "かわ · せん": {
+      "file": "ja_dfaa3a6bf95e6f21a1dc.m4a",
+      "spokenText": "かわ、せん",
+      "byteCount": 10289,
+      "sha256": "20dc90da9169287934cf4ae17b65717052390f287d2b4482f828315b92bd399d",
+      "sources": [
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "かわぐち": {
+      "file": "ja_b616653ce295762c6ef3.m4a",
+      "spokenText": "かわぐち",
+      "byteCount": 9333,
+      "sha256": "ad37e89cd7c6bfbaf83905fddc792c47039ae4305e0c3de6a6c3457f16c4f1e1",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "かわさき": {
+      "file": "ja_8a4e152aae2876a06488.m4a",
+      "spokenText": "かわさき",
+      "byteCount": 9850,
+      "sha256": "2b15417fbe4b3edb8b574f3dc3fc273a931d6a7dc524a5ce60af3476b7cf3228",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "か・わ": {
+      "file": "ja_599c099aee3a5495faf5.m4a",
+      "spokenText": "かわ",
+      "byteCount": 7003,
+      "sha256": "111bd99ab10855099c40a210cb3474bc56681823fe769a07d220ae03c8807234",
+      "sources": [
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "き": {
+      "file": "ja_b9bcbf23a3a6a5de6f8c.m4a",
+      "spokenText": "き",
+      "byteCount": 5936,
+      "sha256": "a5baaae6cee3737c35226252814e9d140b69f8840d8b00a9b8653d95b2de6db3",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "きょう": {
+      "file": "ja_2c796118babc2b501d2e.m4a",
+      "spokenText": "きょう",
+      "byteCount": 6509,
+      "sha256": "5762aae9ba451b4bbe941980aef2cdf84fe1b85ce7bfc1cb958f95f9c1cf8577",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "きょうと": {
+      "file": "ja_ab7c2c67a727992c071a.m4a",
+      "spokenText": "きょうと",
+      "byteCount": 7637,
+      "sha256": "62aefd8fbfd73c4cd50fd07be94ec0008ae2894616f688e8046bafb894ff0a05",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "くち": {
+      "file": "ja_37a365adb6fead978a0b.m4a",
+      "spokenText": "くち",
+      "byteCount": 6841,
+      "sha256": "a033d0b84d7155d8b61f43fdc1320d5fa7f055893e91d3697d136a932a8f36d6",
+      "sources": [
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "くち · こう": {
+      "file": "ja_4a1b96fd467f2b2bf92d.m4a",
+      "spokenText": "くち、こう",
+      "byteCount": 9768,
+      "sha256": "6b9e4d32177b6b771d3b23e71b0110cbb945546de6abfbbd552b85d73f2f18f7",
+      "sources": [
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "くるま": {
+      "file": "ja_96d7adeab971c95d9c7a.m4a",
+      "spokenText": "くるま",
+      "byteCount": 7060,
+      "sha256": "f7e1444009828ad44c542e21f3b4efcdcf0ec668eadc141d0770bfb6d36e0096",
+      "sources": [
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "くるま · しゃ": {
+      "file": "ja_f76e480a27e81b08f949.m4a",
+      "spokenText": "くるま、しゃ",
+      "byteCount": 9960,
+      "sha256": "c704d662ef01431388f177cceb228b5153605d98fb84e97a0b5e879635790f78",
+      "sources": [
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "く・る・ま": {
+      "file": "ja_a43e4c29773754a341dd.m4a",
+      "spokenText": "くるま",
+      "byteCount": 7060,
+      "sha256": "73f37396ed7ea4e818007fa424f447ec2eee5ddca3834fd5efe1f7ca0b6f2fd8",
+      "sources": [
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ぐち": {
+      "file": "ja_b1fefa5d2b7ecdf3da7e.m4a",
+      "spokenText": "ぐち",
+      "byteCount": 6921,
+      "sha256": "31d47d3877c3b1ada914b5a14605e54548803de276407fca0bf3dc4bc37f8085",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "こう": {
+      "file": "ja_b480113d26b97ad3a2e7.m4a",
+      "spokenText": "こう",
+      "byteCount": 6359,
+      "sha256": "463a207b7b66b1bededffe933d6ba26330de7caac81ea057e9357533ef02d2d0",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "これは千円です": {
+      "file": "ja_5ea98ee0f41802514ed9.m4a",
+      "spokenText": "これは千円です",
+      "byteCount": 14673,
+      "sha256": "9f09737fa0b8c3c9182c5a73f01a98884d7649b1683c84bdc55b93e1773b956a",
+      "sources": [
+        {
+          "lessonID": "yen-en",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "これは千円です。": {
+      "file": "ja_bd09c398ba9dccecc96a.m4a",
+      "spokenText": "これは千円です。",
+      "byteCount": 14673,
+      "sha256": "d5f77b1585d67ad88ea5833371372b99b82637261f65c043308c58b06b6b1255",
+      "sources": [
+        {
+          "lessonID": "yen-en",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "さん": {
+      "file": "ja_d3394bcc560d9c5154b0.m4a",
+      "spokenText": "さん",
+      "byteCount": 6567,
+      "sha256": "837249717048a2cb584e4b7cc760a86041efa0ec68ebf13a89cf0afcfeafb787",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "さんじ": {
+      "file": "ja_81700baee49205130fc3.m4a",
+      "spokenText": "さんじ",
+      "byteCount": 7856,
+      "sha256": "c0b99421cb960e6335d78c5b213e859118d1ad6f57ab43615dff03d5d8809380",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "さん・じ": {
+      "file": "ja_5dbf5a8e7554f989a903.m4a",
+      "spokenText": "さんじ",
+      "byteCount": 7856,
+      "sha256": "4cfeb5152173d49f4ddbcb9405255fbceeb29354aeac32c8f19be906e4e2d0ea",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "しゃ": {
+      "file": "ja_6cbbe4d2a88523f6b93b.m4a",
+      "spokenText": "しゃ",
+      "byteCount": 6028,
+      "sha256": "9d31b3187d57ce6b5d91c13e2b0342c5e19ba1390b3fc9a3ac8074993b73bc6f",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "しゅつ": {
+      "file": "ja_ed6aed78a8f474a9132c.m4a",
+      "spokenText": "しゅつ",
+      "byteCount": 6998,
+      "sha256": "75053563e0d65e8fe2500cab4d79f95993958157f9ca08ee486a20f86bc759fa",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "じ": {
+      "file": "ja_f39c2ccd64cad4bdeb74.m4a",
+      "spokenText": "じ",
+      "byteCount": 5584,
+      "sha256": "6190dd94e0f6515036ccafbbfc94eeed46a5a47f1d65f01a0da74cb039c17f8e",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "じてんしゃ": {
+      "file": "ja_14da9dfe0c01e9dd03dc.m4a",
+      "spokenText": "じてんしゃ",
+      "byteCount": 9522,
+      "sha256": "dc4c21e10ea33e8476c542e3ad40d0a3b9a54165d3a5710e673057cb571c2e8e",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "じん": {
+      "file": "ja_1bf96e419728dc29a75f.m4a",
+      "spokenText": "じん",
+      "byteCount": 6144,
+      "sha256": "fd90c140918ac0dc4d767447213d8090f38726c4aee75d6b2e4b337b6ee24220",
+      "sources": [
+        {
+          "lessonID": "person-hito-jin",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "せい": {
+      "file": "ja_b7950bbbdedbeef47788.m4a",
+      "spokenText": "せい",
+      "byteCount": 6742,
+      "sha256": "7dc43a79b4d4175554bb440180b81d62e45bb9b9aa00ec55fbbac26c08d286ed",
+      "sources": [
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "せん": {
+      "file": "ja_338d46dbc80ca193464d.m4a",
+      "spokenText": "せん",
+      "byteCount": 6766,
+      "sha256": "38626d63c42311312840f8b409d79be8d1d858d0187ad996b936cf53d2c5dcc3",
+      "sources": [
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "せんえん": {
+      "file": "ja_f8a03d12756e01286428.m4a",
+      "spokenText": "せんえん",
+      "byteCount": 8193,
+      "sha256": "fffaf85c0bfc9589367406daa951774396d56000da5f7b5336d26f1ecd43f6e6",
+      "sources": [
+        {
+          "lessonID": "yen-en",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "で": {
+      "file": "ja_a8ac7da7cf11bfc68ccf.m4a",
+      "spokenText": "で",
+      "byteCount": 5501,
+      "sha256": "28052fef83f5be1a531cb6ed67735ae177e68e07c30848807531ae482d1f46f8",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "でぐち": {
+      "file": "ja_3119fc906ba2b53f8b18.m4a",
+      "spokenText": "でぐち",
+      "byteCount": 7687,
+      "sha256": "853b4e014f797e3992247565763009ac4059d48762d1af881a21b662b926be78",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "でる": {
+      "file": "ja_94a9035a59037c5bbef0.m4a",
+      "spokenText": "でる",
+      "byteCount": 6082,
+      "sha256": "58ef04adf32dbb4a8dc28a8bb5c57769333a3570e9237d16cfe3dccc9ae228f2",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "でん": {
+      "file": "ja_cc27eec30b6fc23b06c9.m4a",
+      "spokenText": "でん",
+      "byteCount": 5962,
+      "sha256": "555cbd1eb4bfa157a64a60986c1516ba58bdd942587c2be8b8d0cef98808fcc5",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "でんき": {
+      "file": "ja_35531a6a9dcc2df3a32e.m4a",
+      "spokenText": "でんき",
+      "byteCount": 7376,
+      "sha256": "9cb70665b3ec9d7fca8c85c773653296cb309fb6b1ecda723c7417b2077fb139",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "でんしゃ": {
+      "file": "ja_360075fd755ff750f8b8.m4a",
+      "spokenText": "でんしゃ",
+      "byteCount": 7216,
+      "sha256": "e682c6926b3a0e97101dfcd24fb42e27ba2b1fbc1cb68bb30f7bf196ced6212b",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "で・る": {
+      "file": "ja_7868b2f3366612d398c0.m4a",
+      "spokenText": "でる",
+      "byteCount": 6082,
+      "sha256": "8ca849a63c2765beb7095d6d108371ae4e70c47c15dc5cf593787899cd42d599",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "で・る · しゅつ": {
+      "file": "ja_efc3e62bb1f967917acc.m4a",
+      "spokenText": "でる、しゅつ",
+      "byteCount": 10162,
+      "sha256": "300d56019333343b4b4251949a815f901278f95f1ec0aa2ec83f9a1d7f5557c7",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "と": {
+      "file": "ja_9d6903378538850999a1.m4a",
+      "spokenText": "と",
+      "byteCount": 5664,
+      "sha256": "1265fbe253b31ec9953c39c7f818ff2b4ad74ddb634fae97a31cdd3d93c8c195",
+      "sources": [
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "とう": {
+      "file": "ja_11adbb353fd3273a9546.m4a",
+      "spokenText": "とう",
+      "byteCount": 6090,
+      "sha256": "deee8f1b74e41de41aa7a1405bef1e2d324ecdcdc63a71e1f8f1c44336f34e56",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "とうきょう": {
+      "file": "ja_90f4a0d9bb377ffb55ed.m4a",
+      "spokenText": "とうきょう",
+      "byteCount": 8226,
+      "sha256": "fe36b087e79f2070a06cbf620712d678093bb8d98fe49690a390e8fed0325dfe",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "とうほく": {
+      "file": "ja_1419cb885d408c1a309f.m4a",
+      "spokenText": "とうほく",
+      "byteCount": 8704,
+      "sha256": "61134bbd1ed52c7fd680642b6d029429644d3bd392f1fc465ffce97f10d53f27",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "とき": {
+      "file": "ja_4e9b25c0344135172ae0.m4a",
+      "spokenText": "とき",
+      "byteCount": 6899,
+      "sha256": "7675101ce5fefcb0b93d01034280c2799a2d6325aa3a7780ad395e73e4ba5133",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "とき · じ": {
+      "file": "ja_b8a5acd2c5aaaf0a0f48.m4a",
+      "spokenText": "とき、じ",
+      "byteCount": 8936,
+      "sha256": "fbe07bd9c49adfb002827f956a6865bc97bc89ec59d9b238335cb79ae5340d78",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "にし": {
+      "file": "ja_fc8a56db607e1621f9fe.m4a",
+      "spokenText": "にし",
+      "byteCount": 6574,
+      "sha256": "cfef7019c31753553b6ff64513cba9e8422acc1fa5a3ced2dfd4748633ceff03",
+      "sources": [
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "にし · せい": {
+      "file": "ja_09a9e30afbee627fc752.m4a",
+      "spokenText": "にし、せい",
+      "byteCount": 10771,
+      "sha256": "eef040c3ebaa0891c55f57ec75dd6ef736f8040af7fc170fcae02349af808410",
+      "sources": [
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "にしぐち": {
+      "file": "ja_a86f8c77d633490ee014.m4a",
+      "spokenText": "にしぐち",
+      "byteCount": 8694,
+      "sha256": "4c3a73258bb892268c84d6b34a1dfcad5d3ac9d5370a51a2d0cc8b51f11be97f",
+      "sources": [
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "にじ": {
+      "file": "ja_64a2790341d64461ce39.m4a",
+      "spokenText": "にじ",
+      "byteCount": 6233,
+      "sha256": "aaae5de9e0b423f3ec118ad974ced8e530f64c396d6537f0ddd2e3c46f911663",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "にち": {
+      "file": "ja_4af411a0ae1d9ca1a1b4.m4a",
+      "spokenText": "にち",
+      "byteCount": 6853,
+      "sha256": "1fdda07d208576f01f42bc3a899eb00a22fdb48a0103e2965b446bd192b664dc",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "にち · ひ": {
+      "file": "ja_cf822c37187d7532eb14.m4a",
+      "spokenText": "にち、ひ",
+      "byteCount": 9032,
+      "sha256": "ac60d4df69750a11f1f743b941a4b484529c97124c6c78dedce3464b24ad41a2",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "にちよう": {
+      "file": "ja_8d8dde38ec6b022e1342.m4a",
+      "spokenText": "にちよう",
+      "byteCount": 8042,
+      "sha256": "7a33c8bf420acfd10f928d1977e68b9fcaf6b9e01dd5f082f8f5dcfd0faedf35",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "にほん": {
+      "file": "ja_08701673b02087c1ee52.m4a",
+      "spokenText": "にほん",
+      "byteCount": 6575,
+      "sha256": "560c4fc1409f8af4f6a063ca182a12132a6419703e6f919d6e6fc822d44d9c12",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "にゅう": {
+      "file": "ja_af3379dedc5942ba1406.m4a",
+      "spokenText": "にゅう",
+      "byteCount": 6371,
+      "sha256": "cb934500ef4d2ac605498e76dfabbc60fa8e42ca9bc0049039285a7319d54f66",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "に・ほん": {
+      "file": "ja_0cc2fabde7136d967f3f.m4a",
+      "spokenText": "にほん",
+      "byteCount": 6575,
+      "sha256": "13427fba762e0a33f73bf273484f5cd32455d837956caacf1a6858009702d816",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "はいる": {
+      "file": "ja_778a6d5f3a0c5474b2c9.m4a",
+      "spokenText": "はいる",
+      "byteCount": 7192,
+      "sha256": "9449e59716606573c5612a1c5a6a7eace9e134d1cbf7f43ec0a2d7101d4f700b",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "はい・る": {
+      "file": "ja_a94f2cbf5fb8c694a9c4.m4a",
+      "spokenText": "はいる",
+      "byteCount": 7192,
+      "sha256": "9449e59716606573c5612a1c5a6a7eace9e134d1cbf7f43ec0a2d7101d4f700b",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "はい・る · にゅう": {
+      "file": "ja_79d7fad8d605683dc646.m4a",
+      "spokenText": "はいる、にゅう",
+      "byteCount": 10287,
+      "sha256": "100edf4e1d9e2b312a6095ce8d87245e7ef58bf89ccb85e6a0ca0f9ef2a3a60d",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "ひ": {
+      "file": "ja_6f8d10e10a48d5ea546c.m4a",
+      "spokenText": "ひ",
+      "byteCount": 5680,
+      "sha256": "e685d4f81b3d691c996c0636783dea6b9aa8b379fcfe08ac09e8e53ddf855b23",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ひがし": {
+      "file": "ja_da66d73eeb3ec8dab01a.m4a",
+      "spokenText": "ひがし",
+      "byteCount": 7951,
+      "sha256": "bdb7a62818a525af2e095e6f8d9844e9cbc95fbe38489ae4a4683eb050e29778",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ひがし · とう": {
+      "file": "ja_b88695aec30f8c52a362.m4a",
+      "spokenText": "ひがし、とう",
+      "byteCount": 10832,
+      "sha256": "ed7e8097f8012d47dbeb98a84d29bcd6a98a8f12b60749558f091d406c667297",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "ひがしぐち": {
+      "file": "ja_6973bfb795010572d606.m4a",
+      "spokenText": "ひがしぐち",
+      "byteCount": 9926,
+      "sha256": "4f4c80b28fbec57cc6e272c86726a51ea87b808d05935c46b68ff7ce6a2e8cdd",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ひと": {
+      "file": "ja_80f9570c92b87e6679fe.m4a",
+      "spokenText": "ひと",
+      "byteCount": 6343,
+      "sha256": "6d85dab7a53bb96a0ddc117afd5f2d948c29c5f1c9ce552a5a7f5853c8a03a79",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ひと · じん": {
+      "file": "ja_e149d2d63b818024f070.m4a",
+      "spokenText": "ひと、じん",
+      "byteCount": 8780,
+      "sha256": "19786ecd8aac05778003b099d27766b1566053af9e9941f630fe515b246fbb05",
+      "sources": [
+        {
+          "lessonID": "person-hito-jin",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "ひゃくえん": {
+      "file": "ja_3f7533f91bd34765e08e.m4a",
+      "spokenText": "ひゃくえん",
+      "byteCount": 8333,
+      "sha256": "23a88ac29e843a45c324ec939fa14a4b5eba076013d699b6b5ab556ab81dcf78",
+      "sources": [
+        {
+          "lessonID": "yen-en",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ふじ": {
+      "file": "ja_25dab771f149afdd75fc.m4a",
+      "spokenText": "ふじ",
+      "byteCount": 7032,
+      "sha256": "d3029039bebc2fdb47b09578d99821d57e2d8a74e17789ac603899a217451d56",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ふじさん": {
+      "file": "ja_a12b2cd297bd1897191f.m4a",
+      "spokenText": "ふじさん",
+      "byteCount": 9021,
+      "sha256": "096d74473ec5d5d946352b175b77364ef393195aeb86d1bd085db4eb6828a412",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ほん": {
+      "file": "ja_0cb3ce310c32c435b105.m4a",
+      "spokenText": "ほん",
+      "byteCount": 6321,
+      "sha256": "3d63c8ec71a45d8b22c867d816d60027509caeb3a4558612981823595c62ae79",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioHint",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioReading",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "ほん · もと": {
+      "file": "ja_be65dc3a111bb706d5d0.m4a",
+      "spokenText": "ほん、もと",
+      "byteCount": 9991,
+      "sha256": "98474b3ddedd59c98cb0ed9f15c4632d17cfe4669ba9de41c5b8fe39a941566a",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "まんえん": {
+      "file": "ja_5dfee2f4881aaafe73ec.m4a",
+      "spokenText": "まんえん",
+      "byteCount": 7421,
+      "sha256": "89effddbafe32bb833fe362a782105bc3cab5e223b85054aeddb7ccd9327c293",
+      "sources": [
+        {
+          "lessonID": "yen-en",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "もと": {
+      "file": "ja_53042c2ff7badd8f71b6.m4a",
+      "spokenText": "もと",
+      "byteCount": 6491,
+      "sha256": "52e387bbbab28b973ecddbbbed5b32f42c188f5dc23dbd6bfadeb6973705abfc",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "やま": {
+      "file": "ja_20d1e27ba3df3806a0a7.m4a",
+      "spokenText": "やま",
+      "byteCount": 6273,
+      "sha256": "3184a8354191ce70bd0c41ed7c9fd0c42e4f748a3069d4cbc2089261a6dba317",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "primaryReading",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "やま · さん": {
+      "file": "ja_0c5688aae48211d8bf42.m4a",
+      "spokenText": "やま、さん",
+      "byteCount": 9827,
+      "sha256": "c822c5e6e751f58f600ab11ee71d518cce6ba81d89e3eac11da8876632dd4a12",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "primaryReading",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "ゆき": {
+      "file": "ja_b4c020aa1c26077a9951.m4a",
+      "spokenText": "ゆき",
+      "byteCount": 7261,
+      "sha256": "e8b1d89cd59e9173aaa4ef4dd869196738102f2a576b141dfd2a69b458b3fc5c",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "よじ": {
+      "file": "ja_121fb2daea2cec2c3b98.m4a",
+      "spokenText": "よじ",
+      "byteCount": 7037,
+      "sha256": "15be05c67c243b465de9e5c598319a9c2f100ec0eb42e8415d6c0ba79c1759c9",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "バス": {
+      "file": "ja_19a7d54b0f9800ccfa5a.m4a",
+      "spokenText": "バス",
+      "byteCount": 6877,
+      "sha256": "b1b1996f2f603381fd17d285bd8abc62525fc03c220dc421a241ed4fa7545064",
+      "sources": [
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioChoices",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioChoices",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "三時": {
+      "file": "ja_e142dc45552406b68779.m4a",
+      "spokenText": "さんじ",
+      "byteCount": 7856,
+      "sha256": "0118a94da08282c67c2f4363ebfee515f55a9116b9f7a9fcc2c1996a33c486aa",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "人": {
+      "file": "ja_03b0c017bbac43364c43.m4a",
+      "spokenText": "ひと",
+      "byteCount": 6343,
+      "sha256": "0917b1df9758588d46e5a1cee4c3944bbc23ea039c7a3361fc564de8e0b520e9",
+      "sources": [
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "person-hito-jin",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "人が多い": {
+      "file": "ja_1b6df66abf97961f5990.m4a",
+      "spokenText": "人が多い",
+      "byteCount": 9649,
+      "sha256": "7db4c32c29370c300e53fe7492536b0702b2e07893cdabe02ee2571c7bf1289d",
+      "sources": [
+        {
+          "lessonID": "person-hito-jin",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "人が多い。": {
+      "file": "ja_038f9a4f64ff23e7eaeb.m4a",
+      "spokenText": "人が多い。",
+      "byteCount": 9649,
+      "sha256": "7db4c32c29370c300e53fe7492536b0702b2e07893cdabe02ee2571c7bf1289d",
+      "sources": [
+        {
+          "lessonID": "person-hito-jin",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "入": {
+      "file": "ja_80e5824fec36046f7526.m4a",
+      "spokenText": "はいる",
+      "byteCount": 7192,
+      "sha256": "d8ee9630cce62bcfd86b431fe5c34baf14a8431114e371e6f28048050297a242",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "missionPrompt",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "入口": {
+      "file": "ja_b721bb564a965060cbae.m4a",
+      "spokenText": "いりぐち",
+      "byteCount": 8420,
+      "sha256": "63ec8c1aa812fa97bffed0da2b828e9fdb1cc306f6822529588b91ffb6ed7bdd",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "入口はどこですか": {
+      "file": "ja_be33e3c3d8b23fb2aba8.m4a",
+      "spokenText": "入口はどこですか",
+      "byteCount": 15176,
+      "sha256": "1b5c38d009f34e49d9d3085e9ca14c705351f630dd82319607cc55f385d90c22",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "入口はどこですか。": {
+      "file": "ja_5479a1ead34c4ebd0b9b.m4a",
+      "spokenText": "入口はどこですか。",
+      "byteCount": 15176,
+      "sha256": "ce6a12c6eda718ead721d75a26820981a53d949b58c33b9522139a8a933d6d57",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "円": {
+      "file": "ja_bd365c428ad358c14c2a.m4a",
+      "spokenText": "えん",
+      "byteCount": 5594,
+      "sha256": "6bb93487e9a3fa827582e825639f673fdaf3f525c85d8c35bde6a83b109fa808",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "出": {
+      "file": "ja_99e6d7ad8ee8525033af.m4a",
+      "spokenText": "でる",
+      "byteCount": 6082,
+      "sha256": "21d8b4824b929277931ba39fc89a9d7934e5bccd2d293ab3d250d9cc1d867072",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "出口": {
+      "file": "ja_7459941a7da4d8856d72.m4a",
+      "spokenText": "でぐち",
+      "byteCount": 7687,
+      "sha256": "1cb2b50f5b896224be5baf5829bdc26cf89f1430576b261c320e72c16f059e72",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "出口はあちらです": {
+      "file": "ja_05012ccfe67f31a4364b.m4a",
+      "spokenText": "出口はあちらです",
+      "byteCount": 12663,
+      "sha256": "520811ab384330349749ef0d71ae8683669f258c9f9e83b259ca19b1d9cc71af",
+      "sources": [
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "出口はあちらです。": {
+      "file": "ja_53d3a0ebc9dac6aef385.m4a",
+      "spokenText": "出口はあちらです。",
+      "byteCount": 12663,
+      "sha256": "e4aa0c50a678bdef093e77e3390738ed47b0bee52cc12fd3df8d352fad3a3b76",
+      "sources": [
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "出口は右です": {
+      "file": "ja_4850366f36dadf780d6a.m4a",
+      "spokenText": "出口は右です",
+      "byteCount": 12113,
+      "sha256": "fd48dbef2fe1bc9d02b3c0ce06ae6d143d64beb02f707c9c15e205bebdeaedaf",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "出口は右です。": {
+      "file": "ja_c5ce647c964648420ac5.m4a",
+      "spokenText": "出口は右です。",
+      "byteCount": 12113,
+      "sha256": "e65c2624f739419dfdabf0a48f8cf5cac27d66a2ee8113030d4453658230f3d4",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "千円": {
+      "file": "ja_7101383920c270ac691b.m4a",
+      "spokenText": "せんえん",
+      "byteCount": 8193,
+      "sha256": "93925c34bdc08a1898eca57e7c825621bbb692e6e918e63ffda3fa8f06a1cdc7",
+      "sources": [
+        {
+          "lessonID": "yen-en",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "口": {
+      "file": "ja_89c18b30a8fe599c8700.m4a",
+      "spokenText": "くち",
+      "byteCount": 6841,
+      "sha256": "97acae3f119d7d88f58ccec56da69cd41dba073f70bb7801f746cf73feab68cd",
+      "sources": [
+        {
+          "lessonID": "enter-hairu-nyuu",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "opening-kuchi-kou",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "右": {
+      "file": "ja_efcd7fae080854ea648f.m4a",
+      "spokenText": "みぎ",
+      "byteCount": 6271,
+      "sha256": "3b4286cd7fa1083ea2654eaba2d57e4de5e97e53a816359671debbba29570ed8",
+      "sources": [
+        {
+          "lessonID": "exit-deru-shutsu",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "多い": {
+      "file": "ja_4ec70f2a3858a514dc6d.m4a",
+      "spokenText": "多い",
+      "byteCount": 6785,
+      "sha256": "d7b44c7957c598897f3aa2ab71bc9518f9d06fa45b807c36badd8c40d866e909",
+      "sources": [
+        {
+          "lessonID": "person-hito-jin",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "富士山": {
+      "file": "ja_d3a7889dab73a2849070.m4a",
+      "spokenText": "ふじさん",
+      "byteCount": 9021,
+      "sha256": "9ef9c1067bb9ba410a007c471be03ad056548ba24f361364f22d71dbd862d089",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "山": {
+      "file": "ja_b3d928203af7b35ee85c.m4a",
+      "spokenText": "やま",
+      "byteCount": 6273,
+      "sha256": "5de318824372022be0f9b05058eaac537e29931e88d39890b65a58f27a2476ea",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "山が見えます": {
+      "file": "ja_b8d7efcb15020cc43f6d.m4a",
+      "spokenText": "山が見えます",
+      "byteCount": 11374,
+      "sha256": "b46da44ab19040a78d963bd4efb9f10f362ea2dc5e5acb37566055836805b066",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "山が見えます。": {
+      "file": "ja_9a3f599b0b41d817957b.m4a",
+      "spokenText": "山が見えます。",
+      "byteCount": 11374,
+      "sha256": "674b17b973b99fe9570c531c85c5e93f74602e0bea7701149d0fa5293fc95333",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "川": {
+      "file": "ja_4201d0832c2d9110864a.m4a",
+      "spokenText": "かわ",
+      "byteCount": 7003,
+      "sha256": "98bc2a65611f5ea641d6c0abe91356ae649d3118e601e400277f4b1975c7d83c",
+      "sources": [
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "川の近くです": {
+      "file": "ja_d21779c6355a58379c8d.m4a",
+      "spokenText": "川の近くです",
+      "byteCount": 13117,
+      "sha256": "761a8729286777cfd525a5931ba96f684409e3fd52d9ee28fd8a632a9bb0e275",
+      "sources": [
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "川の近くです。": {
+      "file": "ja_539486351eaaa2316a53.m4a",
+      "spokenText": "川の近くです。",
+      "byteCount": 13117,
+      "sha256": "f8c3a2298b581c0ddbfa871f649354e034d07d2cd40c93cfc01ed308d4671f3a",
+      "sources": [
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "日": {
+      "file": "ja_a8f607e44a9a9497b53d.m4a",
+      "spokenText": "ひ",
+      "byteCount": 5680,
+      "sha256": "eddbf548371e2f953b051ed4c26ac507ce788fcb6ffe2ba02a0699d030d55548",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "日本": {
+      "file": "ja_d30cd27bbd08b2019136.m4a",
+      "spokenText": "にほん",
+      "byteCount": 6575,
+      "sha256": "b2538c621f484e0bb79ba9e608493df165ae47006a438937afd8f9b09267dcbc",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "日本へ行く": {
+      "file": "ja_daa20e2c9d099dd6720f.m4a",
+      "spokenText": "日本へ行く",
+      "byteCount": 10014,
+      "sha256": "75321a361aaff1b3db680632cfd607b62dbb9ff30d655669cbe5e7ead4d65586",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "日本へ行く。": {
+      "file": "ja_ddcfa014a262ff3431e9.m4a",
+      "spokenText": "日本へ行く。",
+      "byteCount": 10014,
+      "sha256": "561ef173ffca84dcaa19d59365a3fcbbf614354c6d8d4115829b86021bf897ba",
+      "sources": [
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "時": {
+      "file": "ja_b876248d1ad188f36978.m4a",
+      "spokenText": "とき",
+      "byteCount": 6899,
+      "sha256": "062ac8241b8475630171096da2fb36350909c609a03c6adc8b2f629fa74dc549",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "time-toki-ji",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "yen-en",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "本": {
+      "file": "ja_7a11c8032adeb89611c3.m4a",
+      "spokenText": "ほん",
+      "byteCount": 6321,
+      "sha256": "e8091932ce97a9102950479e8995f559291385ae12d5729df5148a5efe8e83db",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "book-hon-moto",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "day-nichi-hi",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "本を読む": {
+      "file": "ja_fbbbbc18c0ee063117e6.m4a",
+      "spokenText": "本を読む",
+      "byteCount": 9508,
+      "sha256": "cc0803eef3ccfb97a733ec3002beba9a5a549431bda17f575a80af9828e74e94",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "本を読む。": {
+      "file": "ja_4048b564593eb6cb524a.m4a",
+      "spokenText": "本を読む。",
+      "byteCount": 9508,
+      "sha256": "8b1afb844bbcb0483242f897dd14f6b31e88a2d65f52e8bea178aaadf52234e0",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "東": {
+      "file": "ja_73f044c1179c5568c3f3.m4a",
+      "spokenText": "ひがし",
+      "byteCount": 7951,
+      "sha256": "875033fb963a1fb0823ab16e4ecc8ea5b5e5d5221163eee455f12d16f169f03c",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "東京": {
+      "file": "ja_d209d624d4dd5a2c5001.m4a",
+      "spokenText": "とうきょう",
+      "byteCount": 8226,
+      "sha256": "a7ae24296b7f4d836667929079f50563f36788b80444f96cda9029fbe43f9591",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "東京へ行きます": {
+      "file": "ja_48efdc3b7863f013cda8.m4a",
+      "spokenText": "東京へ行きます",
+      "byteCount": 13091,
+      "sha256": "158547cbdc1578fca280f495a7473d9121b0251de0fa3581fcda82b17ea87395",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "東京へ行きます。": {
+      "file": "ja_bb7f40c69230fc83f4de.m4a",
+      "spokenText": "東京へ行きます。",
+      "byteCount": 13091,
+      "sha256": "037800a0e4db141b12b21693be94fd7065992d321ba8732d1982dc1c731d2bc9",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "東京駅は大きいです": {
+      "file": "ja_47ad9f0412191c5c30bf.m4a",
+      "spokenText": "東京駅は大きいです",
+      "byteCount": 16172,
+      "sha256": "66838201a918c9e507dfc94ea024874ecf260ca3e6bcd4de32b1f006190ab2bb",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "東京駅は大きいです。": {
+      "file": "ja_c4559542d8656e28467d.m4a",
+      "spokenText": "東京駅は大きいです。",
+      "byteCount": 16172,
+      "sha256": "66838201a918c9e507dfc94ea024874ecf260ca3e6bcd4de32b1f006190ab2bb",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "東口": {
+      "file": "ja_1a96fb140bb250397d9e.m4a",
+      "spokenText": "東口",
+      "byteCount": 9790,
+      "sha256": "4aa2086b14be87e328f9435a1311a9ff648cd5ad7ac5192a2daacd132436e65c",
+      "sources": [
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "次の電車が来ます": {
+      "file": "ja_1fad29d2c8abb77e65d8.m4a",
+      "spokenText": "次の電車が来ます",
+      "byteCount": 14550,
+      "sha256": "851d4781ecfbc0ca16f12170750f5a89c9df8d2ab6bc9a9f0a63aca782a419a6",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "次の電車が来ます。": {
+      "file": "ja_837a3ee8cb59e678a858.m4a",
+      "spokenText": "次の電車が来ます。",
+      "byteCount": 14550,
+      "sha256": "51ae9d57dd2e60c763f5d79f1a279a702f8fa3dd8bbb3bb2eeab9e782ef9f25f",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "行": {
+      "file": "ja_6c20882cb824767dbfbc.m4a",
+      "spokenText": "いく",
+      "byteCount": 6335,
+      "sha256": "bb3b2a8fbee64b1e7058a51511bb72a8e34796c0445dee2fce64b818ce73ab0c",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "行きます": {
+      "file": "ja_07cdd3e552941c07b35b.m4a",
+      "spokenText": "行きます",
+      "byteCount": 9197,
+      "sha256": "ce987ea945cd222dcb3f2dfc3e5efc0ffae61f6abd3fc939dd19a90f7cd5f230",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "行く": {
+      "file": "ja_8cf98c2256a32a348686.m4a",
+      "spokenText": "いく",
+      "byteCount": 6335,
+      "sha256": "b6f8297c09ded2c48d0da9762c3c374fee032eaf3d9cda3bfa43e8c1663a8d86",
+      "sources": [
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "go-iku-kou",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "西": {
+      "file": "ja_812a2e18f378738eb2ce.m4a",
+      "spokenText": "にし",
+      "byteCount": 6574,
+      "sha256": "3572b1f7b79089dc0cf84f68b799f641d0d31a11a42d91cf06421ccba70705f4",
+      "sources": [
+        {
+          "lessonID": "east-higashi-tou",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "西口": {
+      "file": "ja_81214bb5a7e6d6e61e65.m4a",
+      "spokenText": "にしぐち",
+      "byteCount": 8694,
+      "sha256": "074a2f1d640904ef9520b14a77fd2f35c7a2a19ab6f9e30717a61b8ba5a817d0",
+      "sources": [
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "西口はあちらです": {
+      "file": "ja_2867334e8aa729bc0b7e.m4a",
+      "spokenText": "西口はあちらです",
+      "byteCount": 14171,
+      "sha256": "b90fa26b59bd4ee6226b71704c6961f8f29edc22868efa7a0127de4b81623d4d",
+      "sources": [
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "西口はあちらです。": {
+      "file": "ja_2945b8ea0726634d7948.m4a",
+      "spokenText": "西口はあちらです。",
+      "byteCount": 14171,
+      "sha256": "b90fa26b59bd4ee6226b71704c6961f8f29edc22868efa7a0127de4b81623d4d",
+      "sources": [
+        {
+          "lessonID": "west-nishi-sei",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "見えます": {
+      "file": "ja_c06fcabcc89534cca3df.m4a",
+      "spokenText": "見えます",
+      "byteCount": 8389,
+      "sha256": "e40623f0a56ad128298d2ffdcdacb06964556ac4f03e5a79ee439b891a2c223c",
+      "sources": [
+        {
+          "lessonID": "mountain-yama-san",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "読む": {
+      "file": "ja_dd3c17ea56172e3e1431.m4a",
+      "spokenText": "読む",
+      "byteCount": 6956,
+      "sha256": "d842651a0b0050ffbe69e7189ccdb727d1b851c75f365238f990a66f3b0e35ea",
+      "sources": [
+        {
+          "lessonID": "book-hon-moto",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "車": {
+      "file": "ja_d5c750fb17077799524b.m4a",
+      "spokenText": "くるま",
+      "byteCount": 7060,
+      "sha256": "b975bec4a9f6d6a7bdf526ad848858536475e8d3eef4cb59491290d5797e0515",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "車で駅へ行きます": {
+      "file": "ja_6c5812140e04c0babab9.m4a",
+      "spokenText": "車で駅へ行きます",
+      "byteCount": 15321,
+      "sha256": "f14b6eeee1c1db6bc3ba87a9892cc1e55e5fc988ae2e3ccd25518f71e2ebfd12",
+      "sources": [
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "車で駅へ行きます。": {
+      "file": "ja_96050202dad0cdb0af92.m4a",
+      "spokenText": "車で駅へ行きます。",
+      "byteCount": 15321,
+      "sha256": "f14b6eeee1c1db6bc3ba87a9892cc1e55e5fc988ae2e3ccd25518f71e2ebfd12",
+      "sources": [
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "近く": {
+      "file": "ja_2cfde57e1c59262ddb3e.m4a",
+      "spokenText": "近く",
+      "byteCount": 7769,
+      "sha256": "0e21e8cf7152aed9e600e6e91b2c673f7bfd2c58e2bccfc0c91523991f0161b6",
+      "sources": [
+        {
+          "lessonID": "river-kawa-sen",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "電": {
+      "file": "ja_817101ac56b86ba0c3f0.m4a",
+      "spokenText": "でん",
+      "byteCount": 5962,
+      "sha256": "370ddd29ab79b7812ae812c42c5c49675ebf6a9f8be1f9b9a59b9d8557c7082d",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "電車": {
+      "file": "ja_cdcbfae25a834586cc00.m4a",
+      "spokenText": "でんしゃ",
+      "byteCount": 7216,
+      "sha256": "f1134a89582e004de5c8838ba91b3ed46ea2b5e293711509c64fb079ea2e3bff",
+      "sources": [
+        {
+          "lessonID": "electric-den",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "electric-den",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "電車は三時に出ます": {
+      "file": "ja_c520677e454bdf529cd2.m4a",
+      "spokenText": "電車は三時に出ます",
+      "byteCount": 16589,
+      "sha256": "41afea09cf78414799b5eede0f02825c6e2d01d871d5040eaa069f7933f81415",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "電車は三時に出ます。": {
+      "file": "ja_ba899c9acec0cad6a4ca.m4a",
+      "spokenText": "電車は三時に出ます。",
+      "byteCount": 16589,
+      "sha256": "41afea09cf78414799b5eede0f02825c6e2d01d871d5040eaa069f7933f81415",
+      "sources": [
+        {
+          "lessonID": "time-toki-ji",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    },
+    "駅": {
+      "file": "ja_bf93911354c0b2691378.m4a",
+      "spokenText": "えき",
+      "byteCount": 6389,
+      "sha256": "882bab1558d2a0b8b76de34683e406b695bebe97f28ceb0b446444101cf30484",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "audioWord",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "audioWord",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "compoundNote",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "kanji",
+          "kind": "fullDisplay"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "kanji",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "meaningQuestion",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "station-eki",
+          "field": "successExplanation",
+          "kind": "japaneseRun"
+        },
+        {
+          "lessonID": "vehicle-kuruma-sha",
+          "field": "correctionExplanation",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "駅はあちらです": {
+      "file": "ja_0b6f5e3d37401ed0c736.m4a",
+      "spokenText": "駅はあちらです",
+      "byteCount": 12018,
+      "sha256": "27b15b4e6679cb2a2ac67c4d9ad5ae929f6b113390dad533a3ad1e3863f59705",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "context",
+          "kind": "japaneseRun"
+        }
+      ]
+    },
+    "駅はあちらです。": {
+      "file": "ja_ac937e1147013725484b.m4a",
+      "spokenText": "駅はあちらです。",
+      "byteCount": 12018,
+      "sha256": "e24ba6bdadbc909f37e833d80df677109e87c4f8c986294fe7be6077f6517169",
+      "sources": [
+        {
+          "lessonID": "station-eki",
+          "field": "context",
+          "kind": "fullDisplay"
+        }
+      ]
+    }
+  }
+}

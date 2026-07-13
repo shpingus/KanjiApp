@@ -203,22 +203,34 @@ private struct LessonBriefingView: View {
             VStack(spacing: 26) {
                 Spacer(minLength: 16)
                 SectionEyebrow(text: "New field sign")
-                Text(lesson.kanji)
-                    .font(.system(size: 150, weight: .medium, design: .serif))
-                    .foregroundStyle(ExpeditionTheme.ink)
-                    .frame(width: 230, height: 230)
-                    .background(ExpeditionTheme.insetPaper.opacity(0.55))
-                    .overlay { RoundedRectangle(cornerRadius: 28).stroke(ExpeditionTheme.border) }
-                    .clipShape(.rect(cornerRadius: 28))
-                    .accessibilityLabel("Kanji \(lesson.kanji)")
+                JapaneseAudioButton(text: lesson.kanji) {
+                    Text(lesson.kanji)
+                        .font(.system(size: 150, weight: .medium, design: .serif))
+                        .foregroundStyle(ExpeditionTheme.ink)
+                        .frame(width: 230, height: 230)
+                        .background(ExpeditionTheme.insetPaper.opacity(0.55))
+                        .overlay { RoundedRectangle(cornerRadius: 28).stroke(ExpeditionTheme.border) }
+                        .overlay(alignment: .topTrailing) {
+                            JapaneseAudioIndicator(text: lesson.kanji)
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(ExpeditionTheme.vermilion)
+                                .frame(width: 42, height: 42)
+                                .background(ExpeditionTheme.raisedPaper.opacity(0.96))
+                                .overlay { Circle().stroke(ExpeditionTheme.border) }
+                                .clipShape(Circle())
+                                .padding(12)
+                        }
+                        .compositingGroup()
+                        .clipShape(.rect(cornerRadius: 28))
+                }
 
                 VStack(spacing: 8) {
                     Text(lesson.meaning)
                         .font(.system(.title, design: .serif, weight: .bold))
-                    Text(lesson.primaryReading)
+                    JapaneseInlineAudioText(text: lesson.primaryReading)
                         .font(.title3.weight(.medium))
                         .foregroundStyle(ExpeditionTheme.vermilion)
-                    Text(lesson.missionPrompt)
+                    JapaneseInlineAudioText(text: lesson.missionPrompt)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(ExpeditionTheme.inkSecondary)
                         .padding(.top, 4)
@@ -260,7 +272,7 @@ private struct CompletionView: View {
                 Text("The sign is yours now.")
                     .font(.system(.largeTitle, design: .serif, weight: .bold))
                     .multilineTextAlignment(.center)
-                Text("Stamped automatically. \(lesson.kanji) returns in a different context in \(reward.reviewIntervalDays) \(reward.reviewIntervalDays == 1 ? "day" : "days").")
+                JapaneseInlineAudioText(text: "Stamped automatically. \(lesson.kanji) returns in a different context in \(reward.reviewIntervalDays) \(reward.reviewIntervalDays == 1 ? "day" : "days").")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(ExpeditionTheme.inkSecondary)
                     .padding(.horizontal, 28)

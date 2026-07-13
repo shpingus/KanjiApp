@@ -101,7 +101,7 @@ struct GoalsView: View {
                 Text("Japanese data sources")
                     .font(.headline)
             }
-            Text("Kanji references and stroke-order data are bundled for offline learning. View the source and licence details.")
+            Text("Kanji references, stroke-order data, and Japanese pronunciation files are bundled for offline learning. View the source and licence details.")
                 .font(.subheadline)
                 .foregroundStyle(ExpeditionTheme.inkSecondary)
             Button("View sources and licences", systemImage: "doc.text") {
@@ -237,7 +237,7 @@ private struct SourcesLicensesSheet: View {
                     )
                     SourceRow(
                         title: "Kanji Alive",
-                        detail: "Planned source for curated example material and native-audio references; not bundled in this build. CC BY 4.0.",
+                        detail: "Planned source for future curated examples and human-recorded audio; not bundled in this build. CC BY 4.0.",
                         sourceURL: URL(string: "https://kanjialive.com/")!,
                         licenceURL: URL(string: "https://creativecommons.org/licenses/by/4.0/")!
                     )
