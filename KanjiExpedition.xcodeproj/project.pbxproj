@@ -165,6 +165,7 @@
 		DD43884E09AECEEB270D8986 /* ja_33d62f9b300165fa68c1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1D5DCD9807C0703899AABC7A /* ja_33d62f9b300165fa68c1.m4a */; };
 		DD96E5C1D7F44A519E635115 /* ja_6f80114b80a82bec46ca.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E54AC8E5B758C2744DEAA343 /* ja_6f80114b80a82bec46ca.m4a */; };
 		E2AF180E61FAF5E0629EC3D7 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A1D465765030936DCD92D7 /* RootView.swift */; };
+		E42E2E246D09BF00DA400510 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CF8504A7A59CCC6C3EB91D52 /* Assets.xcassets */; };
 		E6DACDA304A416F18A4E2386 /* ja_1419cb885d408c1a309f.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9ED97106CB57EDE230018F65 /* ja_1419cb885d408c1a309f.m4a */; };
 		E728F4034BEF32593681B583 /* ja_14da9dfe0c01e9dd03dc.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 115DEE3AF0B9C54BC2822E17 /* ja_14da9dfe0c01e9dd03dc.m4a */; };
 		E8A2E3C01AFEB948A59BF669 /* LessonSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007B44E86A90F3D0CCAB1C08 /* LessonSelector.swift */; };
@@ -206,6 +207,7 @@
 		01BD66A7B2F9C30DF815DA1D /* ja_edf4be9bb7d17c4db41b.m4a */ = {isa = PBXFileReference; path = ja_edf4be9bb7d17c4db41b.m4a; sourceTree = "<group>"; };
 		025250EFB46552324A02D386 /* ja_a94f2cbf5fb8c694a9c4.m4a */ = {isa = PBXFileReference; path = ja_a94f2cbf5fb8c694a9c4.m4a; sourceTree = "<group>"; };
 		04D8DEB7FD8A5B645507EA67 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		CF8504A7A59CCC6C3EB91D52 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0581A96E02D87150699FDA93 /* ja_38a720fb8ed8ea8d431f.m4a */ = {isa = PBXFileReference; path = ja_38a720fb8ed8ea8d431f.m4a; sourceTree = "<group>"; };
 		0788D4D1322CC955F17A76AC /* ja_3119fc906ba2b53f8b18.m4a */ = {isa = PBXFileReference; path = ja_3119fc906ba2b53f8b18.m4a; sourceTree = "<group>"; };
 		087A70454C0A21DFF8543021 /* ja_5dbf5a8e7554f989a903.m4a */ = {isa = PBXFileReference; path = ja_5dbf5a8e7554f989a903.m4a; sourceTree = "<group>"; };
@@ -675,6 +677,7 @@
 			isa = PBXGroup;
 			children = (
 				B0DBEB2272034CDFB0A97E8F /* App */,
+				CF8504A7A59CCC6C3EB91D52 /* Assets.xcassets */,
 				D809781AA73A3E93B4B7F7CD /* Design */,
 				CBCE4D205E33DE562C95C745 /* Models */,
 				B164DF6736CB9965B40D260F /* Services */,
@@ -765,6 +768,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C752734DA461B2342B83C4CD /* ATTRIBUTIONS.md in Resources */,
+				E42E2E246D09BF00DA400510 /* Assets.xcassets in Resources */,
 				4E19C9108D5D51679770E1FF /* Localizable.xcstrings in Resources */,
 				B16210BC1486BD8071F15087 /* ja_03b0c017bbac43364c43.m4a in Resources */,
 				1A033A3B2DEC4A6785408660 /* ja_08701673b02087c1ee52.m4a in Resources */,
@@ -1040,6 +1044,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 5KCBG57G76;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Kanji Expedition";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1048,7 +1053,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpedition;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ruppin.KanjiExpedition;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -1062,6 +1067,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 5KCBG57G76;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Kanji Expedition";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1070,7 +1076,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpedition;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ruppin.KanjiExpedition;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -1082,13 +1088,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = 5KCBG57G76;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpeditionTests;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ruppin.KanjiExpeditionTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KanjiExpedition.app/KanjiExpedition";
@@ -1164,13 +1171,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = 5KCBG57G76;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ruppin.KanjiExpeditionTests;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ruppin.KanjiExpeditionTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KanjiExpedition.app/KanjiExpedition";
