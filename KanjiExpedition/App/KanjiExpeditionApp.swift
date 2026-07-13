@@ -6,10 +6,6 @@ struct KanjiExpeditionApp: App {
     @State private var appModel = AppModel()
     @State private var audioCoach = AudioCoach()
 
-    init() {
-        PreloadedKanjiLibrary.preload()
-    }
-
     var body: some Scene {
         WindowGroup {
             RootView()

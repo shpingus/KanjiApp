@@ -62,6 +62,8 @@ final class JapaneseAudioLibraryTests: XCTestCase {
 
         coach.play("駅")
 
+        let didStartPlayback = await waitForPlayback(coach, text: "駅")
+        XCTAssertTrue(didStartPlayback)
         XCTAssertNil(coach.lastPlaybackError)
         XCTAssertEqual(coach.lastPlayedText, "駅")
         XCTAssertTrue(coach.isPlaying("駅"))
@@ -71,12 +73,14 @@ final class JapaneseAudioLibraryTests: XCTestCase {
     }
 
     @MainActor
-    func testAudioCoachCanReplaceAndStopAClipImmediately() async {
+    func testAudioCoachCanReplaceAndStopAClipAfterLazyManifestLoading() async {
         let coach = AudioCoach()
 
         coach.play("駅")
         coach.play("えき")
 
+        let didStartReplacement = await waitForPlayback(coach, text: "えき")
+        XCTAssertTrue(didStartReplacement)
         XCTAssertTrue(coach.isPlaying("えき"))
         XCTAssertEqual(coach.lastPlayedText, "えき")
         coach.stop()
@@ -84,6 +88,15 @@ final class JapaneseAudioLibraryTests: XCTestCase {
         XCTAssertFalse(coach.isPlayingAudio)
         XCTAssertNil(coach.activeText)
         try? await Task.sleep(for: .milliseconds(500))
+    }
+
+    @MainActor
+    private func waitForPlayback(_ coach: AudioCoach, text: String) async -> Bool {
+        for _ in 0..<20 {
+            if coach.isPlaying(text) { return true }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        return false
     }
 
     private func fullDisplayStrings(for lesson: KanjiLesson) -> [String] {

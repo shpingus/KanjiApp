@@ -208,45 +208,130 @@ nonisolated enum OfflineKanjiLibrary {
     }
 }
 
-@MainActor
-final class PreloadedKanjiLibrary {
-    static let shared = PreloadedKanjiLibrary()
+/// The runtime entry point for bundled learning data.
+///
+/// Each resource is decoded only when a feature needs it. In-flight work is
+/// shared, so a lesson prefetch and the drawing screen cannot decode the same
+/// data twice. Decoding runs in detached tasks to keep the main actor free for
+/// the first frame and touch handling.
+actor BundledLearningResources {
+    static let shared = BundledLearningResources()
 
-    private let referencesByCharacter: [String: KanjiReference]
-    private let strokeLibrary: KanjiStrokeLibrary?
-    private(set) var source: KanjiReferenceSource?
+    private let referenceLibraryURL: URL?
+    private let strokeLibraryURL: URL?
+    private let audioManifestURL: URL?
 
-    private init(bundle: Bundle = .main) {
-        if let strokeURL = OfflineKanjiLibrary.bundledStrokeLibraryURL(in: bundle),
-           let library = try? OfflineKanjiLibrary.loadStrokeLibrary(from: strokeURL) {
-            strokeLibrary = library
-        } else {
-            strokeLibrary = nil
+    private var referenceDocument: KanjiReferenceDocument?
+    private var referencesByCharacter: [String: KanjiReference]?
+    private var strokeLibrary: KanjiStrokeLibrary?
+    private var audioEntries: [String: JapaneseAudioManifest.Entry]?
+
+    private var referenceLoadTask: Task<KanjiReferenceDocument?, Never>?
+    private var strokeLoadTask: Task<KanjiStrokeLibrary?, Never>?
+    private var audioLoadTask: Task<[String: JapaneseAudioManifest.Entry]?, Never>?
+
+    private var didAttemptReferenceLoad = false
+    private var didAttemptStrokeLoad = false
+    private var didAttemptAudioLoad = false
+
+    init(
+        referenceLibraryURL: URL? = OfflineKanjiLibrary.bundledLibraryURL(),
+        strokeLibraryURL: URL? = OfflineKanjiLibrary.bundledStrokeLibraryURL(),
+        audioManifestURL: URL? = JapaneseAudioLibrary.bundledManifestURL()
+    ) {
+        self.referenceLibraryURL = referenceLibraryURL
+        self.strokeLibraryURL = strokeLibraryURL
+        self.audioManifestURL = audioManifestURL
+    }
+
+    func preloadAudioManifest() async {
+        _ = await loadedAudioEntries()
+    }
+
+    func preloadStrokeLibrary() async {
+        _ = await loadedStrokeLibrary()
+    }
+
+    func audioEntry(for text: String) async -> JapaneseAudioManifest.Entry? {
+        let entries = await loadedAudioEntries()
+        return entries?[text]
+    }
+
+    func reference(for kanji: String) async -> KanjiReference? {
+        if let referencesByCharacter {
+            return referencesByCharacter[kanji]
         }
+        guard let document = await loadedReferenceDocument() else { return nil }
+        let references = Dictionary(uniqueKeysWithValues: document.entries.map { ($0.character, $0) })
+        referencesByCharacter = references
+        return references[kanji]
+    }
 
-        guard let url = OfflineKanjiLibrary.bundledLibraryURL(in: bundle),
-              let document = try? OfflineKanjiLibrary.load(from: url)
-        else {
-            referencesByCharacter = [:]
-            source = nil
-            return
+    func referenceSource() async -> KanjiReferenceSource? {
+        let document = await loadedReferenceDocument()
+        return document?.source
+    }
+
+    func strokeTemplates(for kanji: String, hints: [String]) async -> [StrokeTemplate]? {
+        let library = await loadedStrokeLibrary()
+        return library?.templates(for: kanji, hints: hints)
+    }
+
+    private func loadedReferenceDocument() async -> KanjiReferenceDocument? {
+        if let referenceDocument { return referenceDocument }
+        if let referenceLoadTask { return await referenceLoadTask.value }
+        if didAttemptReferenceLoad { return nil }
+
+        didAttemptReferenceLoad = true
+        let url = referenceLibraryURL
+        let task: Task<KanjiReferenceDocument?, Never> = Task.detached(priority: .utility) {
+            guard let url else { return nil }
+            return try? OfflineKanjiLibrary.load(from: url)
         }
-        referencesByCharacter = Dictionary(uniqueKeysWithValues: document.entries.map { ($0.character, $0) })
-        source = document.source
+        referenceLoadTask = task
+        let document = await task.value
+        referenceLoadTask = nil
+        referenceDocument = document
+        return document
     }
 
-    var count: Int { referencesByCharacter.count }
-    var hasStrokeLibrary: Bool { strokeLibrary != nil }
+    private func loadedStrokeLibrary() async -> KanjiStrokeLibrary? {
+        if let strokeLibrary { return strokeLibrary }
+        if let strokeLoadTask { return await strokeLoadTask.value }
+        if didAttemptStrokeLoad { return nil }
 
-    func reference(for kanji: String) -> KanjiReference? {
-        referencesByCharacter[kanji]
+        didAttemptStrokeLoad = true
+        let url = strokeLibraryURL
+        let task: Task<KanjiStrokeLibrary?, Never> = Task.detached(priority: .userInitiated) {
+            guard let url else { return nil }
+            return try? OfflineKanjiLibrary.loadStrokeLibrary(from: url)
+        }
+        strokeLoadTask = task
+        let library = await task.value
+        strokeLoadTask = nil
+        strokeLibrary = library
+        return library
     }
 
-    func strokeTemplates(for kanji: String, hints: [String]) -> [StrokeTemplate]? {
-        strokeLibrary?.templates(for: kanji, hints: hints)
-    }
+    private func loadedAudioEntries() async -> [String: JapaneseAudioManifest.Entry]? {
+        if let audioEntries { return audioEntries }
+        if let audioLoadTask { return await audioLoadTask.value }
+        if didAttemptAudioLoad { return nil }
 
-    static func preload() {
-        _ = shared.count
+        didAttemptAudioLoad = true
+        let url = audioManifestURL
+        let task: Task<[String: JapaneseAudioManifest.Entry]?, Never> = Task.detached(priority: .utility) {
+            guard let url,
+                  let manifest = try? JapaneseAudioLibrary.load(from: url)
+            else {
+                return nil
+            }
+            return manifest.entries
+        }
+        audioLoadTask = task
+        let entries = await task.value
+        audioLoadTask = nil
+        audioEntries = entries
+        return entries
     }
 }

@@ -68,6 +68,11 @@ struct LessonFlowView: View {
         } message: {
             Text("Your current encounter has not been stamped yet.")
         }
+        // Start this while the learner reads and listens, so entering writing
+        // does not block on the 2.8 MB stroke library.
+        .task(id: lesson.id, priority: .userInitiated) {
+            await BundledLearningResources.shared.preloadStrokeLibrary()
+        }
     }
 
     @ViewBuilder

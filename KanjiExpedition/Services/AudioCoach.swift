@@ -75,9 +75,10 @@ nonisolated enum JapaneseAudioLibrary {
 @Observable
 final class AudioCoach {
     @ObservationIgnored private let bundle: Bundle
-    @ObservationIgnored private let entries: [String: JapaneseAudioManifest.Entry]
+    @ObservationIgnored private let resources: BundledLearningResources
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private var retiringPlayers: [AVAudioPlayer] = []
+    @ObservationIgnored private var playbackTask: Task<Void, Never>?
     @ObservationIgnored private var completionTask: Task<Void, Never>?
     @ObservationIgnored private var deactivationTask: Task<Void, Never>?
 
@@ -86,25 +87,31 @@ final class AudioCoach {
     private(set) var lastPlayedText = ""
     private(set) var lastPlaybackError: String?
 
-    init(bundle: Bundle = .main) {
+    init(bundle: Bundle = .main, resources: BundledLearningResources = .shared) {
         self.bundle = bundle
-        if let manifestURL = JapaneseAudioLibrary.bundledManifestURL(in: bundle),
-           let manifest = try? JapaneseAudioLibrary.load(from: manifestURL) {
-            entries = manifest.entries
-        } else {
-            entries = [:]
-        }
+        self.resources = resources
     }
 
     func play(_ text: String) {
         deactivationTask?.cancel()
         deactivationTask = nil
         stop(deactivateSession: false)
-        guard let entry = entries[text] else {
-            lastPlaybackError = "No local Japanese audio file is mapped for \(text)."
-            finishPlayback()
-            return
+        lastPlaybackError = nil
+        let resources = resources
+        playbackTask = Task { @MainActor [weak self, resources] in
+            let entry = await resources.audioEntry(for: text)
+            guard !Task.isCancelled, let self else { return }
+            self.playbackTask = nil
+            guard let entry else {
+                self.lastPlaybackError = "No local Japanese audio file is mapped for \(text)."
+                self.finishPlayback()
+                return
+            }
+            self.startPlayback(text, entry: entry)
         }
+    }
+
+    private func startPlayback(_ text: String, entry: JapaneseAudioManifest.Entry) {
         guard let url = JapaneseAudioLibrary.bundledAudioURL(fileName: entry.file, in: bundle) else {
             lastPlaybackError = "The local Japanese audio file \(entry.file) is missing."
             finishPlayback()
@@ -152,6 +159,8 @@ final class AudioCoach {
 
     private func stop(deactivateSession: Bool) {
         let playerToRetire = player
+        playbackTask?.cancel()
+        playbackTask = nil
         completionTask?.cancel()
         completionTask = nil
         player = nil

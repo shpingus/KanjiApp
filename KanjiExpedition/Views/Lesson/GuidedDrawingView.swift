@@ -5,8 +5,8 @@ struct GuidedDrawingView: View {
     let lesson: KanjiLesson
     let priorWritingMastery: Double
     let onComplete: (Double, Bool) -> Void
-    private let templates: [StrokeTemplate]
 
+    @State private var templates: [StrokeTemplate]?
     @State private var completedStrokes: [[NormalizedPoint]] = []
     @State private var currentStroke: [NormalizedPoint] = []
     @State private var strokeScores: [Double] = []
@@ -20,13 +20,9 @@ struct GuidedDrawingView: View {
         self.lesson = lesson
         self.priorWritingMastery = priorWritingMastery
         self.onComplete = onComplete
-        let authoredHints = lesson.strokes.map(\.hint)
-        self.templates = PreloadedKanjiLibrary.shared.strokeTemplates(for: lesson.kanji, hints: authoredHints)
-            ?? lesson.strokes
     }
 
     private var currentIndex: Int { completedStrokes.count }
-    private var isComplete: Bool { currentIndex == templates.count }
     private var practiceMode: WritingPracticeMode { .mode(for: priorWritingMastery) }
     private var isGuideVisible: Bool {
         practiceMode == .guided || isGuideRevealed || failedAttempts > 0
@@ -38,6 +34,27 @@ struct GuidedDrawingView: View {
     }
 
     var body: some View {
+        Group {
+            if let templates {
+                practice(templates: templates)
+            } else {
+                strokeLibraryLoadingView
+            }
+        }
+        .task(id: lesson.id) {
+            let libraryTemplates = await BundledLearningResources.shared.strokeTemplates(
+                for: lesson.kanji,
+                hints: lesson.strokes.map(\.hint)
+            )
+            guard !Task.isCancelled else { return }
+            templates = libraryTemplates ?? lesson.strokes
+        }
+        .onDisappear { demonstrationTask?.cancel() }
+    }
+
+    @ViewBuilder
+    private func practice(templates: [StrokeTemplate]) -> some View {
+        let isComplete = currentIndex == templates.count
         ScrollView {
             VStack(spacing: 20) {
                 Spacer(minLength: 6)
@@ -45,7 +62,7 @@ struct GuidedDrawingView: View {
                 Text(isComplete ? "The shape is complete" : "Stroke \(currentIndex + 1) of \(templates.count)")
                     .font(.system(.largeTitle, design: .serif, weight: .bold))
                     .multilineTextAlignment(.center)
-                Text(instruction)
+                Text(instruction(for: templates, isComplete: isComplete))
                     .foregroundStyle(ExpeditionTheme.inkSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 24)
@@ -58,7 +75,7 @@ struct GuidedDrawingView: View {
                     guideOpacity: guideOpacity,
                     showsStrokeNumber: isGuideVisible,
                     onChanged: { currentStroke = $0 },
-                    onEnded: evaluateCurrentStroke,
+                    onEnded: { evaluateCurrentStroke($0, templates: templates) },
                     demonstrationProgress: demonstrationProgress
                 )
                 .frame(height: 390)
@@ -105,7 +122,7 @@ struct GuidedDrawingView: View {
                     }
 
                     Button(practiceMode == .guided ? "Complete this stroke with the guide" : "Need help? Finish with the guide", systemImage: "sparkles") {
-                        acceptGuidedStroke()
+                        acceptGuidedStroke(templates: templates)
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(ExpeditionTheme.vermilion)
@@ -145,10 +162,26 @@ struct GuidedDrawingView: View {
         .scrollIndicators(.hidden)
         .sensoryFeedback(.success, trigger: completedStrokes.count)
         .sensoryFeedback(.error, trigger: failedAttempts)
-        .onDisappear { demonstrationTask?.cancel() }
     }
 
-    private var instruction: String {
+    private var strokeLibraryLoadingView: some View {
+        VStack(spacing: 18) {
+            Spacer(minLength: 58)
+            SectionEyebrow(text: "Preparing ink")
+            ProgressView()
+                .tint(ExpeditionTheme.vermilion)
+                .controlSize(.large)
+            Text("Setting out the stroke guide…")
+                .font(.system(.title3, design: .serif, weight: .bold))
+            Text("The writing board will be ready in a moment.")
+                .foregroundStyle(ExpeditionTheme.inkSecondary)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, 24)
+    }
+
+    private func instruction(for templates: [StrokeTemplate], isComplete: Bool) -> String {
         if isComplete {
             return "Your hand now knows the order."
         }
@@ -161,8 +194,8 @@ struct GuidedDrawingView: View {
             : template.hint
     }
 
-    private func evaluateCurrentStroke(_ points: [NormalizedPoint]) {
-        guard !isComplete else { return }
+    private func evaluateCurrentStroke(_ points: [NormalizedPoint], templates: [StrokeTemplate]) {
+        guard currentIndex < templates.count else { return }
         let score = StrokeEvaluator.score(user: points, target: templates[currentIndex].points)
         if score >= 0.48 {
             resetDemonstration()
@@ -181,8 +214,8 @@ struct GuidedDrawingView: View {
         }
     }
 
-    private func acceptGuidedStroke() {
-        guard !isComplete else { return }
+    private func acceptGuidedStroke(templates: [StrokeTemplate]) {
+        guard currentIndex < templates.count else { return }
         usedGuide = true
         resetDemonstration()
         withAnimation(.smooth(duration: 0.24)) {

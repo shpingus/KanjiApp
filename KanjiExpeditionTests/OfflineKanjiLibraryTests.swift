@@ -43,4 +43,26 @@ final class OfflineKanjiLibraryTests: XCTestCase {
             )
         }
     }
+
+    func testDynamicResourceCacheSharesBundledStrokeLibrary() async throws {
+        let strokeURL = try XCTUnwrap(OfflineKanjiLibrary.bundledStrokeLibraryURL())
+        let resources = BundledLearningResources(
+            referenceLibraryURL: nil,
+            strokeLibraryURL: strokeURL,
+            audioManifestURL: nil
+        )
+        let day = KanjiCatalog.day
+        let person = KanjiCatalog.person
+
+        async let dayTemplates = resources.strokeTemplates(for: day.kanji, hints: day.strokes.map(\.hint))
+        async let personTemplates = resources.strokeTemplates(for: person.kanji, hints: person.strokes.map(\.hint))
+
+        let loadedDayTemplates = await dayTemplates
+        let loadedPersonTemplates = await personTemplates
+        let cachedDayTemplates = await resources.strokeTemplates(for: day.kanji, hints: day.strokes.map(\.hint))
+
+        XCTAssertEqual(loadedDayTemplates?.count, day.strokes.count)
+        XCTAssertEqual(loadedPersonTemplates?.count, person.strokes.count)
+        XCTAssertEqual(cachedDayTemplates?.count, day.strokes.count)
+    }
 }

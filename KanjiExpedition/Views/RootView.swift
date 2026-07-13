@@ -27,6 +27,11 @@ struct RootView: View {
                 .task { createPlayerIfNeeded() }
             }
         }
+        // The manifest is small enough to warm after the first frame, while
+        // keeping launch free of synchronous file I/O and JSON decoding.
+        .task(priority: .utility) {
+            await BundledLearningResources.shared.preloadAudioManifest()
+        }
     }
 
     private func createPlayerIfNeeded() {
