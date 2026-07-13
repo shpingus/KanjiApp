@@ -19,7 +19,9 @@ final class JapaneseAudioLibraryTests: XCTestCase {
         let manifest = try JapaneseAudioLibrary.load(from: manifestURL)
 
         XCTAssertEqual(manifest.locale, "ja-JP")
+        XCTAssertFalse(manifest.authoredReadingsSHA256.isEmpty)
         XCTAssertFalse(manifest.voice.name.isEmpty)
+        XCTAssertEqual(manifest.audit.authoredKanjiReadingCount, 49)
         XCTAssertEqual(manifest.audit.entryCount, manifest.entries.count)
 
         for lesson in KanjiCatalog.stationDistrict {
@@ -32,6 +34,42 @@ final class JapaneseAudioLibraryTests: XCTestCase {
                     XCTAssertNotNil(manifest.entries[run], "Missing inline audio for \(lesson.id): \(run)")
                 }
             }
+        }
+    }
+
+    func testEveryKanjiBearingClipUsesTheAuthoredPhoneticReading() throws {
+        let manifestURL = try XCTUnwrap(JapaneseAudioLibrary.bundledManifestURL())
+        let manifest = try JapaneseAudioLibrary.load(from: manifestURL)
+
+        for (displayText, entry) in manifest.entries {
+            XCTAssertFalse(
+                containsKanji(entry.spokenText),
+                "The speech engine must never infer a reading for \(displayText): \(entry.spokenText)"
+            )
+        }
+
+        let expectedReadings = [
+            "日": "ひ",
+            "日本": "にほん",
+            "日本へ行く。": "にほんえいく。",
+            "入": "はいる",
+            "入口": "いりぐち",
+            "出口": "でぐち",
+            "富士山": "ふじさん",
+            "東": "ひがし",
+            "東京": "とうきょう",
+            "東口": "ひがしぐち",
+            "西口": "にしぐち",
+            "車": "くるま",
+            "電車": "でんしゃ",
+            "時": "とき",
+            "三時": "さんじ",
+            "本を読む。": "ほんおよむ。",
+            "電車は三時に出ます。": "でんしゃわさんじにでます。",
+        ]
+
+        for (displayText, expectedReading) in expectedReadings {
+            XCTAssertEqual(manifest.entries[displayText]?.spokenText, expectedReading, displayText)
         }
     }
 
@@ -123,5 +161,20 @@ final class JapaneseAudioLibraryTests: XCTestCase {
             lesson.successExplanation,
             lesson.correctionExplanation,
         ] + lesson.audioChoices
+    }
+
+    private func containsKanji(_ text: String) -> Bool {
+        text.unicodeScalars.contains { scalar in
+            switch scalar.value {
+            case 0x3005...0x3006,
+                 0x3400...0x4DBF,
+                 0x4E00...0x9FFF,
+                 0xF900...0xFAFF,
+                 0x20000...0x2FA1F:
+                true
+            default:
+                false
+            }
+        }
     }
 }

@@ -10,6 +10,7 @@ nonisolated struct JapaneseAudioManifest: Decodable, Sendable {
 
     struct Audit: Decodable, Sendable {
         let japaneseCatalogStringCount: Int
+        let authoredKanjiReadingCount: Int
         let entryCount: Int
         let totalAudioBytes: Int
     }
@@ -23,6 +24,7 @@ nonisolated struct JapaneseAudioManifest: Decodable, Sendable {
 
     let schemaVersion: Int
     let locale: String
+    let authoredReadingsSHA256: String
     let voice: Voice
     let audit: Audit
     let entries: [String: Entry]

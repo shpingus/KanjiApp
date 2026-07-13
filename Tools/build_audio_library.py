@@ -9,9 +9,12 @@ creates clips for:
 * explicit catalog display values such as kanji, readings, words, choices,
   and context sentences.
 
-Audio is synthesized with macOS ``say`` and converted to compact mono AAC
-using ``afconvert``. Both tools ship with macOS. Generated filenames depend on
-the visible key, spoken form, voice, and encoding settings, so changed content
+Every kanji-bearing run must have an exact phonetic kana form in
+``Tools/japanese_audio_readings.json``. Missing and unused readings are fatal,
+and a final guard prevents kanji from ever reaching the speech engine. Audio
+is synthesized with macOS ``say`` and converted to compact mono AAC using
+``afconvert``. Both tools ship with macOS. Generated filenames depend on the
+visible key, spoken form, voice, and encoding settings, so changed content
 cannot silently reuse an old clip.
 """
 
@@ -33,6 +36,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOG = ROOT / "KanjiExpedition/Models/KanjiCatalog.swift"
 DEFAULT_OUTPUT = ROOT / "KanjiExpedition/Resources/Audio"
+DEFAULT_READINGS = ROOT / "Tools/japanese_audio_readings.json"
 MANIFEST_NAME = "japanese_audio_manifest.json"
 
 SCHEMA_VERSION = 1
@@ -43,38 +47,20 @@ AAC_SAMPLE_RATE = 22_050
 
 # A run intentionally excludes sentence punctuation. The manifest also keeps
 # the full exact string when the complete display value is Japanese.
-JAPANESE_ATOM = r"\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3041-\u3096\u30a1-\u30fa\u30fc\u3005\u3006\u30f5\u30f6"
+KANJI_ATOM = r"\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f\u3005\u3006"
+KANA_ATOM = r"\u3040-\u309f\u30a0-\u30ff\u31f0-\u31ff"
+JAPANESE_ATOM = rf"{KANJI_ATOM}{KANA_ATOM}"
 JAPANESE_RUN_RE = re.compile(rf"[{JAPANESE_ATOM}]+(?:・[{JAPANESE_ATOM}]+)*")
 FULL_JAPANESE_RE = re.compile(
     rf"^[{JAPANESE_ATOM}・\s。、！？!?「」『』（）()［］【】…：:；;・·]+$"
 )
-SINGLE_KANJI_RE = re.compile(r"^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]$")
+KANJI_RE = re.compile(rf"[{KANJI_ATOM}]")
+KANA_RE = re.compile(rf"[{KANA_ATOM}]")
+SPOKEN_KANA_RE = re.compile(
+    rf"^[{KANA_ATOM}\s。、！？!?「」『』（）()［］【】…：:；;・]+$"
+)
 STRING_RE = re.compile(r'"((?:\\.|[^"\\])*)"')
 FIELD_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*:")
-
-
-# Single ideographs are intrinsically ambiguous to a speech engine. These
-# choices match the lesson's taught standalone reading, not the first reading
-# an OS happens to choose.
-SINGLE_KANJI_READINGS = {
-    "日": "ひ",
-    "人": "ひと",
-    "入": "はいる",
-    "出": "でる",
-    "本": "ほん",
-    "山": "やま",
-    "川": "かわ",
-    "行": "いく",
-    "口": "くち",
-    "駅": "えき",
-    "車": "くるま",
-    "電": "でん",
-    "東": "ひがし",
-    "西": "にし",
-    "円": "えん",
-    "時": "とき",
-    "右": "みぎ",
-}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -137,6 +123,53 @@ def normalized_reading(text: str) -> str:
     return re.sub(r"\s*·\s*", "、", text).replace("・", "").strip()
 
 
+def validate_spoken_text(text: str, *, key: str) -> None:
+    if KANJI_RE.search(text):
+        raise ValueError(f"Synthesis text for {key!r} still contains kanji: {text!r}")
+    if KANA_RE.search(text) is None or not SPOKEN_KANA_RE.fullmatch(text):
+        raise ValueError(
+            f"Synthesis text for {key!r} must contain only kana and Japanese punctuation: {text!r}"
+        )
+
+
+def load_authored_readings(path: Path) -> tuple[dict[str, str], str]:
+    source_bytes = path.read_bytes()
+    payload = json.loads(source_bytes)
+    if not isinstance(payload, dict) or payload.get("schemaVersion") != 1:
+        raise ValueError(f"Unsupported Japanese audio reading schema in {path}")
+    if set(payload) != {"schemaVersion", "readings"}:
+        raise ValueError(f"Unexpected fields in Japanese audio readings: {sorted(payload)}")
+
+    readings = payload.get("readings")
+    if not isinstance(readings, dict) or not readings:
+        raise ValueError(f"Japanese audio readings must be a non-empty object: {path}")
+
+    validated: dict[str, str] = {}
+    for key, spoken_text in readings.items():
+        if not isinstance(key, str) or not isinstance(spoken_text, str):
+            raise ValueError("Every Japanese audio reading must map one string to another string")
+        if JAPANESE_RUN_RE.fullmatch(key) is None or KANJI_RE.search(key) is None:
+            raise ValueError(f"Reading key must be one complete kanji-bearing Japanese run: {key!r}")
+        validate_spoken_text(spoken_text, key=key)
+        validated[key] = spoken_text
+    return validated, sha256_bytes(source_bytes)
+
+
+def spoken_text_for(key: str, readings: dict[str, str]) -> str:
+    def replace_run(match: re.Match[str]) -> str:
+        run = match.group(0)
+        if KANJI_RE.search(run) is None:
+            return run
+        try:
+            return readings[run]
+        except KeyError as error:
+            raise ValueError(f"Missing authored Japanese audio reading for {run!r}") from error
+
+    spoken_text = normalized_reading(JAPANESE_RUN_RE.sub(replace_run, key))
+    validate_spoken_text(spoken_text, key=key)
+    return spoken_text
+
+
 def is_full_japanese_display(text: str) -> bool:
     return bool(text) and bool(JAPANESE_RUN_RE.search(text)) and bool(FULL_JAPANESE_RE.fullmatch(text))
 
@@ -145,19 +178,21 @@ def source_reference(lesson_id: str, field: str, kind: str) -> dict[str, str]:
     return {"lessonID": lesson_id, "field": field, "kind": kind}
 
 
-def collect_entries(catalog_path: Path) -> tuple[dict[str, dict[str, Any]], str, int]:
+def collect_entries(
+    catalog_path: Path,
+    readings_path: Path = DEFAULT_READINGS,
+) -> tuple[dict[str, dict[str, Any]], str, str, int, int]:
     source_bytes = catalog_path.read_bytes()
     source = source_bytes.decode("utf-8")
     blocks = list(lesson_blocks(source))
     if not blocks:
         raise ValueError(f"No KanjiLesson declarations found in {catalog_path}")
 
-    overrides: dict[str, str] = dict(SINGLE_KANJI_READINGS)
+    authored_readings, readings_digest = load_authored_readings(readings_path)
     all_values: list[tuple[str, str, str]] = []
 
-    # Establish intentional pronunciations before collecting text. In
-    # particular, this prevents an ambiguous compound from inheriting an OS
-    # voice's context-free guess.
+    # Cross-check the lesson's core teaching fields against the authored map.
+    # The map remains the sole synthesis source for kanji-bearing text.
     for _, block in blocks:
         lesson_id = scalar_field(block, "id")
         kanji = scalar_field(block, "kanji")
@@ -165,15 +200,25 @@ def collect_entries(catalog_path: Path) -> tuple[dict[str, dict[str, Any]], str,
         audio_word = scalar_field(block, "audioWord")
         audio_reading = scalar_field(block, "audioReading")
 
-        if kanji not in SINGLE_KANJI_READINGS:
-            raise ValueError(f"Add an explicit standalone reading for lesson kanji {kanji!r}")
-        overrides[primary_reading] = normalized_reading(primary_reading)
-        previous = overrides.get(audio_word)
-        if previous is not None and previous != audio_reading:
+        standalone_reading = authored_readings.get(kanji)
+        primary_options = {
+            normalized_reading(option)
+            for option in re.split(r"\s*·\s*", primary_reading)
+            if option.strip()
+        }
+        if standalone_reading not in primary_options:
             raise ValueError(
-                f"Conflicting pronunciations for {audio_word!r}: {previous!r} vs {audio_reading!r}"
+                f"Standalone reading for {kanji!r} must match one of {sorted(primary_options)}; "
+                f"found {standalone_reading!r}"
             )
-        overrides[audio_word] = audio_reading
+
+        expected_audio_reading = normalized_reading(audio_reading)
+        actual_audio_reading = spoken_text_for(audio_word, authored_readings)
+        if actual_audio_reading != expected_audio_reading:
+            raise ValueError(
+                f"Authored reading for lesson word {audio_word!r} is {actual_audio_reading!r}; "
+                f"audioReading requires {expected_audio_reading!r}"
+            )
 
         field_matches = list(FIELD_RE.finditer(block))
         for string_match in STRING_RE.finditer(block):
@@ -182,14 +227,27 @@ def collect_entries(catalog_path: Path) -> tuple[dict[str, dict[str, Any]], str,
             field = preceding_fields[-1].group(1) if preceding_fields else "declaration"
             all_values.append((lesson_id, field, value))
 
+    required_readings = {
+        match.group(0)
+        for _, _, value in all_values
+        for match in JAPANESE_RUN_RE.finditer(value)
+        if KANJI_RE.search(match.group(0)) is not None
+    }
+    actual_readings = set(authored_readings)
+    if required_readings != actual_readings:
+        missing = sorted(required_readings - actual_readings)
+        unused = sorted(actual_readings - required_readings)
+        raise ValueError(
+            f"Authored Japanese audio reading mismatch; missing={missing}, unused={unused}"
+        )
+
     entries: dict[str, dict[str, Any]] = {}
     japanese_catalog_string_count = 0
 
-    def add(key: str, spoken_text: str, source: dict[str, str]) -> None:
+    def add(key: str, source: dict[str, str]) -> None:
         if not key:
             return
-        if SINGLE_KANJI_RE.fullmatch(key) and key not in SINGLE_KANJI_READINGS:
-            raise ValueError(f"Add an explicit reading for context-free kanji {key!r}")
+        spoken_text = spoken_text_for(key, authored_readings)
         existing = entries.get(key)
         if existing is None:
             entries[key] = {"spokenText": spoken_text, "sources": [source]}
@@ -211,7 +269,6 @@ def collect_entries(catalog_path: Path) -> tuple[dict[str, dict[str, Any]], str,
         if is_full_japanese_display(value):
             add(
                 value,
-                overrides.get(value, normalized_reading(value)),
                 source_reference(lesson_id, field, "fullDisplay"),
             )
 
@@ -219,14 +276,19 @@ def collect_entries(catalog_path: Path) -> tuple[dict[str, dict[str, Any]], str,
             key = run.group(0)
             add(
                 key,
-                overrides.get(key, normalized_reading(key)),
                 source_reference(lesson_id, field, "japaneseRun"),
             )
 
     for entry in entries.values():
         entry["sources"].sort(key=lambda source: (source["lessonID"], source["field"], source["kind"]))
 
-    return entries, sha256_bytes(source_bytes), japanese_catalog_string_count
+    return (
+        entries,
+        sha256_bytes(source_bytes),
+        readings_digest,
+        japanese_catalog_string_count,
+        len(authored_readings),
+    )
 
 
 def command_path(name: str) -> str:
@@ -253,6 +315,8 @@ def generate_clip(
     destination: Path,
     temporary_directory: Path,
 ) -> None:
+    # Last line of defence: never let the speech engine infer a kanji reading.
+    validate_spoken_text(spoken_text, key=destination.name)
     raw_path = temporary_directory / f"{destination.stem}.aiff"
     subprocess.run(
         [say_path, "-v", voice, "-r", str(rate), "-o", str(raw_path), spoken_text],
@@ -309,7 +373,9 @@ def build_manifest(
     *,
     entries: dict[str, dict[str, Any]],
     source_digest: str,
+    readings_digest: str,
     japanese_catalog_string_count: int,
+    authored_reading_count: int,
     output_directory: Path,
     voice: str,
     rate: int,
@@ -366,9 +432,11 @@ def build_manifest(
         "schemaVersion": SCHEMA_VERSION,
         "locale": "ja-JP",
         "sourceCatalogSHA256": source_digest,
+        "authoredReadingsSHA256": readings_digest,
         "generator": {
             "script": "Tools/build_audio_library.py",
             "command": "python3 Tools/build_audio_library.py",
+            "readings": "Tools/japanese_audio_readings.json",
             "synthesizer": "macOS say",
             "converter": "macOS afconvert",
         },
@@ -382,6 +450,7 @@ def build_manifest(
         },
         "audit": {
             "japaneseCatalogStringCount": japanese_catalog_string_count,
+            "authoredKanjiReadingCount": authored_reading_count,
             "entryCount": len(rendered_entries),
             "totalAudioBytes": total_bytes,
         },
@@ -393,7 +462,9 @@ def verify_manifest(
     *,
     expected_entries: dict[str, dict[str, Any]],
     expected_source_digest: str,
+    expected_readings_digest: str,
     expected_japanese_catalog_string_count: int,
+    expected_authored_reading_count: int,
     expected_voice: str,
     expected_rate: int,
     output_directory: Path,
@@ -409,6 +480,8 @@ def verify_manifest(
         raise ValueError("Unexpected audio manifest locale")
     if manifest.get("sourceCatalogSHA256") != expected_source_digest:
         raise ValueError("Audio manifest is stale relative to KanjiCatalog.swift")
+    if manifest.get("authoredReadingsSHA256") != expected_readings_digest:
+        raise ValueError("Audio manifest is stale relative to the authored Japanese readings")
     if manifest.get("voice") != {"name": expected_voice, "speechRate": expected_rate}:
         raise ValueError("Audio manifest voice settings do not match the requested build")
     if manifest.get("encoding") != {
@@ -434,6 +507,7 @@ def verify_manifest(
         actual = actual_entries[key]
         if actual.get("spokenText") != expected["spokenText"]:
             raise ValueError(f"Spoken text mismatch for {key!r}")
+        validate_spoken_text(actual.get("spokenText", ""), key=key)
         if actual.get("sources") != expected["sources"]:
             raise ValueError(f"Source audit mismatch for {key!r}")
         filename = actual.get("file", "")
@@ -460,6 +534,7 @@ def verify_manifest(
         )
     if manifest.get("audit") != {
         "japaneseCatalogStringCount": expected_japanese_catalog_string_count,
+        "authoredKanjiReadingCount": expected_authored_reading_count,
         "entryCount": len(expected_entries),
         "totalAudioBytes": total_audio_bytes,
     }:
@@ -470,6 +545,7 @@ def verify_manifest(
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
+    parser.add_argument("--readings", type=Path, default=DEFAULT_READINGS)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--voice", default=DEFAULT_VOICE)
     parser.add_argument("--rate", type=int, default=DEFAULT_RATE)
@@ -484,14 +560,22 @@ def parse_arguments() -> argparse.Namespace:
 
 def main() -> int:
     arguments = parse_arguments()
-    entries, source_digest, japanese_catalog_string_count = collect_entries(arguments.catalog)
 
     try:
+        (
+            entries,
+            source_digest,
+            readings_digest,
+            japanese_catalog_string_count,
+            authored_reading_count,
+        ) = collect_entries(arguments.catalog, arguments.readings)
         if arguments.verify_only:
             manifest = verify_manifest(
                 expected_entries=entries,
                 expected_source_digest=source_digest,
+                expected_readings_digest=readings_digest,
                 expected_japanese_catalog_string_count=japanese_catalog_string_count,
+                expected_authored_reading_count=authored_reading_count,
                 expected_voice=arguments.voice,
                 expected_rate=arguments.rate,
                 output_directory=arguments.output,
@@ -500,7 +584,9 @@ def main() -> int:
             manifest = build_manifest(
                 entries=entries,
                 source_digest=source_digest,
+                readings_digest=readings_digest,
                 japanese_catalog_string_count=japanese_catalog_string_count,
+                authored_reading_count=authored_reading_count,
                 output_directory=arguments.output,
                 voice=arguments.voice,
                 rate=arguments.rate,
@@ -516,7 +602,9 @@ def main() -> int:
             manifest = verify_manifest(
                 expected_entries=entries,
                 expected_source_digest=source_digest,
+                expected_readings_digest=readings_digest,
                 expected_japanese_catalog_string_count=japanese_catalog_string_count,
+                expected_authored_reading_count=authored_reading_count,
                 expected_voice=arguments.voice,
                 expected_rate=arguments.rate,
                 output_directory=arguments.output,
@@ -529,7 +617,8 @@ def main() -> int:
     print(
         f"Verified {audit['entryCount']} Japanese audio keys in "
         f"{audit['totalAudioBytes']:,} bytes "
-        f"({audit['japaneseCatalogStringCount']} catalog strings)."
+        f"({audit['japaneseCatalogStringCount']} catalog strings, "
+        f"{audit['authoredKanjiReadingCount']} authored kanji readings)."
     )
     return 0
 
