@@ -183,7 +183,6 @@ struct RouteNode: View {
 
 struct StampView: View {
     let kanji: String
-    let caption: String
     var size: CGFloat = 116
 
     var body: some View {
@@ -193,19 +192,14 @@ struct StampView: View {
             Circle()
                 .stroke(ExpeditionTheme.vermilion.opacity(0.55), lineWidth: 1)
                 .padding(8)
-            VStack(spacing: 0) {
-                JapaneseAudioButton(text: kanji) {
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(kanji)
-                        JapaneseAudioIndicator(text: kanji)
-                            .font(.system(size: max(8, size * 0.09), weight: .bold))
-                    }
+            JapaneseAudioButton(text: kanji) {
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    Text(kanji)
+                    JapaneseAudioIndicator(text: kanji)
+                        .font(.system(size: max(8, size * 0.09), weight: .bold))
                 }
-                .font(.system(size: size * 0.44, weight: .bold, design: .serif))
-                Text(caption.uppercased())
-                    .font(.system(size: 8, weight: .bold))
-                    .tracking(1.1)
             }
+            .font(.system(size: size * 0.44, weight: .bold, design: .serif))
             .foregroundStyle(ExpeditionTheme.vermilion)
         }
         .frame(width: size, height: size)

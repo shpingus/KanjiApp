@@ -284,7 +284,7 @@ private struct CompletionView: View {
 
             VStack(spacing: isTight ? 12 : 18) {
                 Spacer(minLength: isTight ? 8 : 18)
-                StampView(kanji: lesson.kanji, caption: "Readable", size: isTight ? 96 : 112)
+                StampView(kanji: lesson.kanji, size: isTight ? 96 : 112)
                     .transition(.scale(scale: 1.35).combined(with: .opacity))
                 SectionEyebrow(text: "Expedition stamped")
                 Text("The sign is yours now.")
