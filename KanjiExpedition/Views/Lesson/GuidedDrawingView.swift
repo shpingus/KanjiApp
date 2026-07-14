@@ -3,31 +3,49 @@ import SwiftUI
 struct GuidedDrawingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let lesson: KanjiLesson
-    let priorWritingMastery: Double
-    let onComplete: (Double, Bool) -> Void
+    let priorWritingMastery: Double?
+    let priorWritingRecoveryTier: Int
+    let initialWritingExperience: WritingExperience
+    let onComplete: (WritingPracticeResult) -> Void
 
     @State private var templates: [StrokeTemplate]?
     @State private var completedStrokes: [[NormalizedPoint]] = []
     @State private var currentStroke: [NormalizedPoint] = []
     @State private var strokeScores: [Double] = []
-    @State private var failedAttempts = 0
+    @State private var consecutiveFailedAttempts = 0
+    @State private var failedStrokeAttempts = 0
+    @State private var sessionRecoveryTier = 0
     @State private var usedGuide = false
-    @State private var isGuideRevealed = false
+    @State private var usedAssistedCompletion = false
+    @State private var isManualFullGuideRevealed = false
     @State private var demonstrationProgress = 0.0
     @State private var demonstrationTask: Task<Void, Never>?
 
-    init(lesson: KanjiLesson, priorWritingMastery: Double, onComplete: @escaping (Double, Bool) -> Void) {
+    init(
+        lesson: KanjiLesson,
+        priorWritingMastery: Double?,
+        priorWritingRecoveryTier: Int,
+        initialWritingExperience: WritingExperience,
+        onComplete: @escaping (WritingPracticeResult) -> Void
+    ) {
         self.lesson = lesson
         self.priorWritingMastery = priorWritingMastery
+        self.priorWritingRecoveryTier = min(1, max(0, priorWritingRecoveryTier))
+        self.initialWritingExperience = initialWritingExperience
         self.onComplete = onComplete
     }
 
     private var currentIndex: Int { completedStrokes.count }
-    private var practiceMode: WritingPracticeMode { .mode(for: priorWritingMastery) }
-    private var isGuideVisible: Bool {
-        practiceMode == .guided || isGuideRevealed || failedAttempts > 0
+    private var adaptivePracticeMode: WritingPracticeMode {
+        .mode(
+            for: priorWritingMastery,
+            initialExperience: initialWritingExperience,
+            recoveryTier: max(priorWritingRecoveryTier, sessionRecoveryTier)
+        )
     }
-    private var guideOpacity: Double { isGuideVisible ? 0.48 : 0.06 }
+    private var visiblePracticeMode: WritingPracticeMode {
+        isManualFullGuideRevealed ? .fullStroke : adaptivePracticeMode
+    }
     private var averageScore: Double {
         guard !strokeScores.isEmpty else { return 0 }
         return strokeScores.reduce(0, +) / Double(strokeScores.count)
@@ -50,7 +68,7 @@ struct GuidedDrawingView: View {
             templates = libraryTemplates ?? lesson.strokes
         }
         .sensoryFeedback(.success, trigger: completedStrokes.count)
-        .sensoryFeedback(.error, trigger: failedAttempts)
+        .sensoryFeedback(.error, trigger: failedStrokeAttempts)
         .onDisappear { demonstrationTask?.cancel() }
     }
 
@@ -67,7 +85,7 @@ struct GuidedDrawingView: View {
 
             VStack(spacing: isTight ? 8 : 12) {
                 Spacer(minLength: isTight ? 4 : 8)
-                SectionEyebrow(text: practiceMode == .guided ? "Guided ink" : "Recall ink")
+                SectionEyebrow(text: visiblePracticeMode.eyebrow)
                 Text(isComplete ? "The shape is complete" : "Stroke \(currentIndex + 1) of \(templates.count)")
                     .font(.system(.title, design: .serif, weight: .bold))
                     .foregroundStyle(ExpeditionTheme.textPrimary)
@@ -83,8 +101,7 @@ struct GuidedDrawingView: View {
                     completedStrokes: completedStrokes,
                     currentStroke: currentStroke,
                     currentIndex: currentIndex,
-                    guideOpacity: guideOpacity,
-                    showsStrokeNumber: isGuideVisible,
+                    practiceMode: visiblePracticeMode,
                     onChanged: { currentStroke = $0 },
                     onEnded: { evaluateCurrentStroke($0, templates: templates) },
                     demonstrationProgress: demonstrationProgress
@@ -116,7 +133,7 @@ struct GuidedDrawingView: View {
                     helpDock(templates: templates)
                     Text(statusMessage)
                         .font(.caption2)
-                        .foregroundStyle(failedAttempts > 0 ? ExpeditionTheme.vermilion : ExpeditionTheme.textTertiary)
+                        .foregroundStyle(consecutiveFailedAttempts > 0 ? ExpeditionTheme.vermilion : ExpeditionTheme.textTertiary)
                         .multilineTextAlignment(.center)
                 }
 
@@ -148,17 +165,18 @@ struct GuidedDrawingView: View {
 
     private func helpDock(templates: [StrokeTemplate]) -> some View {
         HStack(spacing: 8) {
-            if practiceMode == .recall && !isGuideVisible {
-                Button("Show guide", systemImage: "eye") {
-                    withAnimation(.smooth(duration: 0.2)) {
-                        isGuideRevealed = true
-                    }
-                }
-                .buttonStyle(FieldToolButtonStyle())
-            } else {
+            if visiblePracticeMode == .fullStroke {
                 Button("Watch stroke", systemImage: "play.circle.fill", action: demonstrateCurrentStroke)
                     .buttonStyle(FieldToolButtonStyle())
                     .accessibilityHint("Shows the correct direction for the current stroke")
+            } else {
+                Button("Show full guide", systemImage: "eye") {
+                    withAnimation(.smooth(duration: 0.2)) {
+                        isManualFullGuideRevealed = true
+                        usedGuide = true
+                    }
+                }
+                .buttonStyle(FieldToolButtonStyle())
             }
 
             Button("Complete stroke", systemImage: "sparkles") {
@@ -181,32 +199,48 @@ struct GuidedDrawingView: View {
             .foregroundStyle(ExpeditionTheme.textSecondary)
             ThinProgressBar(progress: averageScore, tint: ExpeditionTheme.matcha)
             Button("Continue to the platform", systemImage: "arrow.right") {
-                onComplete(averageScore, usedGuide)
+                onComplete(
+                    WritingPracticeResult(
+                        score: averageScore,
+                        usedGuide: usedGuide,
+                        usedAssistedCompletion: usedAssistedCompletion,
+                        failedStrokeAttempts: failedStrokeAttempts
+                    )
+                )
             }
             .buttonStyle(VermilionButtonStyle())
         }
     }
 
     private var statusMessage: String {
-        guard failedAttempts > 0 else {
-            return isGuideVisible ? "Trace the highlighted stroke from its numbered start." : "Draw from memory. The guide is there when you need it."
+        if sessionRecoveryTier > 0 {
+            return "The next strokes are one step more visible. Keep going at your pace."
         }
-        return failedAttempts == 1
-            ? "Guide visible: start at the numbered point."
-            : "Guide brighter: follow its direction at your pace."
+        guard consecutiveFailedAttempts > 0 else {
+            return visiblePracticeMode == .recall
+                ? "Draw from memory. A full guide is available if you need it."
+                : "Use the clue, then finish the stroke in your own hand."
+        }
+        return "Try the same stroke again. The next clue is waiting when you need it."
     }
 
     private func instruction(for templates: [StrokeTemplate], isComplete: Bool) -> String {
         if isComplete {
             return "Your hand now knows the order."
         }
-        if practiceMode == .recall && !isGuideVisible {
-            return "Write it from memory. Reveal the guide only if you need the next stroke."
-        }
         let template = templates[currentIndex]
-        return template.hint == StrokeTemplate.generatedGuidance
-            ? generatedDirectionHint(for: template)
-            : template.hint
+        switch visiblePracticeMode {
+        case .fullStroke:
+            return template.hint == StrokeTemplate.generatedGuidance
+                ? generatedDirectionHint(for: template)
+                : template.hint
+        case .partialStroke:
+            return "Follow the visible opening, then finish the stroke from memory."
+        case .startPoint:
+            return "Begin at the marked point, then draw the stroke from memory."
+        case .recall:
+            return "Write the next stroke from memory."
+        }
     }
 
     private func evaluateCurrentStroke(_ points: [NormalizedPoint], templates: [StrokeTemplate]) {
@@ -218,13 +252,16 @@ struct GuidedDrawingView: View {
                 completedStrokes.append(points)
                 strokeScores.append(score)
                 currentStroke = []
-                failedAttempts = 0
+                consecutiveFailedAttempts = 0
             }
         } else {
             withAnimation(.smooth(duration: 0.2)) {
                 currentStroke = []
-                failedAttempts += 1
-                isGuideRevealed = true
+                consecutiveFailedAttempts += 1
+                failedStrokeAttempts += 1
+                if failedStrokeAttempts >= 2 {
+                    sessionRecoveryTier = 1
+                }
             }
         }
     }
@@ -232,13 +269,13 @@ struct GuidedDrawingView: View {
     private func acceptGuidedStroke(templates: [StrokeTemplate]) {
         guard currentIndex < templates.count else { return }
         usedGuide = true
+        usedAssistedCompletion = true
         resetDemonstration()
         withAnimation(.smooth(duration: 0.24)) {
             completedStrokes.append(templates[currentIndex].points)
             strokeScores.append(0.62)
             currentStroke = []
-            failedAttempts = 0
-            isGuideRevealed = true
+            consecutiveFailedAttempts = 0
         }
     }
 
@@ -249,7 +286,6 @@ struct GuidedDrawingView: View {
             completedStrokes.removeLast()
             strokeScores.removeLast()
             currentStroke = []
-            isGuideRevealed = practiceMode == .guided
         }
     }
 
@@ -259,8 +295,8 @@ struct GuidedDrawingView: View {
             completedStrokes = []
             strokeScores = []
             currentStroke = []
-            failedAttempts = 0
-            isGuideRevealed = practiceMode == .guided
+            consecutiveFailedAttempts = 0
+            isManualFullGuideRevealed = false
         }
     }
 
@@ -329,8 +365,7 @@ private struct DrawingCanvas: View {
     let completedStrokes: [[NormalizedPoint]]
     let currentStroke: [NormalizedPoint]
     let currentIndex: Int
-    let guideOpacity: Double
-    let showsStrokeNumber: Bool
+    let practiceMode: WritingPracticeMode
     let onChanged: ([NormalizedPoint]) -> Void
     let onEnded: ([NormalizedPoint]) -> Void
     let demonstrationProgress: Double
@@ -339,26 +374,45 @@ private struct DrawingCanvas: View {
         GeometryReader { proxy in
             Canvas { context, size in
                 drawGrid(context: context, size: size)
-                for (index, template) in templates.enumerated() {
-                    let opacity: Double = index < currentIndex ? 0.05 : index == currentIndex ? guideOpacity : 0.10
+                if currentIndex < templates.count {
+                    let template = templates[currentIndex]
                     let templatePath = path(for: template.points, in: size)
-                    context.stroke(
-                        templatePath,
-                        with: .color(index == currentIndex ? ExpeditionTheme.vermilion.opacity(opacity) : ExpeditionTheme.ink.opacity(opacity)),
-                        style: .init(lineWidth: index == currentIndex ? 10 : 7, lineCap: .round, lineJoin: .round, dash: index == currentIndex ? [7, 6] : [])
-                    )
-                    if index == currentIndex, demonstrationProgress > 0 {
+                    switch practiceMode {
+                    case .fullStroke:
+                        context.stroke(
+                            templatePath,
+                            with: .color(ExpeditionTheme.vermilion.opacity(0.48)),
+                            style: .init(lineWidth: 10, lineCap: .round, lineJoin: .round, dash: [7, 6])
+                        )
+                        if let first = template.points.first {
+                            drawStartMarker(
+                                context: context,
+                                point: render(first, in: size),
+                                label: "\(currentIndex + 1)"
+                            )
+                        }
+                    case .partialStroke:
+                        context.stroke(
+                            templatePath.trimmedPath(from: 0, to: 0.42),
+                            with: .color(ExpeditionTheme.vermilion.opacity(0.58)),
+                            style: .init(lineWidth: 10, lineCap: .round, lineJoin: .round)
+                        )
+                        if let first = template.points.first {
+                            drawStartMarker(context: context, point: render(first, in: size))
+                        }
+                    case .startPoint:
+                        if let first = template.points.first {
+                            drawStartMarker(context: context, point: render(first, in: size))
+                        }
+                    case .recall:
+                        break
+                    }
+
+                    if demonstrationProgress > 0 {
                         context.stroke(
                             templatePath.trimmedPath(from: 0, to: CGFloat(demonstrationProgress)),
                             with: .color(ExpeditionTheme.vermilion.opacity(0.78)),
                             style: .init(lineWidth: 12, lineCap: .round, lineJoin: .round)
-                        )
-                    }
-                    if showsStrokeNumber, index == currentIndex, let first = template.points.first {
-                        let point = render(first, in: size)
-                        context.draw(
-                            Text("\(index + 1)").font(.caption2.bold()).foregroundStyle(ExpeditionTheme.vermilion),
-                            at: CGPoint(x: point.x - 14, y: point.y - 14)
                         )
                     }
                 }
@@ -389,8 +443,9 @@ private struct DrawingCanvas: View {
             )
         }
         .accessibilityElement()
-        .accessibilityLabel("Guided kanji writing canvas")
+        .accessibilityLabel("Kanji writing canvas")
         .accessibilityValue(currentIndex >= templates.count ? "All strokes complete" : "Stroke \(currentIndex + 1) of \(templates.count)")
+        .accessibilityHint("Current assistance: \(practiceMode.accessibilityDescription)")
     }
 
     private func drawGrid(context: GraphicsContext, size: CGSize) {
@@ -401,6 +456,22 @@ private struct DrawingCanvas: View {
         grid.addLine(to: CGPoint(x: size.width - 20, y: size.height / 2))
         grid.addRect(CGRect(x: 18, y: 18, width: size.width - 36, height: size.height - 36))
         context.stroke(grid, with: .color(ExpeditionTheme.ink.opacity(0.07)), style: .init(lineWidth: 1, dash: [5, 6]))
+    }
+
+    private func drawStartMarker(context: GraphicsContext, point: CGPoint, label: String? = nil) {
+        let outer = Path(ellipseIn: CGRect(x: point.x - 10, y: point.y - 10, width: 20, height: 20))
+        context.fill(outer, with: .color(ExpeditionTheme.raisedPaper))
+        context.stroke(outer, with: .color(ExpeditionTheme.vermilion), lineWidth: 2.5)
+
+        if let label {
+            context.draw(
+                Text(label).font(.caption2.bold()).foregroundStyle(ExpeditionTheme.vermilion),
+                at: point
+            )
+        } else {
+            let inner = Path(ellipseIn: CGRect(x: point.x - 3.5, y: point.y - 3.5, width: 7, height: 7))
+            context.fill(inner, with: .color(ExpeditionTheme.vermilion))
+        }
     }
 
     private func path(for points: [NormalizedPoint], in size: CGSize) -> Path {

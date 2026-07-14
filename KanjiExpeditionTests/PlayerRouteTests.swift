@@ -13,4 +13,14 @@ final class PlayerRouteTests: XCTestCase {
         XCTAssertGreaterThan(player.mangaWeight, player.jlptWeight)
         XCTAssertGreaterThan(player.mangaWeight, player.travelWeight)
     }
+
+    func testOnboardingPersistsTheWritingExperience() {
+        let player = PlayerProgress()
+
+        player.completeOnboarding(goal: .travel, writingExperience: .recognizesSome)
+
+        XCTAssertEqual(player.learningGoal, .travel)
+        XCTAssertEqual(player.writingExperience, .recognizesSome)
+        XCTAssertEqual(player.writingExperienceID, WritingExperience.recognizesSome.rawValue)
+    }
 }

@@ -75,13 +75,99 @@ nonisolated enum LearningGoal: String, CaseIterable, Identifiable, Hashable, Sen
     }
 }
 
-nonisolated enum WritingPracticeMode: Equatable, Sendable {
-    case guided
+nonisolated enum WritingExperience: String, CaseIterable, Identifiable, Hashable, Sendable {
+    case newToKanji
+    case recognizesSome
+    case writesFamiliarKanji
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .newToKanji: "I’m new to kanji"
+        case .recognizesSome: "I recognize some"
+        case .writesFamiliarKanji: "I can write familiar kanji"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .newToKanji: "Start with full stroke guides."
+        case .recognizesSome: "Start with part of each stroke."
+        case .writesFamiliarKanji: "Start from stroke start points."
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .newToKanji: "leaf.fill"
+        case .recognizesSome: "character.book.closed.fill"
+        case .writesFamiliarKanji: "pencil.and.scribble"
+        }
+    }
+
+    var initialPracticeMode: WritingPracticeMode {
+        switch self {
+        case .newToKanji: .fullStroke
+        case .recognizesSome: .partialStroke
+        case .writesFamiliarKanji: .startPoint
+        }
+    }
+}
+
+nonisolated enum WritingPracticeMode: Int, Equatable, Sendable {
+    case fullStroke
+    case partialStroke
+    case startPoint
     case recall
 
     static func mode(for writingMastery: Double) -> WritingPracticeMode {
-        writingMastery >= 0.45 ? .recall : .guided
+        switch max(0, min(1, writingMastery)) {
+        case ..<0.25: .fullStroke
+        case ..<0.50: .partialStroke
+        case ..<0.75: .startPoint
+        default: .recall
+        }
     }
+
+    static func mode(
+        for writingMastery: Double?,
+        initialExperience: WritingExperience,
+        recoveryTier: Int = 0
+    ) -> WritingPracticeMode {
+        let baseMode = writingMastery.map { Self.mode(for: $0) } ?? initialExperience.initialPracticeMode
+        return baseMode.eased(by: recoveryTier)
+    }
+
+    func eased(by recoveryTier: Int) -> WritingPracticeMode {
+        guard recoveryTier > 0 else { return self }
+        return WritingPracticeMode(rawValue: max(Self.fullStroke.rawValue, rawValue - 1)) ?? .fullStroke
+    }
+
+    var eyebrow: String {
+        switch self {
+        case .fullStroke: "Guided ink"
+        case .partialStroke: "Partial ink"
+        case .startPoint: "Start-point ink"
+        case .recall: "Recall ink"
+        }
+    }
+
+    var accessibilityDescription: String {
+        switch self {
+        case .fullStroke: "full stroke guide"
+        case .partialStroke: "partial stroke guide"
+        case .startPoint: "stroke start point guide"
+        case .recall: "no visual stroke guide"
+        }
+    }
+}
+
+nonisolated struct WritingPracticeResult: Equatable, Sendable {
+    let score: Double
+    let usedGuide: Bool
+    let usedAssistedCompletion: Bool
+    let failedStrokeAttempts: Int
 }
 
 nonisolated struct KanjiLesson: Identifiable, Hashable, Sendable {

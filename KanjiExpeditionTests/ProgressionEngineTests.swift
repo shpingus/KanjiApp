@@ -44,4 +44,61 @@ final class ProgressionEngineTests: XCTestCase {
 
         XCTAssertGreaterThan(strong.reviewIntervalDays, supported.reviewIntervalDays)
     }
+
+    func testRepeatedWritingMistakesPersistOneRecoveryTier() {
+        let result = WritingPracticeResult(
+            score: 0.58,
+            usedGuide: false,
+            usedAssistedCompletion: false,
+            failedStrokeAttempts: 2
+        )
+
+        XCTAssertEqual(
+            ProgressionEngine.nextWritingRecoveryTier(previousTier: 0, result: result),
+            1
+        )
+    }
+
+    func testStrongIndependentWritingClearsTheRecoveryTier() {
+        let result = WritingPracticeResult(
+            score: 0.91,
+            usedGuide: false,
+            usedAssistedCompletion: false,
+            failedStrokeAttempts: 0
+        )
+
+        XCTAssertEqual(
+            ProgressionEngine.nextWritingRecoveryTier(previousTier: 1, result: result),
+            0
+        )
+    }
+
+    func testGuidedWritingDoesNotInflateMasteryOrTriggerRecoveryOnItsOwn() {
+        let result = WritingPracticeResult(
+            score: 0.96,
+            usedGuide: true,
+            usedAssistedCompletion: false,
+            failedStrokeAttempts: 0
+        )
+
+        XCTAssertEqual(ProgressionEngine.advancedWritingMastery(current: 0.62, result: result), 0.62)
+        XCTAssertEqual(
+            ProgressionEngine.nextWritingRecoveryTier(previousTier: 0, result: result),
+            0
+        )
+    }
+
+    func testStrongIndependentWritingRaisesMastery() {
+        let result = WritingPracticeResult(
+            score: 0.91,
+            usedGuide: false,
+            usedAssistedCompletion: false,
+            failedStrokeAttempts: 0
+        )
+
+        XCTAssertGreaterThan(
+            ProgressionEngine.advancedWritingMastery(current: 0.35, result: result),
+            0.35
+        )
+    }
 }

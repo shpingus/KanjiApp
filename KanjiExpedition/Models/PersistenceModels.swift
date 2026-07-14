@@ -13,6 +13,7 @@ final class PlayerProgress {
     var mangaWeight: Double
     var travelWeight: Double
     var learningGoalID: String?
+    var writingExperienceID: String?
     var lastStudyDate: Date?
 
     init(
@@ -26,6 +27,7 @@ final class PlayerProgress {
         mangaWeight: Double = 0.56,
         travelWeight: Double = 0.84,
         learningGoalID: String? = nil,
+        writingExperienceID: String? = nil,
         lastStudyDate: Date? = nil
     ) {
         self.profileID = profileID
@@ -38,6 +40,7 @@ final class PlayerProgress {
         self.mangaWeight = mangaWeight
         self.travelWeight = travelWeight
         self.learningGoalID = learningGoalID
+        self.writingExperienceID = writingExperienceID
         self.lastStudyDate = lastStudyDate
     }
 
@@ -47,6 +50,14 @@ final class PlayerProgress {
 
     var learningGoal: LearningGoal? {
         learningGoalID.flatMap(LearningGoal.init(rawValue:))
+    }
+
+    var writingExperience: WritingExperience? {
+        writingExperienceID.flatMap(WritingExperience.init(rawValue:))
+    }
+
+    var initialWritingExperience: WritingExperience {
+        writingExperience ?? .newToKanji
     }
 
     func setLearningGoal(_ goal: LearningGoal) {
@@ -66,6 +77,11 @@ final class PlayerProgress {
             travelWeight = 1.0
         }
     }
+
+    func completeOnboarding(goal: LearningGoal, writingExperience: WritingExperience) {
+        setLearningGoal(goal)
+        writingExperienceID = writingExperience.rawValue
+    }
 }
 
 @Model
@@ -77,6 +93,7 @@ final class KanjiMastery {
     var context: Double
     var nextReview: Date
     var totalAttempts: Int
+    var writingRecoveryTier: Int?
 
     init(
         kanjiID: String,
@@ -85,7 +102,8 @@ final class KanjiMastery {
         writing: Double = 0,
         context: Double = 0,
         nextReview: Date = .now,
-        totalAttempts: Int = 0
+        totalAttempts: Int = 0,
+        writingRecoveryTier: Int? = 0
     ) {
         self.kanjiID = kanjiID
         self.recognition = recognition
@@ -94,9 +112,11 @@ final class KanjiMastery {
         self.context = context
         self.nextReview = nextReview
         self.totalAttempts = totalAttempts
+        self.writingRecoveryTier = writingRecoveryTier
     }
 
     var average: Double { (recognition + audio + writing + context) / 4 }
+    var boundedWritingRecoveryTier: Int { min(1, max(0, writingRecoveryTier ?? 0)) }
 }
 
 @Model

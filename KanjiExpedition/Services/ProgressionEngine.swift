@@ -41,6 +41,30 @@ enum ProgressionEngine {
         return min(ceiling, current + gain)
     }
 
+    nonisolated static func advancedWritingMastery(
+        current: Double,
+        result: WritingPracticeResult
+    ) -> Double {
+        guard !result.usedGuide,
+              result.failedStrokeAttempts < 2,
+              result.score >= 0.72 else {
+            return current
+        }
+        return advancedMastery(current: current, performance: result.score)
+    }
+
+    nonisolated static func nextWritingRecoveryTier(
+        previousTier: Int,
+        result: WritingPracticeResult
+    ) -> Int {
+        if result.failedStrokeAttempts >= 2 || result.usedAssistedCompletion {
+            return 1
+        }
+        if result.score >= 0.85 {
+            return 0
+        }
+        return min(1, max(0, previousTier))
+    }
 
     nonisolated static func nextReviewDate(from now: Date, intervalDays: Int) -> Date {
         Calendar(identifier: .gregorian).date(byAdding: .day, value: max(1, intervalDays), to: now) ?? now

@@ -17,18 +17,27 @@ struct LessonFlowView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let player: PlayerProgress
     let lesson: KanjiLesson
-    let priorWritingMastery: Double
+    let priorWritingMastery: Double?
+    let priorWritingRecoveryTier: Int
+    let initialWritingExperience: WritingExperience
 
     @State private var step: Step = .briefing
     @State private var showExitConfirmation = false
     @State private var audioCorrect = false
-    @State private var drawingScore = 0.0
-    @State private var usedGuide = false
+    @State private var writingResult: WritingPracticeResult?
     @State private var reward: LessonReward?
 
-    init(player: PlayerProgress, lesson: KanjiLesson, priorWritingMastery: Double = 0) {
+    init(
+        player: PlayerProgress,
+        lesson: KanjiLesson,
+        priorWritingMastery: Double? = nil,
+        priorWritingRecoveryTier: Int = 0,
+        initialWritingExperience: WritingExperience = .newToKanji
+    ) {
         self.player = player
         self.lesson = lesson
+        self.priorWritingRecoveryTier = min(1, max(0, priorWritingRecoveryTier))
+        self.initialWritingExperience = initialWritingExperience
         #if DEBUG
         let masteryArgument = ProcessInfo.processInfo.arguments
             .first(where: { $0.hasPrefix("--writing-mastery=") })?
@@ -87,9 +96,13 @@ struct LessonFlowView: View {
                 advance(to: .writing)
             }
         case .writing:
-            GuidedDrawingView(lesson: lesson, priorWritingMastery: priorWritingMastery) { score, guideUsed in
-                drawingScore = score
-                usedGuide = guideUsed
+            GuidedDrawingView(
+                lesson: lesson,
+                priorWritingMastery: priorWritingMastery,
+                priorWritingRecoveryTier: priorWritingRecoveryTier,
+                initialWritingExperience: initialWritingExperience
+            ) { result in
+                writingResult = result
                 advance(to: .meaning)
             }
         case .meaning:
@@ -116,12 +129,12 @@ struct LessonFlowView: View {
     }
 
     private func completeLesson(meaningCorrect: Bool) {
-        guard reward == nil else { return }
+        guard reward == nil, let writingResult else { return }
         let earned = ProgressionEngine.reward(
             audioCorrect: audioCorrect,
-            drawingScore: drawingScore,
+            drawingScore: writingResult.score,
             meaningCorrect: meaningCorrect,
-            usedGuide: usedGuide
+            usedGuide: writingResult.usedGuide
         )
         let allMasteries = (try? modelContext.fetch(FetchDescriptor<KanjiMastery>())) ?? []
         let mastery: KanjiMastery
@@ -136,7 +149,14 @@ struct LessonFlowView: View {
         }
 
         mastery.audio = ProgressionEngine.advancedMastery(current: mastery.audio, performance: audioCorrect ? 1 : 0.55)
-        mastery.writing = ProgressionEngine.advancedMastery(current: mastery.writing, performance: drawingScore)
+        mastery.writing = ProgressionEngine.advancedWritingMastery(
+            current: mastery.writing,
+            result: writingResult
+        )
+        mastery.writingRecoveryTier = ProgressionEngine.nextWritingRecoveryTier(
+            previousTier: mastery.boundedWritingRecoveryTier,
+            result: writingResult
+        )
         mastery.recognition = ProgressionEngine.advancedMastery(current: mastery.recognition, performance: meaningCorrect ? 1 : 0.55)
         mastery.context = ProgressionEngine.advancedMastery(current: mastery.context, performance: (audioCorrect && meaningCorrect) ? 1 : 0.65)
         mastery.totalAttempts += 3
@@ -146,7 +166,7 @@ struct LessonFlowView: View {
         )
 
         modelContext.insert(PracticeAttempt(kanjiID: lesson.id, kind: "audio", score: audioCorrect ? 1 : 0.55, usedGuide: false))
-        modelContext.insert(PracticeAttempt(kanjiID: lesson.id, kind: "writing", score: drawingScore, usedGuide: usedGuide))
+        modelContext.insert(PracticeAttempt(kanjiID: lesson.id, kind: "writing", score: writingResult.score, usedGuide: writingResult.usedGuide))
         modelContext.insert(PracticeAttempt(kanjiID: lesson.id, kind: "context", score: meaningCorrect ? 1 : 0.55, usedGuide: false))
 
         player.xp += earned.xp

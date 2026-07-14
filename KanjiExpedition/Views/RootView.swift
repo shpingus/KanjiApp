@@ -67,10 +67,13 @@ private struct MainShellView: View {
             ExpeditionTabBar(selection: $appModel.selectedSection)
         }
         .fullScreenCover(item: $appModel.activeLesson) { lesson in
+            let mastery = masteries.first(where: { $0.kanjiID == lesson.id })
             LessonFlowView(
                 player: player,
                 lesson: lesson,
-                priorWritingMastery: masteries.first(where: { $0.kanjiID == lesson.id })?.writing ?? 0
+                priorWritingMastery: mastery?.writing,
+                priorWritingRecoveryTier: mastery?.boundedWritingRecoveryTier ?? 0,
+                initialWritingExperience: player.initialWritingExperience
             )
                 .interactiveDismissDisabled()
         }
