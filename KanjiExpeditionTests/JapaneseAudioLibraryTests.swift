@@ -18,9 +18,11 @@ final class JapaneseAudioLibraryTests: XCTestCase {
         let manifestURL = try XCTUnwrap(JapaneseAudioLibrary.bundledManifestURL())
         let manifest = try JapaneseAudioLibrary.load(from: manifestURL)
 
+        XCTAssertEqual(manifest.schemaVersion, 2)
         XCTAssertEqual(manifest.locale, "ja-JP")
         XCTAssertFalse(manifest.authoredReadingsSHA256.isEmpty)
-        XCTAssertFalse(manifest.voice.name.isEmpty)
+        XCTAssertEqual(manifest.voice.name, "F1")
+        XCTAssertEqual(manifest.voice.speed, 0.95)
         XCTAssertEqual(manifest.audit.authoredKanjiReadingCount, 49)
         XCTAssertEqual(manifest.audit.entryCount, manifest.entries.count)
 

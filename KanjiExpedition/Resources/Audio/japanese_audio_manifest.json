@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "locale": "ja-JP",
   "sourceCatalogSHA256": "f00704de2088f7ec32f017002c2bedd3944af081183ea6301fc614ca2e38acbc",
   "authoredReadingsSHA256": "68ededfdfa87fc5a87058bb1c5fd0f9584c5b9d3d3c86efaf4a9a633ea1adcc0",
@@ -7,32 +7,40 @@
     "script": "Tools/build_audio_library.py",
     "command": "python3 Tools/build_audio_library.py",
     "readings": "Tools/japanese_audio_readings.json",
-    "synthesizer": "macOS say",
+    "synthesizer": "supertonic",
+    "packageVersion": "1.3.1",
+    "model": "supertonic-3",
+    "modelRevision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ja",
+    "steps": 12,
+    "seed": 20260715,
+    "trimSilenceDecibels": -50,
+    "trimPaddingSeconds": 0.08,
     "converter": "macOS afconvert"
   },
   "voice": {
-    "name": "Kyoko",
-    "speechRate": 175
+    "name": "F1",
+    "speed": 0.95
   },
   "encoding": {
     "container": "m4a",
     "codec": "AAC-LC",
-    "bitRate": 48000,
+    "bitRate": 64000,
     "channels": 1,
-    "sampleRate": 22050
+    "sampleRate": 44100
   },
   "audit": {
     "japaneseCatalogStringCount": 202,
     "authoredKanjiReadingCount": 49,
     "entryCount": 146,
-    "totalAudioBytes": 1258208
+    "totalAudioBytes": 1599533
   },
   "entries": {
     "い": {
-      "file": "ja_701fdaa1a27c968ccf7b.m4a",
+      "file": "ja_2c04ff3114ec62197c7e.m4a",
       "spokenText": "い",
-      "byteCount": 5218,
-      "sha256": "56c7bfc5c231a3879f48df801a211fc71dc467000c4140fb88fdcd982ae7d3bc",
+      "byteCount": 6830,
+      "sha256": "6abf87b5185d4cc9bb004db980574ee9c1e3a7fd5c4a29f7a3864d87bdb7504b",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -42,10 +50,10 @@
       ]
     },
     "いき": {
-      "file": "ja_6f80114b80a82bec46ca.m4a",
+      "file": "ja_b6783692624626b261ec.m4a",
       "spokenText": "いき",
-      "byteCount": 6489,
-      "sha256": "9b9baa6629bc92ee01bd71394318819fabbb26e447eb5f593fa7be1029df5572",
+      "byteCount": 8533,
+      "sha256": "0b4688e9c003d83283946fb3e91020fe085372f1cbdaaa66515fff341a95a14c",
       "sources": [
         {
           "lessonID": "station-eki",
@@ -60,10 +68,10 @@
       ]
     },
     "いく": {
-      "file": "ja_edf4be9bb7d17c4db41b.m4a",
+      "file": "ja_8b4e7b118a1dc60516cd.m4a",
       "spokenText": "いく",
-      "byteCount": 6335,
-      "sha256": "d80942310e23ef787931825466da934502f985eea4666474ccd0c1c5c6506267",
+      "byteCount": 8490,
+      "sha256": "06af9a839c806b9157c2cb7206db331829e85d85eae1955c05089347648d06e0",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -88,10 +96,10 @@
       ]
     },
     "いり": {
-      "file": "ja_4419be054b6e17d36c77.m4a",
+      "file": "ja_954f2d7c83365616c7ef.m4a",
       "spokenText": "いり",
-      "byteCount": 5885,
-      "sha256": "c43b5917e75848c0b1e291a7a5065007360cff89b4dbf58fd30c9373e32fc6a5",
+      "byteCount": 8637,
+      "sha256": "7d5c2fa6588710df753cb7eebcece78e067d198083b23820d0ce73f981504e52",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -101,10 +109,10 @@
       ]
     },
     "いりぐち": {
-      "file": "ja_5e14ba8181dcebb35f01.m4a",
+      "file": "ja_1e606b0edb31f8836b12.m4a",
       "spokenText": "いりぐち",
-      "byteCount": 8420,
-      "sha256": "e0b350e4e5daf21a3211de8ad0bf9a3d53e03d8d574f581a3f7063a34291c7c1",
+      "byteCount": 10947,
+      "sha256": "3169b1f34a10870fc9f83498d55a0f449d7f0a9f36664e04eec4ac39568d3b77",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -149,10 +157,10 @@
       ]
     },
     "い・く": {
-      "file": "ja_40dc648a615d473d1dae.m4a",
+      "file": "ja_1911c5d38ceebcdcda84.m4a",
       "spokenText": "いく",
-      "byteCount": 6335,
-      "sha256": "e1585c1b0ff69434de96fe1dce75511df9f429420418c381700cc80b9c2e7bc2",
+      "byteCount": 8490,
+      "sha256": "ce10b40fe19eaf7ebeafc7a69fdb4e682579abe951917af717ece4970edf1cbf",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -167,10 +175,10 @@
       ]
     },
     "い・く · こう": {
-      "file": "ja_72919b1f66c7bfee3e5a.m4a",
+      "file": "ja_d26642040b41f8dd417a.m4a",
       "spokenText": "いく、こう",
-      "byteCount": 9235,
-      "sha256": "200b775928a38a4b1fa0e596563992e3bacd1e9eaa04d48932cacf6f33f2f39f",
+      "byteCount": 10796,
+      "sha256": "e9fd2c3b99cb56d6b262be116d4b775876d4343183ce0ecfe7506981f2c531b3",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -180,10 +188,10 @@
       ]
     },
     "え": {
-      "file": "ja_3ac70111c06f9ee79a19.m4a",
+      "file": "ja_3d3f33a020ceb61ef0df.m4a",
       "spokenText": "え",
-      "byteCount": 4956,
-      "sha256": "fa184ad7b450e2aaeb81b9d8321b934cc5b68bafe9b3b4695f853b66e7fee609",
+      "byteCount": 6963,
+      "sha256": "2d4c757f4a3a695ea8753547fba5e385fc2e0672e69a68c33c71501ef5d7773a",
       "sources": [
         {
           "lessonID": "station-eki",
@@ -193,10 +201,10 @@
       ]
     },
     "えき": {
-      "file": "ja_934466af887b893d3032.m4a",
+      "file": "ja_4cda88ebfd1fa0962e1f.m4a",
       "spokenText": "えき",
-      "byteCount": 6389,
-      "sha256": "0d94b22f1fe672ba2e6267b2c40fd7745ccb39bf1a49adb1c7eff87a211f3ccd",
+      "byteCount": 8537,
+      "sha256": "a76c727da54d6ca74cf2f9f0c2f71d40ada51e0e643c91c0f999a012f251ab02",
       "sources": [
         {
           "lessonID": "station-eki",
@@ -231,10 +239,10 @@
       ]
     },
     "えん": {
-      "file": "ja_3209814478e5d41f33a7.m4a",
+      "file": "ja_8cb6509c73b9350a1118.m4a",
       "spokenText": "えん",
-      "byteCount": 5594,
-      "sha256": "877f7facb677d0b50439adc974ccc7aac915550a01480ae9e0162f5fc7507ccb",
+      "byteCount": 7740,
+      "sha256": "6e9e749da2187116d532d8692dc94326232bef4100caa8c825292b36231dcfd4",
       "sources": [
         {
           "lessonID": "yen-en",
@@ -254,10 +262,10 @@
       ]
     },
     "かわ": {
-      "file": "ja_3ff4b8b6c558d276e57f.m4a",
+      "file": "ja_a063266809a9e7b47267.m4a",
       "spokenText": "かわ",
-      "byteCount": 7003,
-      "sha256": "b0480c367a8b5a1df0ac4afb82f642c912423b92b453aa96c51d5b77fdba5445",
+      "byteCount": 9146,
+      "sha256": "2390cfae0ba8a6f1d42a7ba97e687ad2a8c92c95a7106043c2abbd2744e17eb2",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -297,10 +305,10 @@
       ]
     },
     "かわ · せん": {
-      "file": "ja_dfaa3a6bf95e6f21a1dc.m4a",
+      "file": "ja_5bfdebb29cd60c80f4cf.m4a",
       "spokenText": "かわ、せん",
-      "byteCount": 10289,
-      "sha256": "20dc90da9169287934cf4ae17b65717052390f287d2b4482f828315b92bd399d",
+      "byteCount": 9994,
+      "sha256": "c5c785841c1596f4f6ee89e2f0e7480e6fd5759bb6a1583f5fa5bb5ff70c3e12",
       "sources": [
         {
           "lessonID": "river-kawa-sen",
@@ -310,10 +318,10 @@
       ]
     },
     "かわぐち": {
-      "file": "ja_b616653ce295762c6ef3.m4a",
+      "file": "ja_ca527cbf9acaf68f9ab0.m4a",
       "spokenText": "かわぐち",
-      "byteCount": 9333,
-      "sha256": "ad37e89cd7c6bfbaf83905fddc792c47039ae4305e0c3de6a6c3457f16c4f1e1",
+      "byteCount": 10165,
+      "sha256": "037b037dd70d3c201e9e868d32145c36d62cd8e58f28712e3f99350a5f20bf0b",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -328,10 +336,10 @@
       ]
     },
     "かわさき": {
-      "file": "ja_8a4e152aae2876a06488.m4a",
+      "file": "ja_560e2edb4f8900454fbf.m4a",
       "spokenText": "かわさき",
-      "byteCount": 9850,
-      "sha256": "2b15417fbe4b3edb8b574f3dc3fc273a931d6a7dc524a5ce60af3476b7cf3228",
+      "byteCount": 11210,
+      "sha256": "08c2c599c25a10d127d471b9e6760b87d5a58d7a72eed2b25130085bb0d43dbd",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -346,10 +354,10 @@
       ]
     },
     "か・わ": {
-      "file": "ja_599c099aee3a5495faf5.m4a",
+      "file": "ja_364f4aae0012c3675ae7.m4a",
       "spokenText": "かわ",
-      "byteCount": 7003,
-      "sha256": "111bd99ab10855099c40a210cb3474bc56681823fe769a07d220ae03c8807234",
+      "byteCount": 9146,
+      "sha256": "efcd7e81b4fa1538e20aad93ae9ae160b464752e88a229cabf6c24f08efddaf9",
       "sources": [
         {
           "lessonID": "river-kawa-sen",
@@ -359,10 +367,10 @@
       ]
     },
     "き": {
-      "file": "ja_b9bcbf23a3a6a5de6f8c.m4a",
+      "file": "ja_0f2fb3520008e823ae5f.m4a",
       "spokenText": "き",
-      "byteCount": 5936,
-      "sha256": "a5baaae6cee3737c35226252814e9d140b69f8840d8b00a9b8653d95b2de6db3",
+      "byteCount": 8520,
+      "sha256": "3d4520ae7d9e6bedcf14e605bcbf99ea1e193c7c08e06ce51d1d2d9688c038fa",
       "sources": [
         {
           "lessonID": "station-eki",
@@ -372,10 +380,10 @@
       ]
     },
     "きょう": {
-      "file": "ja_2c796118babc2b501d2e.m4a",
+      "file": "ja_138eff043f8d82479988.m4a",
       "spokenText": "きょう",
-      "byteCount": 6509,
-      "sha256": "5762aae9ba451b4bbe941980aef2cdf84fe1b85ce7bfc1cb958f95f9c1cf8577",
+      "byteCount": 7984,
+      "sha256": "4cd64a1aacc873da9076f64ddc7d5ad46d2f24b175b3195691da6f5d4a3378ca",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -385,10 +393,10 @@
       ]
     },
     "きょうと": {
-      "file": "ja_ab7c2c67a727992c071a.m4a",
+      "file": "ja_9b636b1869c60cea5891.m4a",
       "spokenText": "きょうと",
-      "byteCount": 7637,
-      "sha256": "62aefd8fbfd73c4cd50fd07be94ec0008ae2894616f688e8046bafb894ff0a05",
+      "byteCount": 10487,
+      "sha256": "995f8583e5814ffe67848b77ce4bc7ede48ce9b8da825c51075d1f6c7128f1b6",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -403,10 +411,10 @@
       ]
     },
     "くち": {
-      "file": "ja_37a365adb6fead978a0b.m4a",
+      "file": "ja_6734c694f85888a70820.m4a",
       "spokenText": "くち",
-      "byteCount": 6841,
-      "sha256": "a033d0b84d7155d8b61f43fdc1320d5fa7f055893e91d3697d136a932a8f36d6",
+      "byteCount": 8813,
+      "sha256": "7b7187d2042d6355bc35f8d957762fe9384b029f1c63d5f976d06cac2a843a8d",
       "sources": [
         {
           "lessonID": "opening-kuchi-kou",
@@ -416,10 +424,10 @@
       ]
     },
     "くち · こう": {
-      "file": "ja_4a1b96fd467f2b2bf92d.m4a",
+      "file": "ja_a8d9f9e18acda97ce3f8.m4a",
       "spokenText": "くち、こう",
-      "byteCount": 9768,
-      "sha256": "6b9e4d32177b6b771d3b23e71b0110cbb945546de6abfbbd552b85d73f2f18f7",
+      "byteCount": 10641,
+      "sha256": "ffcf07f9bbea85c4d18caa488b53490d8769fc4989539cd9d942c625b7019642",
       "sources": [
         {
           "lessonID": "opening-kuchi-kou",
@@ -429,10 +437,10 @@
       ]
     },
     "くるま": {
-      "file": "ja_96d7adeab971c95d9c7a.m4a",
+      "file": "ja_6add84753ddac5a128cb.m4a",
       "spokenText": "くるま",
-      "byteCount": 7060,
-      "sha256": "f7e1444009828ad44c542e21f3b4efcdcf0ec668eadc141d0770bfb6d36e0096",
+      "byteCount": 9824,
+      "sha256": "407a318e61e9d3ff2f5bcf575ebbc0425e0233da7624924de473af1068ca6f30",
       "sources": [
         {
           "lessonID": "vehicle-kuruma-sha",
@@ -462,10 +470,10 @@
       ]
     },
     "くるま · しゃ": {
-      "file": "ja_f76e480a27e81b08f949.m4a",
+      "file": "ja_2b2a0be1da56788b0e6b.m4a",
       "spokenText": "くるま、しゃ",
-      "byteCount": 9960,
-      "sha256": "c704d662ef01431388f177cceb228b5153605d98fb84e97a0b5e879635790f78",
+      "byteCount": 10813,
+      "sha256": "7fd064f15161c816e4e31b3e9990b83de3fa8872cd923f3e55f0cadc9de04317",
       "sources": [
         {
           "lessonID": "vehicle-kuruma-sha",
@@ -475,10 +483,10 @@
       ]
     },
     "く・る・ま": {
-      "file": "ja_a43e4c29773754a341dd.m4a",
+      "file": "ja_d3b521b80e2eb4674670.m4a",
       "spokenText": "くるま",
-      "byteCount": 7060,
-      "sha256": "73f37396ed7ea4e818007fa424f447ec2eee5ddca3834fd5efe1f7ca0b6f2fd8",
+      "byteCount": 9824,
+      "sha256": "bb49749be5f796b607e9696fd6c5996fc0d4082f12d78c6f4ba93a7f53b72702",
       "sources": [
         {
           "lessonID": "vehicle-kuruma-sha",
@@ -488,10 +496,10 @@
       ]
     },
     "ぐち": {
-      "file": "ja_b1fefa5d2b7ecdf3da7e.m4a",
+      "file": "ja_b374bf6097fa8a55d034.m4a",
       "spokenText": "ぐち",
-      "byteCount": 6921,
-      "sha256": "31d47d3877c3b1ada914b5a14605e54548803de276407fca0bf3dc4bc37f8085",
+      "byteCount": 9271,
+      "sha256": "b7560d098ae48824ed094fd5e66234636d746564064c737e155bc7a8b86fe384",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -511,10 +519,10 @@
       ]
     },
     "こう": {
-      "file": "ja_b480113d26b97ad3a2e7.m4a",
+      "file": "ja_db3d533265af2b055931.m4a",
       "spokenText": "こう",
-      "byteCount": 6359,
-      "sha256": "463a207b7b66b1bededffe933d6ba26330de7caac81ea057e9357533ef02d2d0",
+      "byteCount": 9121,
+      "sha256": "37c4a28b262bc101219f85493031c3768d0f9a429325938f2cf11680d862e3b9",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -529,10 +537,10 @@
       ]
     },
     "これは千円です": {
-      "file": "ja_fdb34608f945f8f8c136.m4a",
+      "file": "ja_e48589d50b6d5f5c6e48.m4a",
       "spokenText": "これわせんえんです",
-      "byteCount": 13404,
-      "sha256": "f3109395966b39fddedd535ac65bc1ab754c716f1abd813063350cdefeb7d4f5",
+      "byteCount": 15236,
+      "sha256": "b17a235548b42868a88c6144e04df0d68914cd4a9a13aa5b3162c3dc2b36d1e7",
       "sources": [
         {
           "lessonID": "yen-en",
@@ -542,10 +550,10 @@
       ]
     },
     "これは千円です。": {
-      "file": "ja_26cbda8d4fed163dc68a.m4a",
+      "file": "ja_eece9e0791f887655a1e.m4a",
       "spokenText": "これわせんえんです。",
-      "byteCount": 13404,
-      "sha256": "eb3a52e0669b3b3cac3eee6aed9da45bc97a77810396f02233971235cd116a03",
+      "byteCount": 14529,
+      "sha256": "c13811deeac1f2eaec5abb51f622f91f4439d5dcf0d64fbd328914dcf5177f70",
       "sources": [
         {
           "lessonID": "yen-en",
@@ -555,10 +563,10 @@
       ]
     },
     "さん": {
-      "file": "ja_d3394bcc560d9c5154b0.m4a",
+      "file": "ja_51e67db3a8718cda41b7.m4a",
       "spokenText": "さん",
-      "byteCount": 6567,
-      "sha256": "837249717048a2cb584e4b7cc760a86041efa0ec68ebf13a89cf0afcfeafb787",
+      "byteCount": 9046,
+      "sha256": "655075b297ea761255114cd0a2e1159d6a7c1167bd7c28abd713da24a0bd9530",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -578,10 +586,10 @@
       ]
     },
     "さんじ": {
-      "file": "ja_81700baee49205130fc3.m4a",
+      "file": "ja_eb384b9bc36315564aca.m4a",
       "spokenText": "さんじ",
-      "byteCount": 7856,
-      "sha256": "c0b99421cb960e6335d78c5b213e859118d1ad6f57ab43615dff03d5d8809380",
+      "byteCount": 10681,
+      "sha256": "aacf6b248ef635b913a6942a0488d36dcba0bdb8617e57f45f7be2689d7614ab",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -606,10 +614,10 @@
       ]
     },
     "さん・じ": {
-      "file": "ja_5dbf5a8e7554f989a903.m4a",
+      "file": "ja_2db45f79ef418d356e56.m4a",
       "spokenText": "さんじ",
-      "byteCount": 7856,
-      "sha256": "4cfeb5152173d49f4ddbcb9405255fbceeb29354aeac32c8f19be906e4e2d0ea",
+      "byteCount": 10681,
+      "sha256": "9e21747f22c950022342a3156ad5d39bb48853478d7f64acbde0c4d12ae07d22",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -619,10 +627,10 @@
       ]
     },
     "しゃ": {
-      "file": "ja_6cbbe4d2a88523f6b93b.m4a",
+      "file": "ja_58c9e6a497df9aab0afa.m4a",
       "spokenText": "しゃ",
-      "byteCount": 6028,
-      "sha256": "9d31b3187d57ce6b5d91c13e2b0342c5e19ba1390b3fc9a3ac8074993b73bc6f",
+      "byteCount": 9421,
+      "sha256": "b4ba64adbee78635a5202bfd99901fbd2259b1a1084531a282cfc94954b7131f",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -642,10 +650,10 @@
       ]
     },
     "しゅつ": {
-      "file": "ja_ed6aed78a8f474a9132c.m4a",
+      "file": "ja_61221926998e34df7ecd.m4a",
       "spokenText": "しゅつ",
-      "byteCount": 6998,
-      "sha256": "75053563e0d65e8fe2500cab4d79f95993958157f9ca08ee486a20f86bc759fa",
+      "byteCount": 9230,
+      "sha256": "361e3d922d405857c00d00b320cb831d12f0d1f39ee26ccf331dea0d5a25129a",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -655,10 +663,10 @@
       ]
     },
     "じ": {
-      "file": "ja_f39c2ccd64cad4bdeb74.m4a",
+      "file": "ja_8b1cb29ed0229d2c5887.m4a",
       "spokenText": "じ",
-      "byteCount": 5584,
-      "sha256": "6190dd94e0f6515036ccafbbfc94eeed46a5a47f1d65f01a0da74cb039c17f8e",
+      "byteCount": 7224,
+      "sha256": "251475e053dbaa0200ed031157777dfdecf090bcfa196cf20cb239197302c189",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -678,10 +686,10 @@
       ]
     },
     "じてんしゃ": {
-      "file": "ja_14da9dfe0c01e9dd03dc.m4a",
+      "file": "ja_85fdb3742d69a7333498.m4a",
       "spokenText": "じてんしゃ",
-      "byteCount": 9522,
-      "sha256": "dc4c21e10ea33e8476c542e3ad40d0a3b9a54165d3a5710e673057cb571c2e8e",
+      "byteCount": 10716,
+      "sha256": "29a0301acc13b523c0a3f0dff782a5ef006ffb03e9209e093214dcbbb5ed33ea",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -696,10 +704,10 @@
       ]
     },
     "じん": {
-      "file": "ja_1bf96e419728dc29a75f.m4a",
+      "file": "ja_b0181a703652d48d6569.m4a",
       "spokenText": "じん",
-      "byteCount": 6144,
-      "sha256": "fd90c140918ac0dc4d767447213d8090f38726c4aee75d6b2e4b337b6ee24220",
+      "byteCount": 9128,
+      "sha256": "d4c9519fc6590ffe03b57c40e0ce70557e03ecb0d7f0f7691498e82a470916cb",
       "sources": [
         {
           "lessonID": "person-hito-jin",
@@ -709,10 +717,10 @@
       ]
     },
     "せい": {
-      "file": "ja_b7950bbbdedbeef47788.m4a",
+      "file": "ja_d99ca696f619ab6c270c.m4a",
       "spokenText": "せい",
-      "byteCount": 6742,
-      "sha256": "7dc43a79b4d4175554bb440180b81d62e45bb9b9aa00ec55fbbac26c08d286ed",
+      "byteCount": 9852,
+      "sha256": "3d0f3a5698694a54d9ef83905a8046c2f7e8e67f0aca83b9ee9c4eb51c9d6cbb",
       "sources": [
         {
           "lessonID": "west-nishi-sei",
@@ -722,10 +730,10 @@
       ]
     },
     "せん": {
-      "file": "ja_338d46dbc80ca193464d.m4a",
+      "file": "ja_15c3c829bc4abf26bb63.m4a",
       "spokenText": "せん",
-      "byteCount": 6766,
-      "sha256": "38626d63c42311312840f8b409d79be8d1d858d0187ad996b936cf53d2c5dcc3",
+      "byteCount": 9789,
+      "sha256": "7eb90cd9a60c3fc29cdb4c62f4966d49e6570bb52f6e8d0a1ea8ada7fb60e652",
       "sources": [
         {
           "lessonID": "river-kawa-sen",
@@ -740,10 +748,10 @@
       ]
     },
     "せんえん": {
-      "file": "ja_f8a03d12756e01286428.m4a",
+      "file": "ja_8b0feda4b1ae5e769491.m4a",
       "spokenText": "せんえん",
-      "byteCount": 8193,
-      "sha256": "fffaf85c0bfc9589367406daa951774396d56000da5f7b5336d26f1ecd43f6e6",
+      "byteCount": 11157,
+      "sha256": "ed6a87aae110bcb9e392855f257623fa97da1f26297840da86266b65e14d10fd",
       "sources": [
         {
           "lessonID": "yen-en",
@@ -768,10 +776,10 @@
       ]
     },
     "で": {
-      "file": "ja_a8ac7da7cf11bfc68ccf.m4a",
+      "file": "ja_2e6cfd97904375136efb.m4a",
       "spokenText": "で",
-      "byteCount": 5501,
-      "sha256": "28052fef83f5be1a531cb6ed67735ae177e68e07c30848807531ae482d1f46f8",
+      "byteCount": 8331,
+      "sha256": "1945f4c47a4975b437fed4068f9f022619f40cada930c5fe5fb6d094cd0f6448",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -786,10 +794,10 @@
       ]
     },
     "でぐち": {
-      "file": "ja_3119fc906ba2b53f8b18.m4a",
+      "file": "ja_cdae26865fad38675be5.m4a",
       "spokenText": "でぐち",
-      "byteCount": 7687,
-      "sha256": "853b4e014f797e3992247565763009ac4059d48762d1af881a21b662b926be78",
+      "byteCount": 11045,
+      "sha256": "44d2bd274177ea223375811d269e30a0b45f469ce0519df2b6b26c3bc3bdcbe9",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -854,10 +862,10 @@
       ]
     },
     "でる": {
-      "file": "ja_94a9035a59037c5bbef0.m4a",
+      "file": "ja_e6fa2ff7be7cf0269245.m4a",
       "spokenText": "でる",
-      "byteCount": 6082,
-      "sha256": "58ef04adf32dbb4a8dc28a8bb5c57769333a3570e9237d16cfe3dccc9ae228f2",
+      "byteCount": 9335,
+      "sha256": "63b3df6b97b60a30734c0b7649f3752683eb8cf0584a0a92a6591373e4b2f89a",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -872,10 +880,10 @@
       ]
     },
     "でん": {
-      "file": "ja_cc27eec30b6fc23b06c9.m4a",
+      "file": "ja_fe65a1c24513b72fc32f.m4a",
       "spokenText": "でん",
-      "byteCount": 5962,
-      "sha256": "555cbd1eb4bfa157a64a60986c1516ba58bdd942587c2be8b8d0cef98808fcc5",
+      "byteCount": 9066,
+      "sha256": "2cea6e0e70591439065cc92ab5b88369ae2f65ed38643743dc35afc41b020070",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -895,10 +903,10 @@
       ]
     },
     "でんき": {
-      "file": "ja_35531a6a9dcc2df3a32e.m4a",
+      "file": "ja_0f542b5a99a483cac751.m4a",
       "spokenText": "でんき",
-      "byteCount": 7376,
-      "sha256": "9cb70665b3ec9d7fca8c85c773653296cb309fb6b1ecda723c7417b2077fb139",
+      "byteCount": 11175,
+      "sha256": "7b02458d5fd9a488408810c4755517fd8568652505d57e269e974f28a4f164ee",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -913,10 +921,10 @@
       ]
     },
     "でんしゃ": {
-      "file": "ja_360075fd755ff750f8b8.m4a",
+      "file": "ja_26c0cf02882fce635c2a.m4a",
       "spokenText": "でんしゃ",
-      "byteCount": 7216,
-      "sha256": "e682c6926b3a0e97101dfcd24fb42e27ba2b1fbc1cb68bb30f7bf196ced6212b",
+      "byteCount": 10789,
+      "sha256": "8fd20d707f5485b4a6c282d50beacd4351b2a88baef584e4cb0fc432da521192",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -951,10 +959,10 @@
       ]
     },
     "で・る": {
-      "file": "ja_7868b2f3366612d398c0.m4a",
+      "file": "ja_5c12942d3b1dcd7c59c5.m4a",
       "spokenText": "でる",
-      "byteCount": 6082,
-      "sha256": "8ca849a63c2765beb7095d6d108371ae4e70c47c15dc5cf593787899cd42d599",
+      "byteCount": 9335,
+      "sha256": "06661a1fa78699d87c6c03c1b22dfdb8b7fcc12411ff5755dc957162b45927d0",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -964,10 +972,10 @@
       ]
     },
     "で・る · しゅつ": {
-      "file": "ja_efc3e62bb1f967917acc.m4a",
+      "file": "ja_6a7f22e93bf82e368568.m4a",
       "spokenText": "でる、しゅつ",
-      "byteCount": 10162,
-      "sha256": "300d56019333343b4b4251949a815f901278f95f1ec0aa2ec83f9a1d7f5557c7",
+      "byteCount": 10111,
+      "sha256": "8f38560ce8b907e516788f72e88e45075e232ee827a5f74ad447119458756536",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -977,10 +985,10 @@
       ]
     },
     "と": {
-      "file": "ja_9d6903378538850999a1.m4a",
+      "file": "ja_de539b1d8b7f163647da.m4a",
       "spokenText": "と",
-      "byteCount": 5664,
-      "sha256": "1265fbe253b31ec9953c39c7f818ff2b4ad74ddb634fae97a31cdd3d93c8c195",
+      "byteCount": 8214,
+      "sha256": "53c4dd708a783559fd16a5445117595a8da5b67ab2916faca1c04ccb50f1301a",
       "sources": [
         {
           "lessonID": "person-hito-jin",
@@ -990,10 +998,10 @@
       ]
     },
     "とう": {
-      "file": "ja_11adbb353fd3273a9546.m4a",
+      "file": "ja_d33af4118b5034d26fe9.m4a",
       "spokenText": "とう",
-      "byteCount": 6090,
-      "sha256": "deee8f1b74e41de41aa7a1405bef1e2d324ecdcdc63a71e1f8f1c44336f34e56",
+      "byteCount": 8441,
+      "sha256": "44b68bfd66a504183ed30bb86bb6d24f63bcd72b9129b0fce756f5c469510a5d",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -1013,10 +1021,10 @@
       ]
     },
     "とうきょう": {
-      "file": "ja_90f4a0d9bb377ffb55ed.m4a",
+      "file": "ja_b46dbe6f7f0925cceef0.m4a",
       "spokenText": "とうきょう",
-      "byteCount": 8226,
-      "sha256": "fe36b087e79f2070a06cbf620712d678093bb8d98fe49690a390e8fed0325dfe",
+      "byteCount": 10845,
+      "sha256": "3589566cb950a4fa5d34c8edbf827fe14d1f27ad348bbe699b179e8c0d119322",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -1041,10 +1049,10 @@
       ]
     },
     "とうほく": {
-      "file": "ja_1419cb885d408c1a309f.m4a",
+      "file": "ja_291145b650b0cbc07c32.m4a",
       "spokenText": "とうほく",
-      "byteCount": 8704,
-      "sha256": "61134bbd1ed52c7fd680642b6d029429644d3bd392f1fc465ffce97f10d53f27",
+      "byteCount": 10845,
+      "sha256": "903cdbe335503e1efbf8b82844bf21a0c8684f5e2037b34c726cbefd1cf3037b",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -1059,10 +1067,10 @@
       ]
     },
     "とき": {
-      "file": "ja_4e9b25c0344135172ae0.m4a",
+      "file": "ja_b2ae48b28b2743630f82.m4a",
       "spokenText": "とき",
-      "byteCount": 6899,
-      "sha256": "7675101ce5fefcb0b93d01034280c2799a2d6325aa3a7780ad395e73e4ba5133",
+      "byteCount": 8152,
+      "sha256": "abbb626de2cc7d2011ce71388fd7a306d56c80f81446b6ca1895aff12a340311",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -1072,10 +1080,10 @@
       ]
     },
     "とき · じ": {
-      "file": "ja_b8a5acd2c5aaaf0a0f48.m4a",
+      "file": "ja_205a13cf26a0de5a2fb3.m4a",
       "spokenText": "とき、じ",
-      "byteCount": 8936,
-      "sha256": "fbe07bd9c49adfb002827f956a6865bc97bc89ec59d9b238335cb79ae5340d78",
+      "byteCount": 8628,
+      "sha256": "00af78fb11261bb0a209c69dc26f19fd7df51969fe2aafca820836b3b28e225a",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -1085,10 +1093,10 @@
       ]
     },
     "にし": {
-      "file": "ja_fc8a56db607e1621f9fe.m4a",
+      "file": "ja_93119065a9903972f5fb.m4a",
       "spokenText": "にし",
-      "byteCount": 6574,
-      "sha256": "cfef7019c31753553b6ff64513cba9e8422acc1fa5a3ced2dfd4748633ceff03",
+      "byteCount": 9624,
+      "sha256": "d3c01de91ab868cf95e76961f3d2745106f4d88154f743848b3b5f52a20801eb",
       "sources": [
         {
           "lessonID": "west-nishi-sei",
@@ -1103,10 +1111,10 @@
       ]
     },
     "にし · せい": {
-      "file": "ja_09a9e30afbee627fc752.m4a",
+      "file": "ja_b0c93282def0952ffeac.m4a",
       "spokenText": "にし、せい",
-      "byteCount": 10771,
-      "sha256": "eef040c3ebaa0891c55f57ec75dd6ef736f8040af7fc170fcae02349af808410",
+      "byteCount": 9330,
+      "sha256": "75d656a8497816e17f2f2c2f7f602572c8192b99129346ece3aa67ddc0c46b0e",
       "sources": [
         {
           "lessonID": "west-nishi-sei",
@@ -1116,10 +1124,10 @@
       ]
     },
     "にしぐち": {
-      "file": "ja_a86f8c77d633490ee014.m4a",
+      "file": "ja_89d4f87c24c9de2f17bf.m4a",
       "spokenText": "にしぐち",
-      "byteCount": 8694,
-      "sha256": "4c3a73258bb892268c84d6b34a1dfcad5d3ac9d5370a51a2d0cc8b51f11be97f",
+      "byteCount": 10961,
+      "sha256": "a3326a995e2f40b76292f3f73834362abd99b5ce4720a5d4db977c901fdc4fb0",
       "sources": [
         {
           "lessonID": "opening-kuchi-kou",
@@ -1154,10 +1162,10 @@
       ]
     },
     "にじ": {
-      "file": "ja_64a2790341d64461ce39.m4a",
+      "file": "ja_ddb4c45a4db1711f0130.m4a",
       "spokenText": "にじ",
-      "byteCount": 6233,
-      "sha256": "aaae5de9e0b423f3ec118ad974ced8e530f64c396d6537f0ddd2e3c46f911663",
+      "byteCount": 9520,
+      "sha256": "74362a73c5d7cdefc30a4e7ff4a7c07273f991e2f7af14a52340a6e0572d7f7c",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -1172,10 +1180,10 @@
       ]
     },
     "にち": {
-      "file": "ja_4af411a0ae1d9ca1a1b4.m4a",
+      "file": "ja_c48e829936dd00625d0d.m4a",
       "spokenText": "にち",
-      "byteCount": 6853,
-      "sha256": "1fdda07d208576f01f42bc3a899eb00a22fdb48a0103e2965b446bd192b664dc",
+      "byteCount": 9504,
+      "sha256": "e796a74b9d3491dc531c5104b0cc9c742d65f512d368e8004ed7ca5e00cdc62a",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -1185,10 +1193,10 @@
       ]
     },
     "にち · ひ": {
-      "file": "ja_cf822c37187d7532eb14.m4a",
+      "file": "ja_25aae5a42093ca2dfcf4.m4a",
       "spokenText": "にち、ひ",
-      "byteCount": 9032,
-      "sha256": "ac60d4df69750a11f1f743b941a4b484529c97124c6c78dedce3464b24ad41a2",
+      "byteCount": 10941,
+      "sha256": "ece000f82f2ed2bcef07f8dc36b0a657f8ae9be7c9c03867357ce4ca5173411b",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -1198,10 +1206,10 @@
       ]
     },
     "にちよう": {
-      "file": "ja_8d8dde38ec6b022e1342.m4a",
+      "file": "ja_9a893214aa4799589f35.m4a",
       "spokenText": "にちよう",
-      "byteCount": 8042,
-      "sha256": "7a33c8bf420acfd10f928d1977e68b9fcaf6b9e01dd5f082f8f5dcfd0faedf35",
+      "byteCount": 10759,
+      "sha256": "552b108b3b23a6c66a82e1015c8508f3247e247f5937c7a5d99fe190d2915e34",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -1216,10 +1224,10 @@
       ]
     },
     "にほん": {
-      "file": "ja_08701673b02087c1ee52.m4a",
+      "file": "ja_48dddc382da3c4d22b6f.m4a",
       "spokenText": "にほん",
-      "byteCount": 6575,
-      "sha256": "560c4fc1409f8af4f6a063ca182a12132a6419703e6f919d6e6fc822d44d9c12",
+      "byteCount": 11107,
+      "sha256": "9c7b8c1018b0b8d17e33dc0db37360486ffcc875df029f54d6c8ace594cc4d6a",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -1254,10 +1262,10 @@
       ]
     },
     "にゅう": {
-      "file": "ja_af3379dedc5942ba1406.m4a",
+      "file": "ja_05fc601baeb504145998.m4a",
       "spokenText": "にゅう",
-      "byteCount": 6371,
-      "sha256": "cb934500ef4d2ac605498e76dfabbc60fa8e42ca9bc0049039285a7319d54f66",
+      "byteCount": 9537,
+      "sha256": "7431905bd53d8996af3b634b5689d3b3a25a55cffdafd42220bca3b69a88b2ec",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -1267,10 +1275,10 @@
       ]
     },
     "に・ほん": {
-      "file": "ja_0cc2fabde7136d967f3f.m4a",
+      "file": "ja_be6a3a2e0eb93d0ec808.m4a",
       "spokenText": "にほん",
-      "byteCount": 6575,
-      "sha256": "13427fba762e0a33f73bf273484f5cd32455d837956caacf1a6858009702d816",
+      "byteCount": 11107,
+      "sha256": "6d4e9db6f32213bf3d53b420aaa4d8b1df4652f871960aa32946d6a5d187754c",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -1280,10 +1288,10 @@
       ]
     },
     "はいる": {
-      "file": "ja_778a6d5f3a0c5474b2c9.m4a",
+      "file": "ja_2cc164da393db5adfd59.m4a",
       "spokenText": "はいる",
-      "byteCount": 7192,
-      "sha256": "9449e59716606573c5612a1c5a6a7eace9e134d1cbf7f43ec0a2d7101d4f700b",
+      "byteCount": 10719,
+      "sha256": "58f6ab9229db3382b989f85cbab6c4b7e2e585d8e52d15459c5eb5de6760b106",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -1298,10 +1306,10 @@
       ]
     },
     "はい・る": {
-      "file": "ja_a94f2cbf5fb8c694a9c4.m4a",
+      "file": "ja_0ddd377b728fca22abce.m4a",
       "spokenText": "はいる",
-      "byteCount": 7192,
-      "sha256": "9449e59716606573c5612a1c5a6a7eace9e134d1cbf7f43ec0a2d7101d4f700b",
+      "byteCount": 10719,
+      "sha256": "68cc71593a5883ce5fb83dc0f40e654238da76e5a390d335c69c8c208acb75cf",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -1311,10 +1319,10 @@
       ]
     },
     "はい・る · にゅう": {
-      "file": "ja_79d7fad8d605683dc646.m4a",
+      "file": "ja_ced5181404a9f85fde9b.m4a",
       "spokenText": "はいる、にゅう",
-      "byteCount": 10287,
-      "sha256": "100edf4e1d9e2b312a6095ce8d87245e7ef58bf89ccb85e6a0ca0f9ef2a3a60d",
+      "byteCount": 12133,
+      "sha256": "4633a4fc44f79a96bb59ca3127a9d2c3bb99dc55e829117c2726fe5c91e134ab",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -1324,10 +1332,10 @@
       ]
     },
     "ひ": {
-      "file": "ja_6f8d10e10a48d5ea546c.m4a",
+      "file": "ja_ad0dba1d378d26c92c56.m4a",
       "spokenText": "ひ",
-      "byteCount": 5680,
-      "sha256": "e685d4f81b3d691c996c0636783dea6b9aa8b379fcfe08ac09e8e53ddf855b23",
+      "byteCount": 9446,
+      "sha256": "a6545c26d45d326cb5a92241a0e506f8116fe22caaae8dd69ef60896da1c8740",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -1342,10 +1350,10 @@
       ]
     },
     "ひがし": {
-      "file": "ja_da66d73eeb3ec8dab01a.m4a",
+      "file": "ja_8467a97def9600181858.m4a",
       "spokenText": "ひがし",
-      "byteCount": 7951,
-      "sha256": "bdb7a62818a525af2e095e6f8d9844e9cbc95fbe38489ae4a4683eb050e29778",
+      "byteCount": 11094,
+      "sha256": "124014c673c6f6f796dc41d8808db52fb4332e03b53e9731930792ba29dee680",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -1365,10 +1373,10 @@
       ]
     },
     "ひがし · とう": {
-      "file": "ja_b88695aec30f8c52a362.m4a",
+      "file": "ja_45620f83fab70aa0c2f4.m4a",
       "spokenText": "ひがし、とう",
-      "byteCount": 10832,
-      "sha256": "ed7e8097f8012d47dbeb98a84d29bcd6a98a8f12b60749558f091d406c667297",
+      "byteCount": 11714,
+      "sha256": "3004b522595233b11f817086ce3834befd441ed71f35643aa6aed2bf512a43d6",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -1378,10 +1386,10 @@
       ]
     },
     "ひがしぐち": {
-      "file": "ja_6973bfb795010572d606.m4a",
+      "file": "ja_2eff998d7fd74d6ba286.m4a",
       "spokenText": "ひがしぐち",
-      "byteCount": 9926,
-      "sha256": "4f4c80b28fbec57cc6e272c86726a51ea87b808d05935c46b68ff7ce6a2e8cdd",
+      "byteCount": 12047,
+      "sha256": "79357c8f29d6415b7aaad12750430d394d2b09bd530a418279daadaa135fff87",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -1406,10 +1414,10 @@
       ]
     },
     "ひと": {
-      "file": "ja_80f9570c92b87e6679fe.m4a",
+      "file": "ja_a185c05a6126e7c9da24.m4a",
       "spokenText": "ひと",
-      "byteCount": 6343,
-      "sha256": "6d85dab7a53bb96a0ddc117afd5f2d948c29c5f1c9ce552a5a7f5853c8a03a79",
+      "byteCount": 9108,
+      "sha256": "c2dc387418f4ef405e248ef69cfcb4d321593a4c94d0efcf32c3b9899b79bfa0",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -1459,10 +1467,10 @@
       ]
     },
     "ひと · じん": {
-      "file": "ja_e149d2d63b818024f070.m4a",
+      "file": "ja_f737b4ca7398f0adf763.m4a",
       "spokenText": "ひと、じん",
-      "byteCount": 8780,
-      "sha256": "19786ecd8aac05778003b099d27766b1566053af9e9941f630fe515b246fbb05",
+      "byteCount": 9680,
+      "sha256": "6261d8e060e263c91ab3f34a11d2300ebaf498c6ff9f7de810bf20350d54d0f1",
       "sources": [
         {
           "lessonID": "person-hito-jin",
@@ -1472,10 +1480,10 @@
       ]
     },
     "ひゃくえん": {
-      "file": "ja_3f7533f91bd34765e08e.m4a",
+      "file": "ja_e56fd65b88c627038b42.m4a",
       "spokenText": "ひゃくえん",
-      "byteCount": 8333,
-      "sha256": "23a88ac29e843a45c324ec939fa14a4b5eba076013d699b6b5ab556ab81dcf78",
+      "byteCount": 10708,
+      "sha256": "118a8f64b1340cf454a8d30194a7d87d51dcadd40735e888101c84d9981e2f5a",
       "sources": [
         {
           "lessonID": "yen-en",
@@ -1490,10 +1498,10 @@
       ]
     },
     "ふじ": {
-      "file": "ja_25dab771f149afdd75fc.m4a",
+      "file": "ja_cd991b4bb6e82870b391.m4a",
       "spokenText": "ふじ",
-      "byteCount": 7032,
-      "sha256": "d3029039bebc2fdb47b09578d99821d57e2d8a74e17789ac603899a217451d56",
+      "byteCount": 9490,
+      "sha256": "3c51941a89413ca6826cdea5cc3bf45ab19fbf31c0244bc74ddac1531f5aa7da",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -1503,10 +1511,10 @@
       ]
     },
     "ふじさん": {
-      "file": "ja_a12b2cd297bd1897191f.m4a",
+      "file": "ja_ef1ee10534b478849bc7.m4a",
       "spokenText": "ふじさん",
-      "byteCount": 9021,
-      "sha256": "096d74473ec5d5d946352b175b77364ef393195aeb86d1bd085db4eb6828a412",
+      "byteCount": 10670,
+      "sha256": "2fc701d0b811b61ce3366268885acaa11ff605dd13c6ba5f8e1226ebc86291a8",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -1531,10 +1539,10 @@
       ]
     },
     "ほん": {
-      "file": "ja_0cb3ce310c32c435b105.m4a",
+      "file": "ja_a77f9d0cae14a4eb65c7.m4a",
       "spokenText": "ほん",
-      "byteCount": 6321,
-      "sha256": "3d63c8ec71a45d8b22c867d816d60027509caeb3a4558612981823595c62ae79",
+      "byteCount": 9357,
+      "sha256": "db17c2670113e42367a900c3482aedcf74a9e00bb07785d136967d47d9a4c829",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -1579,10 +1587,10 @@
       ]
     },
     "ほん · もと": {
-      "file": "ja_be65dc3a111bb706d5d0.m4a",
+      "file": "ja_aea89002601bba82dc9a.m4a",
       "spokenText": "ほん、もと",
-      "byteCount": 9991,
-      "sha256": "98474b3ddedd59c98cb0ed9f15c4632d17cfe4669ba9de41c5b8fe39a941566a",
+      "byteCount": 11037,
+      "sha256": "37a110144ea89a49b9a7654e6213806b62643db60b67eb366ec1a02c24f559ca",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -1592,10 +1600,10 @@
       ]
     },
     "まんえん": {
-      "file": "ja_5dfee2f4881aaafe73ec.m4a",
+      "file": "ja_1938b4d99162c5a473e0.m4a",
       "spokenText": "まんえん",
-      "byteCount": 7421,
-      "sha256": "89effddbafe32bb833fe362a782105bc3cab5e223b85054aeddb7ccd9327c293",
+      "byteCount": 10993,
+      "sha256": "9a92ecaeabe10604a6135596c78dffcc330941d2de93052cf9b2ae42090cbd2a",
       "sources": [
         {
           "lessonID": "yen-en",
@@ -1610,10 +1618,10 @@
       ]
     },
     "もと": {
-      "file": "ja_53042c2ff7badd8f71b6.m4a",
+      "file": "ja_079f181a1b847b41a22d.m4a",
       "spokenText": "もと",
-      "byteCount": 6491,
-      "sha256": "52e387bbbab28b973ecddbbbed5b32f42c188f5dc23dbd6bfadeb6973705abfc",
+      "byteCount": 9520,
+      "sha256": "5c3ac8b3525af10279ffc37467b64d1c76f5e90f5b58c722b5e8a070fa71ce59",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -1623,10 +1631,10 @@
       ]
     },
     "やま": {
-      "file": "ja_20d1e27ba3df3806a0a7.m4a",
+      "file": "ja_f88b1d75f3405ddaf6cb.m4a",
       "spokenText": "やま",
-      "byteCount": 6273,
-      "sha256": "3184a8354191ce70bd0c41ed7c9fd0c42e4f748a3069d4cbc2089261a6dba317",
+      "byteCount": 9272,
+      "sha256": "b0b147fd1961155b75fda34ceef7a287527f16ed92debf6f02e5567892eeb980",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -1656,10 +1664,10 @@
       ]
     },
     "やま · さん": {
-      "file": "ja_0c5688aae48211d8bf42.m4a",
+      "file": "ja_55cd5addbd5dccff3c18.m4a",
       "spokenText": "やま、さん",
-      "byteCount": 9827,
-      "sha256": "c822c5e6e751f58f600ab11ee71d518cce6ba81d89e3eac11da8876632dd4a12",
+      "byteCount": 11140,
+      "sha256": "2436df91b935b9e4153cbfac3766a3e2fa8da6b814daf38e50f098ce2da3c753",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -1669,10 +1677,10 @@
       ]
     },
     "ゆき": {
-      "file": "ja_b4c020aa1c26077a9951.m4a",
+      "file": "ja_3eabe7ec5b922c255532.m4a",
       "spokenText": "ゆき",
-      "byteCount": 7261,
-      "sha256": "e8b1d89cd59e9173aaa4ef4dd869196738102f2a576b141dfd2a69b458b3fc5c",
+      "byteCount": 8999,
+      "sha256": "ede0ae47521d4afffe0a51036afd7dad3c0022b4d779311ec09893fa4517c524",
       "sources": [
         {
           "lessonID": "station-eki",
@@ -1687,10 +1695,10 @@
       ]
     },
     "よじ": {
-      "file": "ja_121fb2daea2cec2c3b98.m4a",
+      "file": "ja_87322ebdfddecdb84dc5.m4a",
       "spokenText": "よじ",
-      "byteCount": 7037,
-      "sha256": "15be05c67c243b465de9e5c598319a9c2f100ec0eb42e8415d6c0ba79c1759c9",
+      "byteCount": 8546,
+      "sha256": "97ea9bf29acf59168eebdd253fdfae9d54c3516daffcadc89299125ed8058d9a",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -1705,10 +1713,10 @@
       ]
     },
     "バス": {
-      "file": "ja_19a7d54b0f9800ccfa5a.m4a",
+      "file": "ja_f0eda449d06b85a73bfc.m4a",
       "spokenText": "バス",
-      "byteCount": 6877,
-      "sha256": "b1b1996f2f603381fd17d285bd8abc62525fc03c220dc421a241ed4fa7545064",
+      "byteCount": 9578,
+      "sha256": "286fbe239d1d5272f2bc8852c9efad772bd665d5d32f06b24a4a116c16681841",
       "sources": [
         {
           "lessonID": "vehicle-kuruma-sha",
@@ -1723,10 +1731,10 @@
       ]
     },
     "三時": {
-      "file": "ja_e142dc45552406b68779.m4a",
+      "file": "ja_1c6c439324425485e36c.m4a",
       "spokenText": "さんじ",
-      "byteCount": 7856,
-      "sha256": "0118a94da08282c67c2f4363ebfee515f55a9116b9f7a9fcc2c1996a33c486aa",
+      "byteCount": 10681,
+      "sha256": "6b5d70dc26da4d16e273798af61625d5474d64bf5c6581b9ffb69fb283ce99bb",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -1746,10 +1754,10 @@
       ]
     },
     "人": {
-      "file": "ja_03b0c017bbac43364c43.m4a",
+      "file": "ja_2e799f693145810a8cdc.m4a",
       "spokenText": "ひと",
-      "byteCount": 6343,
-      "sha256": "0917b1df9758588d46e5a1cee4c3944bbc23ea039c7a3361fc564de8e0b520e9",
+      "byteCount": 9108,
+      "sha256": "8a9f25d491d18f3a9978fc481b942c72d459b664ff0b52f01a7fa0fecb0deaed",
       "sources": [
         {
           "lessonID": "person-hito-jin",
@@ -1789,10 +1797,10 @@
       ]
     },
     "人が多い": {
-      "file": "ja_80130a7f89b0b3c13711.m4a",
+      "file": "ja_42ea953a249fbbabc6bf.m4a",
       "spokenText": "ひとがおおい",
-      "byteCount": 9661,
-      "sha256": "3d25feefa3dadc5e0a427c71943291f4013671d5f2b4dad1686f9604b6337ae7",
+      "byteCount": 12723,
+      "sha256": "3342950a36b17ea5464e6bda5c73d2634e8e84cdc851268369aa2d43dabdd636",
       "sources": [
         {
           "lessonID": "person-hito-jin",
@@ -1802,10 +1810,10 @@
       ]
     },
     "人が多い。": {
-      "file": "ja_e26c8b956a7b2a105caa.m4a",
+      "file": "ja_7adbf26bcc6b93899ba3.m4a",
       "spokenText": "ひとがおおい。",
-      "byteCount": 9661,
-      "sha256": "eb0788dd0acefd39b64c3d19f8633699c6357f9d5f91343c8f0c1c037507d6f9",
+      "byteCount": 11621,
+      "sha256": "5fe317d4046e9477ca4e207b666693284658a275a4f711f84c5ebdbc1d2392fe",
       "sources": [
         {
           "lessonID": "person-hito-jin",
@@ -1815,10 +1823,10 @@
       ]
     },
     "入": {
-      "file": "ja_80e5824fec36046f7526.m4a",
+      "file": "ja_b241981336775fddd657.m4a",
       "spokenText": "はいる",
-      "byteCount": 7192,
-      "sha256": "d8ee9630cce62bcfd86b431fe5c34baf14a8431114e371e6f28048050297a242",
+      "byteCount": 10719,
+      "sha256": "e82acc68d42c4ac7106cf513dddc9601ce797c46e957ec613928442bba27e8a3",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -1853,10 +1861,10 @@
       ]
     },
     "入口": {
-      "file": "ja_b721bb564a965060cbae.m4a",
+      "file": "ja_fa03243ced51c9d1393f.m4a",
       "spokenText": "いりぐち",
-      "byteCount": 8420,
-      "sha256": "63ec8c1aa812fa97bffed0da2b828e9fdb1cc306f6822529588b91ffb6ed7bdd",
+      "byteCount": 10947,
+      "sha256": "dd8ec91ae4fb7964d7f61fa02642eefe7e65920a99dd4388d668bcbeffa226ca",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -1886,10 +1894,10 @@
       ]
     },
     "入口はどこですか": {
-      "file": "ja_9c0fe8e79f1cdbc30aff.m4a",
+      "file": "ja_5e4bf7ab7e10d1dc948c.m4a",
       "spokenText": "いりぐちわどこですか",
-      "byteCount": 14299,
-      "sha256": "ff6c319aead61b03c5d3a08d21c008ab359073116b9618a897664fcebbe1d6d4",
+      "byteCount": 16525,
+      "sha256": "4bbd30bd78f84fbe1bb2696772d2fc09bd9524fff23e6f0aff6ddb31b844c930",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -1899,10 +1907,10 @@
       ]
     },
     "入口はどこですか。": {
-      "file": "ja_7a456f54b0f43265b110.m4a",
+      "file": "ja_aa902bc737f4e534e30e.m4a",
       "spokenText": "いりぐちわどこですか。",
-      "byteCount": 14299,
-      "sha256": "ff6c319aead61b03c5d3a08d21c008ab359073116b9618a897664fcebbe1d6d4",
+      "byteCount": 16678,
+      "sha256": "e21fd19b7bff71cafc34e340f4863c5c772ab387519f56959904cfeedd0f1e44",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -1912,10 +1920,10 @@
       ]
     },
     "円": {
-      "file": "ja_bd365c428ad358c14c2a.m4a",
+      "file": "ja_dda4c7bfaa7881af3eb6.m4a",
       "spokenText": "えん",
-      "byteCount": 5594,
-      "sha256": "6bb93487e9a3fa827582e825639f673fdaf3f525c85d8c35bde6a83b109fa808",
+      "byteCount": 7740,
+      "sha256": "af6e290fad8ad03abae5daa28e2fd89f5a4872e36167ec06ffcddc19db377b0e",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -1955,10 +1963,10 @@
       ]
     },
     "出": {
-      "file": "ja_99e6d7ad8ee8525033af.m4a",
+      "file": "ja_43f6b99531c44d4819d3.m4a",
       "spokenText": "でる",
-      "byteCount": 6082,
-      "sha256": "21d8b4824b929277931ba39fc89a9d7934e5bccd2d293ab3d250d9cc1d867072",
+      "byteCount": 9335,
+      "sha256": "4dca653eddcf87534ed5d81b492b94c2208def37aca96bb33ca9a7b228be5b54",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -1993,10 +2001,10 @@
       ]
     },
     "出口": {
-      "file": "ja_7459941a7da4d8856d72.m4a",
+      "file": "ja_ca22c33ab32dec9efe0b.m4a",
       "spokenText": "でぐち",
-      "byteCount": 7687,
-      "sha256": "1cb2b50f5b896224be5baf5829bdc26cf89f1430576b261c320e72c16f059e72",
+      "byteCount": 11045,
+      "sha256": "677bb22100e857fbcf6257e6dae770aaffa4b4bf7dfb2c8e5fe67ab9bf1e2bd7",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -2036,10 +2044,10 @@
       ]
     },
     "出口はあちらです": {
-      "file": "ja_b4f5254a9f84bbc17cf9.m4a",
+      "file": "ja_3416c7cbc4e6257b3016.m4a",
       "spokenText": "でぐちわあちらです",
-      "byteCount": 13299,
-      "sha256": "c3ad275ae38a2721dacbc227d19dda247ae31c997a0c76fc997180aac63b7a02",
+      "byteCount": 16154,
+      "sha256": "14a7efe8ef7a8bb892436aa131273df092f44347e108103803b7bac576fbf70b",
       "sources": [
         {
           "lessonID": "opening-kuchi-kou",
@@ -2049,10 +2057,10 @@
       ]
     },
     "出口はあちらです。": {
-      "file": "ja_1c344923ec7e010c43a2.m4a",
+      "file": "ja_c21a131925407cda55a0.m4a",
       "spokenText": "でぐちわあちらです。",
-      "byteCount": 13299,
-      "sha256": "c3ad275ae38a2721dacbc227d19dda247ae31c997a0c76fc997180aac63b7a02",
+      "byteCount": 16141,
+      "sha256": "86877b9c3d70d80edc5fdb9a2e1a57a44368178971958f4388fc88121e487d96",
       "sources": [
         {
           "lessonID": "opening-kuchi-kou",
@@ -2062,10 +2070,10 @@
       ]
     },
     "出口は右です": {
-      "file": "ja_835fba9ef04780fe754d.m4a",
+      "file": "ja_43d3ee1e3adc23d03b50.m4a",
       "spokenText": "でぐちわみぎです",
-      "byteCount": 12470,
-      "sha256": "900d97394d8e7662b6c8a99f8d6c2f5616bae29592bfec9d3bfb2297b8249efa",
+      "byteCount": 13774,
+      "sha256": "0e26cc25d748edc678472c17cf402ba30ac289bf21524590b96f4cc15c626031",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -2075,10 +2083,10 @@
       ]
     },
     "出口は右です。": {
-      "file": "ja_215fd097f9d94d6c9613.m4a",
+      "file": "ja_a3b6c3b7aa49712fd7f1.m4a",
       "spokenText": "でぐちわみぎです。",
-      "byteCount": 12470,
-      "sha256": "b046762e54b7fd8dfde376bf8db676603ac99351b5d21950ce4f29d5969f6789",
+      "byteCount": 14004,
+      "sha256": "f030bc4f7727dc93b629b0584d76e8d0c7a6cb07042b656bc53588b1fcd4c33c",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -2088,10 +2096,10 @@
       ]
     },
     "千円": {
-      "file": "ja_7101383920c270ac691b.m4a",
+      "file": "ja_42d3486709ad50b4ac7e.m4a",
       "spokenText": "せんえん",
-      "byteCount": 8193,
-      "sha256": "93925c34bdc08a1898eca57e7c825621bbb692e6e918e63ffda3fa8f06a1cdc7",
+      "byteCount": 11157,
+      "sha256": "d82a0e39206fc667cd28edbb2eae3e7e178c94adfe6d010e89b41fe34e771fd9",
       "sources": [
         {
           "lessonID": "yen-en",
@@ -2106,10 +2114,10 @@
       ]
     },
     "口": {
-      "file": "ja_89c18b30a8fe599c8700.m4a",
+      "file": "ja_d34b0518b8178da4c1dc.m4a",
       "spokenText": "くち",
-      "byteCount": 6841,
-      "sha256": "97acae3f119d7d88f58ccec56da69cd41dba073f70bb7801f746cf73feab68cd",
+      "byteCount": 8813,
+      "sha256": "14592e4049a62d49bf3af9ca118c969ad2da893b756b3453be8a83f01e31e599",
       "sources": [
         {
           "lessonID": "enter-hairu-nyuu",
@@ -2144,10 +2152,10 @@
       ]
     },
     "右": {
-      "file": "ja_efcd7fae080854ea648f.m4a",
+      "file": "ja_117250a301f9f4072e33.m4a",
       "spokenText": "みぎ",
-      "byteCount": 6271,
-      "sha256": "3b4286cd7fa1083ea2654eaba2d57e4de5e97e53a816359671debbba29570ed8",
+      "byteCount": 9218,
+      "sha256": "1fb7a41078220633457a3c88fbbea6f95b7c51bccc20cc3791c2e634ec845fbd",
       "sources": [
         {
           "lessonID": "exit-deru-shutsu",
@@ -2157,10 +2165,10 @@
       ]
     },
     "多い": {
-      "file": "ja_b39fa020675fd0cb0cf8.m4a",
+      "file": "ja_26a627dc7b1f4d02ee46.m4a",
       "spokenText": "おおい",
-      "byteCount": 6786,
-      "sha256": "74c8528b2d88b87ea03aa2d8cc7dbbfc2b94afe3c880e0ac5319e520865dd4f7",
+      "byteCount": 10704,
+      "sha256": "01cddbfca1e16c6a4d59bfae6751230e34f4b3e335920ca44ff6026bfb4b2dec",
       "sources": [
         {
           "lessonID": "person-hito-jin",
@@ -2170,10 +2178,10 @@
       ]
     },
     "富士山": {
-      "file": "ja_d3a7889dab73a2849070.m4a",
+      "file": "ja_cde29c9a83d0f676dfc4.m4a",
       "spokenText": "ふじさん",
-      "byteCount": 9021,
-      "sha256": "9ef9c1067bb9ba410a007c471be03ad056548ba24f361364f22d71dbd862d089",
+      "byteCount": 10670,
+      "sha256": "90d84dfcb74cf38ec3a99fa298fcffd4c3f5986d93f064cf68c55dc3513474d5",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -2193,10 +2201,10 @@
       ]
     },
     "山": {
-      "file": "ja_b3d928203af7b35ee85c.m4a",
+      "file": "ja_4653e635e62ea73b3e68.m4a",
       "spokenText": "やま",
-      "byteCount": 6273,
-      "sha256": "5de318824372022be0f9b05058eaac537e29931e88d39890b65a58f27a2476ea",
+      "byteCount": 9272,
+      "sha256": "6215006593609c4a9f5d21cdf8bc1305cb04583afefa34e1e79c0d15b252482d",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -2226,10 +2234,10 @@
       ]
     },
     "山が見えます": {
-      "file": "ja_78b1961b342b8d51a642.m4a",
+      "file": "ja_243155df8004d3ad6ece.m4a",
       "spokenText": "やまがみえます",
-      "byteCount": 11374,
-      "sha256": "dc9e59f3b978c808fa6bd093e791a40875d335a15787c07d847eaa26b10629f5",
+      "byteCount": 13140,
+      "sha256": "cc9a2ebdb57a5ba5530a115dfcb372ff112e370c7e38accbae71f4cba2756a61",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -2239,10 +2247,10 @@
       ]
     },
     "山が見えます。": {
-      "file": "ja_979547fe4cc507f38637.m4a",
+      "file": "ja_ea26fd136b84c6a9b684.m4a",
       "spokenText": "やまがみえます。",
-      "byteCount": 11374,
-      "sha256": "94cf753a70a25d5a41b9403012da8df827576195369500b59a7570c6ad061e54",
+      "byteCount": 13127,
+      "sha256": "e98951f26709c4228fc8eba9efbfc9dc2ec74e331de66f708af34c52dd089579",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -2252,10 +2260,10 @@
       ]
     },
     "川": {
-      "file": "ja_4201d0832c2d9110864a.m4a",
+      "file": "ja_9320ac8e280c7f4ba311.m4a",
       "spokenText": "かわ",
-      "byteCount": 7003,
-      "sha256": "98bc2a65611f5ea641d6c0abe91356ae649d3118e601e400277f4b1975c7d83c",
+      "byteCount": 9146,
+      "sha256": "3adc15370b377fee2e7d3f748dc9fdb481db52123541bf8179c9c199eaf02e4e",
       "sources": [
         {
           "lessonID": "river-kawa-sen",
@@ -2295,10 +2303,10 @@
       ]
     },
     "川の近くです": {
-      "file": "ja_6c22ed38829dbf3dd676.m4a",
+      "file": "ja_87305886414fd18ff6ac.m4a",
       "spokenText": "かわのちかくです",
-      "byteCount": 13210,
-      "sha256": "875afc7fd2451071de4c5508d2649d1f2c29e3cbc86fb95968c7be1179284ef0",
+      "byteCount": 13909,
+      "sha256": "55d9cd0f7e4a67532500f992ca7627fbc6fee61d0f71aa1aadd84030371a5510",
       "sources": [
         {
           "lessonID": "river-kawa-sen",
@@ -2308,10 +2316,10 @@
       ]
     },
     "川の近くです。": {
-      "file": "ja_f4482a33b016c7dae14e.m4a",
+      "file": "ja_2d7d34ba1ff56a540aad.m4a",
       "spokenText": "かわのちかくです。",
-      "byteCount": 13210,
-      "sha256": "e07b8e7acff7bed71b011a584ad7c8c9a4774fc9165de2b7503beaa92b09f619",
+      "byteCount": 14000,
+      "sha256": "028a4f2008e3df64b72a2dcf4d3c40216b1cee6a59f6e86064ec5c99d845d768",
       "sources": [
         {
           "lessonID": "river-kawa-sen",
@@ -2321,10 +2329,10 @@
       ]
     },
     "日": {
-      "file": "ja_a8f607e44a9a9497b53d.m4a",
+      "file": "ja_fbbde0a0e557f1e371b7.m4a",
       "spokenText": "ひ",
-      "byteCount": 5680,
-      "sha256": "eddbf548371e2f953b051ed4c26ac507ce788fcb6ffe2ba02a0699d030d55548",
+      "byteCount": 9446,
+      "sha256": "5d1589d1c5678b108d7b77bca14474595f64299a24a1955863bcc415e6527b20",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -2354,10 +2362,10 @@
       ]
     },
     "日本": {
-      "file": "ja_d30cd27bbd08b2019136.m4a",
+      "file": "ja_db287b878320b217264d.m4a",
       "spokenText": "にほん",
-      "byteCount": 6575,
-      "sha256": "b2538c621f484e0bb79ba9e608493df165ae47006a438937afd8f9b09267dcbc",
+      "byteCount": 11107,
+      "sha256": "3cbc60cd8d93544adb36eeaff76fd4de63cd347734f3ca5d375676523e482b44",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -2387,10 +2395,10 @@
       ]
     },
     "日本へ行く": {
-      "file": "ja_e8db52192399d60094c0.m4a",
+      "file": "ja_4e0b48aca356da3295df.m4a",
       "spokenText": "にほんえいく",
-      "byteCount": 9817,
-      "sha256": "65f50977f5e2e9b71f16652d4c4f5625993fdf84d0c1e5b8a161a422d69e7606",
+      "byteCount": 12955,
+      "sha256": "1972261ebbdb56db0ce9a69430b9a53fb5d80da6e1025ccc1193836fc21783ba",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -2400,10 +2408,10 @@
       ]
     },
     "日本へ行く。": {
-      "file": "ja_a6950d5727c75f467c75.m4a",
+      "file": "ja_1f7087be67330562711d.m4a",
       "spokenText": "にほんえいく。",
-      "byteCount": 9817,
-      "sha256": "68d016487f7f6b6f472064d565544a57b659a8d0b32ad05e088848eb52516f76",
+      "byteCount": 12895,
+      "sha256": "2ffb7119452567d07797bcf9b38226b9947f7160dfeea87ee8073f95e6dfe9a3",
       "sources": [
         {
           "lessonID": "day-nichi-hi",
@@ -2413,10 +2421,10 @@
       ]
     },
     "時": {
-      "file": "ja_b876248d1ad188f36978.m4a",
+      "file": "ja_b48b6f8df25e983e3139.m4a",
       "spokenText": "とき",
-      "byteCount": 6899,
-      "sha256": "062ac8241b8475630171096da2fb36350909c609a03c6adc8b2f629fa74dc549",
+      "byteCount": 8152,
+      "sha256": "29d834f53a51c1fad0006eb440d4e74195bacf309a1d3e656151d1b8a9b2bf20",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -2456,10 +2464,10 @@
       ]
     },
     "本": {
-      "file": "ja_7a11c8032adeb89611c3.m4a",
+      "file": "ja_8428f225ee563bcf48c5.m4a",
       "spokenText": "ほん",
-      "byteCount": 6321,
-      "sha256": "e8091932ce97a9102950479e8995f559291385ae12d5729df5148a5efe8e83db",
+      "byteCount": 9357,
+      "sha256": "6215fe9e686bdc5ddda4c6c24e7c9b67f36e99d6f165748ee8c43789f3d03b80",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -2509,10 +2517,10 @@
       ]
     },
     "本を読む": {
-      "file": "ja_d6d7136979e7f9025efa.m4a",
+      "file": "ja_2571d0970189f59a0fc9.m4a",
       "spokenText": "ほんおよむ",
-      "byteCount": 9258,
-      "sha256": "a100be72dfe83401308b14364bcec52240165a14a445526c2ee66513047ab8de",
+      "byteCount": 12079,
+      "sha256": "907dfabe56c4c3f0cd00eb193520225093ad0cfe77b16cc14e562b164e901fe9",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -2522,10 +2530,10 @@
       ]
     },
     "本を読む。": {
-      "file": "ja_38a720fb8ed8ea8d431f.m4a",
+      "file": "ja_cd4e0c375dcabf332f8e.m4a",
       "spokenText": "ほんおよむ。",
-      "byteCount": 9258,
-      "sha256": "a279e8e95aad7b09e09343270798d65cb1fccd33aaa305d7aa93198ab6972e13",
+      "byteCount": 11885,
+      "sha256": "dde9817bfd1f8875c7f1d8b6cd63a3f90638984761f285ee726b9b58bbde28d1",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -2535,10 +2543,10 @@
       ]
     },
     "東": {
-      "file": "ja_73f044c1179c5568c3f3.m4a",
+      "file": "ja_d84aab15befe7b1ba2eb.m4a",
       "spokenText": "ひがし",
-      "byteCount": 7951,
-      "sha256": "875033fb963a1fb0823ab16e4ecc8ea5b5e5d5221163eee455f12d16f169f03c",
+      "byteCount": 11094,
+      "sha256": "2c09f4e283cdfd0d55da33b166eba2f736a7a1f424c05b2be4d056a9b0ee5bf4",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -2573,10 +2581,10 @@
       ]
     },
     "東京": {
-      "file": "ja_d209d624d4dd5a2c5001.m4a",
+      "file": "ja_fc702004d0877baac60b.m4a",
       "spokenText": "とうきょう",
-      "byteCount": 8226,
-      "sha256": "a7ae24296b7f4d836667929079f50563f36788b80444f96cda9029fbe43f9591",
+      "byteCount": 10845,
+      "sha256": "5c804b587b63fb03ce1dccb944db0ac6d159686b2a48fe16d6b99f5ab918ff12",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -2606,10 +2614,10 @@
       ]
     },
     "東京へ行きます": {
-      "file": "ja_7d791dcc80cff9feff6d.m4a",
+      "file": "ja_b6fa64b678b45dbd7deb.m4a",
       "spokenText": "とうきょうえいきます",
-      "byteCount": 13270,
-      "sha256": "f47da9bbdefdee769da760aacb2de1d18235d6e793d7f334e2f834b98ef39d7d",
+      "byteCount": 13918,
+      "sha256": "42015de175acc5a3cbc43f01fb078cb4cabd25a295a5b0e2f2bd8f0562a59734",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -2619,10 +2627,10 @@
       ]
     },
     "東京へ行きます。": {
-      "file": "ja_60800057612f0050268a.m4a",
+      "file": "ja_63700a56c5f297cb1af0.m4a",
       "spokenText": "とうきょうえいきます。",
-      "byteCount": 13270,
-      "sha256": "3b47ff3532cfb7cd548c086fdbd37a045fd914078e59181382e85a2731e74632",
+      "byteCount": 14041,
+      "sha256": "69bf9a84589f2ea307c903fc52ca2eb30850defd619a6d102a2c333fb7e8429a",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -2632,10 +2640,10 @@
       ]
     },
     "東京駅は大きいです": {
-      "file": "ja_e2e6a7f4bd0881a658e6.m4a",
+      "file": "ja_b71c20ac50e95301335b.m4a",
       "spokenText": "とうきょうえきわおおきいです",
-      "byteCount": 16487,
-      "sha256": "63e4b015dc2b04ecf1b59128e2346ce1d6a03138e1384434727bc18365cddbf4",
+      "byteCount": 18117,
+      "sha256": "c8fc291b8a9d5658da7ab6d4945b59973ab23097a8bcc37f9c840ce0f90a5825",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -2645,10 +2653,10 @@
       ]
     },
     "東京駅は大きいです。": {
-      "file": "ja_3b81e5cb20b7c59c4fcd.m4a",
+      "file": "ja_e21fb868c5d52cea30b2.m4a",
       "spokenText": "とうきょうえきわおおきいです。",
-      "byteCount": 16487,
-      "sha256": "051a1af28da7f1f9258cc86c1f47364ac421f13ba6641d94e1677e82d04ea49e",
+      "byteCount": 18032,
+      "sha256": "856aeff8f943188206dff27426b0a4ca39ec9c327ec26fa4eecd4c23fec35c2d",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -2658,10 +2666,10 @@
       ]
     },
     "東口": {
-      "file": "ja_a12b1cab55735010f671.m4a",
+      "file": "ja_4955666b1d696e480196.m4a",
       "spokenText": "ひがしぐち",
-      "byteCount": 9926,
-      "sha256": "17ddd6983f6a0fa4599cb90a3d6eb45affb37566c412127af0ed453c5cc454e3",
+      "byteCount": 12047,
+      "sha256": "f39a709f3ac208b6c638590c6ce0fb6719fe8e55105b32613b4e9e7fe8831c86",
       "sources": [
         {
           "lessonID": "west-nishi-sei",
@@ -2671,10 +2679,10 @@
       ]
     },
     "次の電車が来ます": {
-      "file": "ja_0bffd45f727df20345cf.m4a",
+      "file": "ja_4270c97edab4201fd954.m4a",
       "spokenText": "つぎのでんしゃがきます",
-      "byteCount": 14531,
-      "sha256": "f8e14df4c1e33bb62ac9e93d6c9e7b2bff506fbbc5885945b25b4b9188a8f5b4",
+      "byteCount": 17520,
+      "sha256": "32c6fc8e43be01bcfc72bee156e197dd045ba50751376d082cfbc66333be1c13",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -2684,10 +2692,10 @@
       ]
     },
     "次の電車が来ます。": {
-      "file": "ja_88914063ad7ca890586c.m4a",
+      "file": "ja_65d6786a67fbeda41929.m4a",
       "spokenText": "つぎのでんしゃがきます。",
-      "byteCount": 14531,
-      "sha256": "8c22c0d1b5630ce2c05340fe14ed1646b90a77a2a2a6006e1e3e9233b90e0e6d",
+      "byteCount": 16756,
+      "sha256": "d3fa809839c247430a3cf2130bdc45af4429e6f3d6e6ea553e547e28faabdb0b",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -2697,10 +2705,10 @@
       ]
     },
     "行": {
-      "file": "ja_6c20882cb824767dbfbc.m4a",
+      "file": "ja_2229f260bfdb6db0df64.m4a",
       "spokenText": "いく",
-      "byteCount": 6335,
-      "sha256": "bb3b2a8fbee64b1e7058a51511bb72a8e34796c0445dee2fce64b818ce73ab0c",
+      "byteCount": 8490,
+      "sha256": "3f7509a67e67e2f05fb5cf274f02b00630e3af020db1144ec1d95e3ae95960a0",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -2720,10 +2728,10 @@
       ]
     },
     "行きます": {
-      "file": "ja_8a9bb476a9f8009e1a21.m4a",
+      "file": "ja_8e35c5bdf5b64d7d312c.m4a",
       "spokenText": "いきます",
-      "byteCount": 9197,
-      "sha256": "fdfe9904208bcae05e2d2601be482531af83ba65bae1fecdf69545932c0dc290",
+      "byteCount": 10316,
+      "sha256": "e31b41499a0f45fd43f2077fecf31b06f871454244e48732c6a0f3b42ae68107",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -2733,10 +2741,10 @@
       ]
     },
     "行く": {
-      "file": "ja_8cf98c2256a32a348686.m4a",
+      "file": "ja_86a219ae936bfe5400c0.m4a",
       "spokenText": "いく",
-      "byteCount": 6335,
-      "sha256": "b6f8297c09ded2c48d0da9762c3c374fee032eaf3d9cda3bfa43e8c1663a8d86",
+      "byteCount": 8490,
+      "sha256": "5b1ac7ca41f0a3e4c2b528c3d9e9bbfc10a684ef7b3bb4bc0f4866932c03456a",
       "sources": [
         {
           "lessonID": "go-iku-kou",
@@ -2756,10 +2764,10 @@
       ]
     },
     "西": {
-      "file": "ja_812a2e18f378738eb2ce.m4a",
+      "file": "ja_cc2efd9c9aa35e06fbed.m4a",
       "spokenText": "にし",
-      "byteCount": 6574,
-      "sha256": "3572b1f7b79089dc0cf84f68b799f641d0d31a11a42d91cf06421ccba70705f4",
+      "byteCount": 9624,
+      "sha256": "be62cc34b36d866018722ab3afcc8e65e8b71e9234ed975fa1467ac522418a30",
       "sources": [
         {
           "lessonID": "east-higashi-tou",
@@ -2789,10 +2797,10 @@
       ]
     },
     "西口": {
-      "file": "ja_81214bb5a7e6d6e61e65.m4a",
+      "file": "ja_cfbfa55814e1e35e11cb.m4a",
       "spokenText": "にしぐち",
-      "byteCount": 8694,
-      "sha256": "074a2f1d640904ef9520b14a77fd2f35c7a2a19ab6f9e30717a61b8ba5a817d0",
+      "byteCount": 10961,
+      "sha256": "e92206f7faaeab9d5cf3eca1a9d95c8683b0536efd1fce02826ceec2ed63c1aa",
       "sources": [
         {
           "lessonID": "west-nishi-sei",
@@ -2817,10 +2825,10 @@
       ]
     },
     "西口はあちらです": {
-      "file": "ja_dd6f3d1e524eef1c291f.m4a",
+      "file": "ja_cd7ff55094186f6cf940.m4a",
       "spokenText": "にしぐちわあちらです",
-      "byteCount": 14510,
-      "sha256": "19dc5e9c7f21f5898f9a5fc0485ef333416c7be2b4b9b0c349c5fe62225e5012",
+      "byteCount": 18157,
+      "sha256": "bd073ac7ad37a5b8787b4c60c0532e428c1cbcee35013f9f1b90bf320ceaa6d7",
       "sources": [
         {
           "lessonID": "west-nishi-sei",
@@ -2830,10 +2838,10 @@
       ]
     },
     "西口はあちらです。": {
-      "file": "ja_f15b269c26d9197b2e8b.m4a",
+      "file": "ja_a78eb4b3ce5d4b950aa0.m4a",
       "spokenText": "にしぐちわあちらです。",
-      "byteCount": 14510,
-      "sha256": "8e7d583ab2368193aed092fcac5bf00e249bba1a457739963376fd50161bb921",
+      "byteCount": 17930,
+      "sha256": "72e0ff4972482effc4a9a233ef72821e90f89ba85f98b81c7c375d94af2a44c3",
       "sources": [
         {
           "lessonID": "west-nishi-sei",
@@ -2843,10 +2851,10 @@
       ]
     },
     "見えます": {
-      "file": "ja_0ebcdf5615b5081f42c7.m4a",
+      "file": "ja_c945186627462ade7d65.m4a",
       "spokenText": "みえます",
-      "byteCount": 8389,
-      "sha256": "0e6d82fee69e7ec356a6174546ac46cbad7f16fc37c97c81d00117cd9ee394bb",
+      "byteCount": 11076,
+      "sha256": "17421989e171603638b6d0c0eed89a4fdb2c1df1a84f03c1aef9ff9467086302",
       "sources": [
         {
           "lessonID": "mountain-yama-san",
@@ -2856,10 +2864,10 @@
       ]
     },
     "読む": {
-      "file": "ja_f823e025fab973b50e46.m4a",
+      "file": "ja_13baef31bfe474a24c96.m4a",
       "spokenText": "よむ",
-      "byteCount": 6956,
-      "sha256": "92b43f5908edf78e1964d8aaa903eac55397938948476d6843baad6ebd04dbc2",
+      "byteCount": 8752,
+      "sha256": "f81bd57c2648b864842116f5ebadd85e902e00327d3825209acbc4619dd598a7",
       "sources": [
         {
           "lessonID": "book-hon-moto",
@@ -2869,10 +2877,10 @@
       ]
     },
     "車": {
-      "file": "ja_d5c750fb17077799524b.m4a",
+      "file": "ja_ca1dd83652cac7b979ea.m4a",
       "spokenText": "くるま",
-      "byteCount": 7060,
-      "sha256": "b975bec4a9f6d6a7bdf526ad848858536475e8d3eef4cb59491290d5797e0515",
+      "byteCount": 9824,
+      "sha256": "6e87c0a27c5152ebf73ebcbded5ba8464e893e17f1ddf12a1baa4fc2c7a33cb9",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -2922,10 +2930,10 @@
       ]
     },
     "車で駅へ行きます": {
-      "file": "ja_0b2090d97257715278a2.m4a",
+      "file": "ja_c33f45f4045684c0fa48.m4a",
       "spokenText": "くるまでえきえいきます",
-      "byteCount": 15097,
-      "sha256": "ed808ac501c43e33ceef395c656194966e415076dd745ea65d815ba5e0317a55",
+      "byteCount": 17164,
+      "sha256": "64780f6f68c591a9601e55ff4df9a9272fe93694bc276db6c17df79121752cd9",
       "sources": [
         {
           "lessonID": "vehicle-kuruma-sha",
@@ -2935,10 +2943,10 @@
       ]
     },
     "車で駅へ行きます。": {
-      "file": "ja_51bab86b58291994e775.m4a",
+      "file": "ja_79c8b5b762cd7fb72ec0.m4a",
       "spokenText": "くるまでえきえいきます。",
-      "byteCount": 15097,
-      "sha256": "4971a819736516ef82e42ae1a60339c56c239b0c91b8a3d85f4572f225082518",
+      "byteCount": 17196,
+      "sha256": "92f898e88b756c4550c9b8730af847bfd04f4405e44f92aa1d5fbf11b8e8e4b7",
       "sources": [
         {
           "lessonID": "vehicle-kuruma-sha",
@@ -2948,10 +2956,10 @@
       ]
     },
     "近く": {
-      "file": "ja_33d62f9b300165fa68c1.m4a",
+      "file": "ja_759e27899e83565f570b.m4a",
       "spokenText": "ちかく",
-      "byteCount": 7923,
-      "sha256": "2ad04241e0426e7d7f235ce9a35da60fda8d9675a442721373d7eabed3682abe",
+      "byteCount": 9812,
+      "sha256": "030024b0f2c030f1c2c41cd2aafbada36960b2a66349abd9e6d9dc45054b95cc",
       "sources": [
         {
           "lessonID": "river-kawa-sen",
@@ -2961,10 +2969,10 @@
       ]
     },
     "電": {
-      "file": "ja_817101ac56b86ba0c3f0.m4a",
+      "file": "ja_cb1babef562b58df3458.m4a",
       "spokenText": "でん",
-      "byteCount": 5962,
-      "sha256": "370ddd29ab79b7812ae812c42c5c49675ebf6a9f8be1f9b9a59b9d8557c7082d",
+      "byteCount": 9066,
+      "sha256": "7cdf763121c5777a587c16373f70d6565fb3858a7884f3334467b1c4d0e9e4bd",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -2999,10 +3007,10 @@
       ]
     },
     "電車": {
-      "file": "ja_cdcbfae25a834586cc00.m4a",
+      "file": "ja_e48ff0d3be98fd4be87a.m4a",
       "spokenText": "でんしゃ",
-      "byteCount": 7216,
-      "sha256": "f1134a89582e004de5c8838ba91b3ed46ea2b5e293711509c64fb079ea2e3bff",
+      "byteCount": 10789,
+      "sha256": "7bc9e9b6ffd45d3224e1b4fbb348f9a52544e8295f0d0e04b17c43a0526a8abc",
       "sources": [
         {
           "lessonID": "electric-den",
@@ -3032,10 +3040,10 @@
       ]
     },
     "電車は三時に出ます": {
-      "file": "ja_6ec418f8031613b00dc1.m4a",
+      "file": "ja_06e0ebab16778cfa847f.m4a",
       "spokenText": "でんしゃわさんじにでます",
-      "byteCount": 15806,
-      "sha256": "853f9a039ff97ee2497a7d726eed60ddebdb5f39507d7965bc8cb0c90a08dfbb",
+      "byteCount": 16946,
+      "sha256": "d371a28563a48f85ac6724ef0fea74bb691fb89fefdbbec77108f81b60168fd9",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -3045,10 +3053,10 @@
       ]
     },
     "電車は三時に出ます。": {
-      "file": "ja_88685ddff6656ff92603.m4a",
+      "file": "ja_2ba93b703e33d6ce445b.m4a",
       "spokenText": "でんしゃわさんじにでます。",
-      "byteCount": 15806,
-      "sha256": "853f9a039ff97ee2497a7d726eed60ddebdb5f39507d7965bc8cb0c90a08dfbb",
+      "byteCount": 17330,
+      "sha256": "a477cab08412092686609ec4398aa3b0183fb3d46dfb20fe0faf7a67943a0aa9",
       "sources": [
         {
           "lessonID": "time-toki-ji",
@@ -3058,10 +3066,10 @@
       ]
     },
     "駅": {
-      "file": "ja_bf93911354c0b2691378.m4a",
+      "file": "ja_54fa2070e72015d31ed6.m4a",
       "spokenText": "えき",
-      "byteCount": 6389,
-      "sha256": "882bab1558d2a0b8b76de34683e406b695bebe97f28ceb0b446444101cf30484",
+      "byteCount": 8537,
+      "sha256": "1f526a9ed26045769e38e4b78f6548c21af6a6e906b2bfbea8e97479dc0912de",
       "sources": [
         {
           "lessonID": "station-eki",
@@ -3111,10 +3119,10 @@
       ]
     },
     "駅はあちらです": {
-      "file": "ja_dd8b25041cbcf5253c5f.m4a",
+      "file": "ja_5fbcb1dc9dced3e611d0.m4a",
       "spokenText": "えきわあちらです",
-      "byteCount": 12018,
-      "sha256": "134b3f0600de5d4e43ccee5886c488e6c08f68c4b65d5d517ce151b90949c2d7",
+      "byteCount": 13722,
+      "sha256": "56aa8e4dd8980c5d2058657f8d3d2e5643c606ceedf0df0d7a5eb7690d74b9cd",
       "sources": [
         {
           "lessonID": "station-eki",
@@ -3124,10 +3132,10 @@
       ]
     },
     "駅はあちらです。": {
-      "file": "ja_ab965345366cab8c31ac.m4a",
+      "file": "ja_676824c3b5ed8bc40294.m4a",
       "spokenText": "えきわあちらです。",
-      "byteCount": 12018,
-      "sha256": "fe0c5e6f30c4b344874616ac8bcbdbad7e64c2d89fb519b5a26d81836ce6d5f4",
+      "byteCount": 14470,
+      "sha256": "6b50ec5feafece1540f2d143531ffb346e145c91be18690548477dbf275e72a6",
       "sources": [
         {
           "lessonID": "station-eki",

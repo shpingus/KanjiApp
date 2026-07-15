@@ -5,7 +5,7 @@ import Observation
 nonisolated struct JapaneseAudioManifest: Decodable, Sendable {
     struct Voice: Decodable, Sendable {
         let name: String
-        let speechRate: Int
+        let speed: Double
     }
 
     struct Audit: Decodable, Sendable {
@@ -47,7 +47,7 @@ nonisolated enum JapaneseAudioLibraryError: LocalizedError, Equatable {
 nonisolated enum JapaneseAudioLibrary {
     static func load(from url: URL) throws -> JapaneseAudioManifest {
         let manifest = try JSONDecoder().decode(JapaneseAudioManifest.self, from: Data(contentsOf: url))
-        guard manifest.schemaVersion == 1 else {
+        guard manifest.schemaVersion == 2 else {
             throw JapaneseAudioLibraryError.unsupportedSchema(manifest.schemaVersion)
         }
         guard manifest.audit.entryCount == manifest.entries.count else {

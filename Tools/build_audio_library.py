@@ -12,16 +12,17 @@ creates clips for:
 Every kanji-bearing run must have an exact phonetic kana form in
 ``Tools/japanese_audio_readings.json``. Missing and unused readings are fatal,
 and a final guard prevents kanji from ever reaching the speech engine. Audio
-is synthesized with macOS ``say`` and converted to compact mono AAC using
-``afconvert``. Both tools ship with macOS. Generated filenames depend on the
-visible key, spoken form, voice, and encoding settings, so changed content
-cannot silently reuse an old clip.
+is synthesized with the pinned Supertonic 3 model and converted to compact
+mono AAC using macOS ``afconvert``. Generated filenames depend on the visible
+key, spoken form, model revision, voice, synthesis settings, and encoding
+settings, so changed content cannot silently reuse an old clip.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+from importlib import metadata
 import json
 import os
 from pathlib import Path
@@ -39,11 +40,20 @@ DEFAULT_OUTPUT = ROOT / "KanjiExpedition/Resources/Audio"
 DEFAULT_READINGS = ROOT / "Tools/japanese_audio_readings.json"
 MANIFEST_NAME = "japanese_audio_manifest.json"
 
-SCHEMA_VERSION = 1
-DEFAULT_VOICE = "Kyoko"
-DEFAULT_RATE = 175
-AAC_BIT_RATE = 48_000
-AAC_SAMPLE_RATE = 22_050
+SCHEMA_VERSION = 2
+SUPERTONIC_PACKAGE = "supertonic"
+SUPERTONIC_PACKAGE_VERSION = "1.3.1"
+SUPERTONIC_MODEL = "supertonic-3"
+SUPERTONIC_MODEL_REVISION = "724fb5abbf5502583fb520898d45929e62f02c0b"
+SUPERTONIC_LANGUAGE = "ja"
+DEFAULT_VOICE = "F1"
+DEFAULT_SPEED = 0.95
+DEFAULT_STEPS = 12
+SYNTHESIS_SEED = 2_026_07_15
+TRIM_SILENCE_DECIBELS = -50
+TRIM_PADDING_SECONDS = 0.08
+AAC_BIT_RATE = 64_000
+AAC_SAMPLE_RATE = 44_100
 
 # A run intentionally excludes sentence punctuation. The manifest also keeps
 # the full exact string when the complete display value is Japanese.
@@ -298,32 +308,86 @@ def command_path(name: str) -> str:
     return result
 
 
-def installed_voices(say_path: str) -> str:
-    result = subprocess.run(
-        [say_path, "-v", "?"], check=True, capture_output=True, text=True
-    )
-    return result.stdout
+class SupertonicSynthesizer:
+    """One long-lived, reproducibly configured Supertonic inference session."""
+
+    def __init__(self, *, voice: str, speed: float, steps: int) -> None:
+        try:
+            installed_version = metadata.version(SUPERTONIC_PACKAGE)
+            import numpy as np
+            from supertonic import TTS
+            from supertonic.config import get_model_revision
+        except (ImportError, metadata.PackageNotFoundError) as error:
+            raise RuntimeError(
+                "Supertonic audio dependencies are missing; run "
+                "`uv venv .venv-audio --python 3.12 && "
+                "uv pip install --python .venv-audio/bin/python "
+                "-r Tools/audio-requirements.txt`, then invoke this script with "
+                "`.venv-audio/bin/python`"
+            ) from error
+
+        if installed_version != SUPERTONIC_PACKAGE_VERSION:
+            raise RuntimeError(
+                f"Expected {SUPERTONIC_PACKAGE} {SUPERTONIC_PACKAGE_VERSION}, "
+                f"found {installed_version}"
+            )
+        actual_revision = get_model_revision(SUPERTONIC_MODEL)
+        if actual_revision != SUPERTONIC_MODEL_REVISION:
+            raise RuntimeError(
+                f"Expected {SUPERTONIC_MODEL} revision {SUPERTONIC_MODEL_REVISION}, "
+                f"found {actual_revision}"
+            )
+        if not 5 <= steps <= 12:
+            raise ValueError("Supertonic synthesis steps must be between 5 and 12")
+        if not 0.7 <= speed <= 2.0:
+            raise ValueError("Supertonic speech speed must be between 0.7 and 2.0")
+
+        self._numpy = np
+        self._tts = TTS(model=SUPERTONIC_MODEL)
+        try:
+            self._voice_style = self._tts.get_voice_style(voice)
+        except (FileNotFoundError, ValueError) as error:
+            raise RuntimeError(f"Supertonic voice {voice!r} is not available") from error
+        self.voice = voice
+        self.speed = speed
+        self.steps = steps
+
+    def synthesize_to_file(self, spoken_text: str, destination: Path) -> None:
+        # Supertonic samples the initial latent from NumPy's global RNG. Reset
+        # it for every clip so a clean rebuild produces byte-identical inputs.
+        self._numpy.random.seed(SYNTHESIS_SEED)
+        waveform, _ = self._tts.synthesize(
+            text=spoken_text,
+            voice_style=self._voice_style,
+            total_steps=self.steps,
+            speed=self.speed,
+            lang=SUPERTONIC_LANGUAGE,
+            verbose=False,
+        )
+        amplitude_threshold = 10 ** (TRIM_SILENCE_DECIBELS / 20)
+        audible_samples = self._numpy.flatnonzero(
+            self._numpy.max(self._numpy.abs(waveform), axis=0) >= amplitude_threshold
+        )
+        if audible_samples.size == 0:
+            raise RuntimeError(f"Supertonic produced no audible speech for {spoken_text!r}")
+        padding = round(TRIM_PADDING_SECONDS * self._tts.sample_rate)
+        first_sample = max(0, int(audible_samples[0]) - padding)
+        last_sample = min(waveform.shape[1], int(audible_samples[-1]) + padding + 1)
+        self._tts.save_audio(waveform[:, first_sample:last_sample], str(destination))
 
 
 def generate_clip(
     *,
-    say_path: str,
+    synthesizer: SupertonicSynthesizer,
     afconvert_path: str,
-    voice: str,
-    rate: int,
     spoken_text: str,
     destination: Path,
     temporary_directory: Path,
 ) -> None:
     # Last line of defence: never let the speech engine infer a kanji reading.
     validate_spoken_text(spoken_text, key=destination.name)
-    raw_path = temporary_directory / f"{destination.stem}.aiff"
-    subprocess.run(
-        [say_path, "-v", voice, "-r", str(rate), "-o", str(raw_path), spoken_text],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
+    raw_path = temporary_directory / f"{destination.stem}.wav"
+    synthesizer.synthesize_to_file(spoken_text, raw_path)
     subprocess.run(
         [
             afconvert_path,
@@ -350,13 +414,28 @@ def generate_clip(
     )
 
 
-def clip_filename(key: str, spoken_text: str, voice: str, rate: int) -> str:
+def clip_filename(
+    key: str,
+    spoken_text: str,
+    voice: str,
+    speed: float,
+    steps: int,
+) -> str:
     identity = json.dumps(
         {
             "key": key,
             "spokenText": spoken_text,
+            "synthesizer": SUPERTONIC_PACKAGE,
+            "packageVersion": SUPERTONIC_PACKAGE_VERSION,
+            "model": SUPERTONIC_MODEL,
+            "modelRevision": SUPERTONIC_MODEL_REVISION,
+            "language": SUPERTONIC_LANGUAGE,
             "voice": voice,
-            "rate": rate,
+            "speed": speed,
+            "steps": steps,
+            "seed": SYNTHESIS_SEED,
+            "trimSilenceDecibels": TRIM_SILENCE_DECIBELS,
+            "trimPaddingSeconds": TRIM_PADDING_SECONDS,
             "codec": "AAC-LC",
             "bitRate": AAC_BIT_RATE,
             "channels": 1,
@@ -378,13 +457,12 @@ def build_manifest(
     authored_reading_count: int,
     output_directory: Path,
     voice: str,
-    rate: int,
+    speed: float,
+    steps: int,
     force: bool,
 ) -> dict[str, Any]:
-    say_path = command_path("say")
     afconvert_path = command_path("afconvert")
-    if not re.search(rf"^{re.escape(voice)}\s+ja_JP\b", installed_voices(say_path), re.MULTILINE):
-        raise RuntimeError(f"Japanese voice {voice!r} is not installed")
+    synthesizer = SupertonicSynthesizer(voice=voice, speed=speed, steps=steps)
 
     output_directory.mkdir(parents=True, exist_ok=True)
     expected_files: set[str] = set()
@@ -393,16 +471,14 @@ def build_manifest(
         temporary_directory = Path(temporary)
         for index, key in enumerate(sorted(entries), start=1):
             entry = entries[key]
-            filename = clip_filename(key, entry["spokenText"], voice, rate)
+            filename = clip_filename(key, entry["spokenText"], voice, speed, steps)
             expected_files.add(filename)
             destination = output_directory / filename
             if force or not destination.exists() or destination.stat().st_size < 1_000:
                 print(f"[{index:03d}/{len(entries):03d}] {key} -> {entry['spokenText']}")
                 generate_clip(
-                    say_path=say_path,
+                    synthesizer=synthesizer,
                     afconvert_path=afconvert_path,
-                    voice=voice,
-                    rate=rate,
                     spoken_text=entry["spokenText"],
                     destination=destination,
                     temporary_directory=temporary_directory,
@@ -416,7 +492,7 @@ def build_manifest(
     total_bytes = 0
     for key in sorted(entries):
         entry = entries[key]
-        filename = clip_filename(key, entry["spokenText"], voice, rate)
+        filename = clip_filename(key, entry["spokenText"], voice, speed, steps)
         path = output_directory / filename
         byte_count = path.stat().st_size
         total_bytes += byte_count
@@ -437,10 +513,18 @@ def build_manifest(
             "script": "Tools/build_audio_library.py",
             "command": "python3 Tools/build_audio_library.py",
             "readings": "Tools/japanese_audio_readings.json",
-            "synthesizer": "macOS say",
+            "synthesizer": SUPERTONIC_PACKAGE,
+            "packageVersion": SUPERTONIC_PACKAGE_VERSION,
+            "model": SUPERTONIC_MODEL,
+            "modelRevision": SUPERTONIC_MODEL_REVISION,
+            "language": SUPERTONIC_LANGUAGE,
+            "steps": steps,
+            "seed": SYNTHESIS_SEED,
+            "trimSilenceDecibels": TRIM_SILENCE_DECIBELS,
+            "trimPaddingSeconds": TRIM_PADDING_SECONDS,
             "converter": "macOS afconvert",
         },
-        "voice": {"name": voice, "speechRate": rate},
+        "voice": {"name": voice, "speed": speed},
         "encoding": {
             "container": "m4a",
             "codec": "AAC-LC",
@@ -466,7 +550,8 @@ def verify_manifest(
     expected_japanese_catalog_string_count: int,
     expected_authored_reading_count: int,
     expected_voice: str,
-    expected_rate: int,
+    expected_speed: float,
+    expected_steps: int,
     output_directory: Path,
 ) -> dict[str, Any]:
     manifest_path = output_directory / MANIFEST_NAME
@@ -482,7 +567,23 @@ def verify_manifest(
         raise ValueError("Audio manifest is stale relative to KanjiCatalog.swift")
     if manifest.get("authoredReadingsSHA256") != expected_readings_digest:
         raise ValueError("Audio manifest is stale relative to the authored Japanese readings")
-    if manifest.get("voice") != {"name": expected_voice, "speechRate": expected_rate}:
+    if manifest.get("generator") != {
+        "script": "Tools/build_audio_library.py",
+        "command": "python3 Tools/build_audio_library.py",
+        "readings": "Tools/japanese_audio_readings.json",
+        "synthesizer": SUPERTONIC_PACKAGE,
+        "packageVersion": SUPERTONIC_PACKAGE_VERSION,
+        "model": SUPERTONIC_MODEL,
+        "modelRevision": SUPERTONIC_MODEL_REVISION,
+        "language": SUPERTONIC_LANGUAGE,
+        "steps": expected_steps,
+        "seed": SYNTHESIS_SEED,
+        "trimSilenceDecibels": TRIM_SILENCE_DECIBELS,
+        "trimPaddingSeconds": TRIM_PADDING_SECONDS,
+        "converter": "macOS afconvert",
+    }:
+        raise ValueError("Audio manifest generator settings are unexpected")
+    if manifest.get("voice") != {"name": expected_voice, "speed": expected_speed}:
         raise ValueError("Audio manifest voice settings do not match the requested build")
     if manifest.get("encoding") != {
         "container": "m4a",
@@ -512,7 +613,11 @@ def verify_manifest(
             raise ValueError(f"Source audit mismatch for {key!r}")
         filename = actual.get("file", "")
         expected_filename = clip_filename(
-            key, expected["spokenText"], expected_voice, expected_rate
+            key,
+            expected["spokenText"],
+            expected_voice,
+            expected_speed,
+            expected_steps,
         )
         if filename != expected_filename:
             raise ValueError(f"Deterministic filename mismatch for {key!r}")
@@ -548,7 +653,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--readings", type=Path, default=DEFAULT_READINGS)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--voice", default=DEFAULT_VOICE)
-    parser.add_argument("--rate", type=int, default=DEFAULT_RATE)
+    parser.add_argument("--speed", type=float, default=DEFAULT_SPEED)
+    parser.add_argument("--steps", type=int, default=DEFAULT_STEPS)
     parser.add_argument("--force", action="store_true", help="Regenerate clips even when present")
     parser.add_argument(
         "--verify-only",
@@ -577,7 +683,8 @@ def main() -> int:
                 expected_japanese_catalog_string_count=japanese_catalog_string_count,
                 expected_authored_reading_count=authored_reading_count,
                 expected_voice=arguments.voice,
-                expected_rate=arguments.rate,
+                expected_speed=arguments.speed,
+                expected_steps=arguments.steps,
                 output_directory=arguments.output,
             )
         else:
@@ -589,7 +696,8 @@ def main() -> int:
                 authored_reading_count=authored_reading_count,
                 output_directory=arguments.output,
                 voice=arguments.voice,
-                rate=arguments.rate,
+                speed=arguments.speed,
+                steps=arguments.steps,
                 force=arguments.force,
             )
             manifest_path = arguments.output / MANIFEST_NAME
@@ -606,7 +714,8 @@ def main() -> int:
                 expected_japanese_catalog_string_count=japanese_catalog_string_count,
                 expected_authored_reading_count=authored_reading_count,
                 expected_voice=arguments.voice,
-                expected_rate=arguments.rate,
+                expected_speed=arguments.speed,
+                expected_steps=arguments.steps,
                 output_directory=arguments.output,
             )
     except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:

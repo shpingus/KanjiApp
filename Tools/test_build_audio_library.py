@@ -14,6 +14,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_audio_library as audio  # noqa: E402
 
 
+class FakeSynthesizer:
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, Path]] = []
+
+    def synthesize_to_file(self, spoken_text: str, destination: Path) -> None:
+        self.calls.append((spoken_text, destination))
+
+
 class JapaneseAudioReadingTests(unittest.TestCase):
     def setUp(self) -> None:
         self.payload = json.loads(audio.DEFAULT_READINGS.read_text(encoding="utf-8"))
@@ -61,17 +69,24 @@ class JapaneseAudioReadingTests(unittest.TestCase):
                 audio.collect_entries(audio.DEFAULT_CATALOG, path)
 
     def test_generate_clip_rejects_kanji_before_invoking_a_tool(self) -> None:
+        synthesizer = FakeSynthesizer()
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaisesRegex(ValueError, "still contains kanji"):
                 audio.generate_clip(
-                    say_path="/tool-must-not-run",
+                    synthesizer=synthesizer,
                     afconvert_path="/tool-must-not-run",
-                    voice="Kyoko",
-                    rate=175,
                     spoken_text="日本",
                     destination=Path(temporary) / "unsafe.m4a",
                     temporary_directory=Path(temporary),
                 )
+        self.assertEqual(synthesizer.calls, [])
+
+    def test_filename_identity_includes_model_and_synthesis_settings(self) -> None:
+        baseline = audio.clip_filename("日本", "にほん", "F1", 0.95, 12)
+
+        self.assertNotEqual(baseline, audio.clip_filename("日本", "にほん", "F2", 0.95, 12))
+        self.assertNotEqual(baseline, audio.clip_filename("日本", "にほん", "F1", 1.0, 12))
+        self.assertNotEqual(baseline, audio.clip_filename("日本", "にほん", "F1", 0.95, 10))
 
 
 if __name__ == "__main__":
